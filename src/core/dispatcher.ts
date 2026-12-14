@@ -578,6 +578,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:folder:set": (path) => services.repos.setProjectsFolder(path),
 
+    // Where a computer keeps its working copies, by `this-mac` or a device
+    // id; a refused folder throws its reason, which Settings shows.
+    "inf:working-copies:folder": (computer) => services.workingCopies.view(computer),
+
+    "inf:working-copies:folder:set": (computer, path) => services.workingCopies.set(computer, path),
+
     "inf:computers:resources": () => services.computerResourceFeed.read(),
     "inf:computers:presence": () => computerPresenceOf(services.computers.list()),
 

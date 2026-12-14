@@ -1,0 +1,12 @@
+{
+  "workingCopiesFolderCannotWrite": "Infinitary no puede escribir en {path}. Elige una carpeta en la que pueda escribir.",
+  "workingCopiesFolderCannotWriteMac": "Infinitary no puede escribir en {path}. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.",
+  "workingCopiesFolderDiskMissing": "La carpeta de copias de trabajo {path} no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.",
+  "workingCopiesFolderHoldsCopies": "Estas tareas aún tienen copias de trabajo en este equipo: {tasks}. Termínalas o descártalas y luego cambia la carpeta.",
+  "workingCopiesFolderInsideData": "{path} está dentro de los datos propios de Infinitary. Elige una carpeta fuera de ellos.",
+  "workingCopiesFolderInsideProject": "{path} está dentro de un proyecto. Elige una carpeta que ningún proyecto contenga.",
+  "workingCopiesFolderNeedsUpdate": "{name} debe actualizarse antes de poder fijar aquí su carpeta de copias de trabajo.",
+  "workingCopiesFolderNoLinks": "El disco que contiene {path} no puede crear enlaces ni conservar permisos de archivo, como ocurre con los discos exFAT y FAT. Elige una carpeta en otro disco.",
+  "workingCopiesFolderNotAbsolute": "{path} no es una ruta completa. Indica la ruta completa de una carpeta.",
+  "workingCopiesFolderNotThere": "No hay ninguna carpeta en {path}."
+}

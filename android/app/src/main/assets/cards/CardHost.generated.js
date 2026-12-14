@@ -194612,6 +194612,132 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} could not be asked for its sites right now.`;
   }
+  function settingsWorkingCopiesFolderLabel(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد نسخ العمل على ${name}`;
+      case "de":
+        return `Ordner für Arbeitskopien auf ${name}`;
+      case "es":
+        return `Carpeta de copias de trabajo en ${name}`;
+      case "fr":
+        return `Dossier des copies de travail sur ${name}`;
+      case "ja":
+        return `${name} の作業コピーのフォルダ`;
+      case "ko":
+        return `${name}의 작업 사본 폴더`;
+      case "pt-BR":
+        return `Pasta das cópias de trabalho em ${name}`;
+      case "ru":
+        return `Папка рабочих копий на ${name}`;
+      case "vi":
+        return `Thư mục bản sao làm việc trên ${name}`;
+      case "zh-Hans":
+        return `${name} 上的工作副本文件夹`;
+      case "zh-Hant":
+        return `${name} 上的工作副本資料夾`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ çöþîéš ƒöļðéŕ öñ ${name} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working copies folder on ‬${name}`;
+    }
+    return `Working copies folder on ${name}`;
+  }
+  function settingsWorkingCopiesLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توضع نسخ العمل في`;
+      case "de":
+        return `Arbeitskopien kommen in`;
+      case "es":
+        return `Las copias de trabajo van en`;
+      case "fr":
+        return `Les copies de travail vont dans`;
+      case "ja":
+        return `作業コピーの保存先`;
+      case "ko":
+        return `작업 사본 위치`;
+      case "pt-BR":
+        return `As cópias de trabalho vão para`;
+      case "ru":
+        return `Рабочие копии создаются в`;
+      case "vi":
+        return `Các bản sao làm việc nằm trong`;
+      case "zh-Hans":
+        return `工作副本存放在`;
+      case "zh-Hant":
+        return `工作副本存放在`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ çöþîéš ĝö îñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working copies go in‬`;
+    }
+    return `Working copies go in`;
+  }
+  function settingsWorkingCopiesLineOn(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توضع نسخ العمل على ${name} في`;
+      case "de":
+        return `Arbeitskopien auf ${name} kommen in`;
+      case "es":
+        return `Las copias de trabajo en ${name} van en`;
+      case "fr":
+        return `Les copies de travail sur ${name} vont dans`;
+      case "ja":
+        return `${name} の作業コピーの保存先`;
+      case "ko":
+        return `${name}의 작업 사본 위치`;
+      case "pt-BR":
+        return `As cópias de trabalho em ${name} vão para`;
+      case "ru":
+        return `Рабочие копии на ${name} создаются в`;
+      case "vi":
+        return `Các bản sao làm việc trên ${name} nằm trong`;
+      case "zh-Hans":
+        return `${name} 上的工作副本存放在`;
+      case "zh-Hant":
+        return `${name} 上的工作副本存放在`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ çöþîéš öñ ${name} ĝö îñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working copies on ‬${name}‮ go in‬`;
+    }
+    return `Working copies on ${name} go in`;
+  }
+  function settingsWorkingCopiesSaveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر تغيير مكان نسخ العمل. حاول مرة أخرى.`;
+      case "de":
+        return `Der Ordner für Arbeitskopien konnte nicht geändert werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudo cambiar dónde van las copias de trabajo. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible de changer l’emplacement des copies de travail. Réessaie.`;
+      case "ja":
+        return `作業コピーの保存先を変更できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `작업 사본 위치를 바꾸지 못했습니다. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não foi possível mudar para onde vão as cópias de trabalho. Tente de novo.`;
+      case "ru":
+        return `Не удалось изменить папку рабочих копий. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thể đổi nơi lưu các bản sao làm việc. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法更改工作副本的存放位置。请重试。`;
+      case "zh-Hant":
+        return `無法變更工作副本的存放位置。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ çĥáñĝé ŵĥéŕé ŵöŕķîñĝ çöþîéš ĝö. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not change where working copies go. Please try again.‬`;
+    }
+    return `Could not change where working copies go. Please try again.`;
+  }
   function settleApprovalChanges() {
     switch (currentLanguage()) {
       case "ar":
@@ -215899,6 +216025,326 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How we work`;
   }
+  function workingCopiesFolderCannotWrite(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع Infinitary الكتابة في ${path}. اختر مجلدًا يمكنه الكتابة فيه.`;
+      case "de":
+        return `Infinitary kann nicht in ${path} schreiben. Wähle einen Ordner, in den es schreiben darf.`;
+      case "es":
+        return `Infinitary no puede escribir en ${path}. Elige una carpeta en la que pueda escribir.`;
+      case "fr":
+        return `Infinitary ne peut pas écrire dans ${path}. Choisis un dossier dans lequel il peut écrire.`;
+      case "ja":
+        return `Infinitary は ${path} に書き込めません。書き込める別のフォルダを選んでください。`;
+      case "ko":
+        return `Infinitary가 ${path}에 쓸 수 없습니다. 쓸 수 있는 폴더를 선택하세요.`;
+      case "pt-BR":
+        return `O Infinitary não consegue gravar em ${path}. Escolha uma pasta em que ele possa gravar.`;
+      case "ru":
+        return `Infinitary не может записывать в ${path}. Выберите папку, в которую он может записывать.`;
+      case "vi":
+        return `Infinitary không thể ghi vào ${path}. Hãy chọn một thư mục mà nó được phép ghi.`;
+      case "zh-Hans":
+        return `Infinitary 无法写入 ${path}。请选择它可以写入的文件夹。`;
+      case "zh-Hant":
+        return `Infinitary 無法寫入 ${path}。請選擇它可以寫入的資料夾。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çáññöţ ŵŕîţé ţö ${path}. Çĥööšé á ƒöļðéŕ îţ ɱáý ŵŕîţé ţö. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary cannot write to ‬${path}‮. Choose a folder it may write to.‬`;
+    }
+    return `Infinitary cannot write to ${path}. Choose a folder it may write to.`;
+  }
+  function workingCopiesFolderCannotWriteMac(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع Infinitary الكتابة في ${path}. على جهاز Mac، اسمح لـ Infinitary باستخدام وحدات التخزين القابلة للإزالة أو هذا المجلد من إعدادات النظام ← الخصوصية والأمان ← الملفات والمجلدات، ثم حاول مرة أخرى.`;
+      case "de":
+        return `Infinitary kann nicht in ${path} schreiben. Erlaube auf dem Mac unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien & Ordner den Zugriff auf externe Volumes oder diesen Ordner und versuche es dann erneut.`;
+      case "es":
+        return `Infinitary no puede escribir en ${path}. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.`;
+      case "fr":
+        return `Infinitary ne peut pas écrire dans ${path}. Sur un Mac, autorise Infinitary à utiliser les volumes amovibles ou ce dossier dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers, puis réessaie.`;
+      case "ja":
+        return `Infinitary は ${path} に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。`;
+      case "ko":
+        return `Infinitary가 ${path}에 쓸 수 없습니다. Mac에서는 시스템 설정 → 개인정보 보호 및 보안 → 파일 및 폴더에서 이동식 볼륨 또는 이 폴더에 대한 Infinitary의 접근을 허용한 뒤 다시 시도하세요.`;
+      case "pt-BR":
+        return `O Infinitary não consegue gravar em ${path}. No Mac, permita que o Infinitary use volumes removíveis ou esta pasta em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas e tente de novo.`;
+      case "ru":
+        return `Infinitary не может записывать в ${path}. На Mac разрешите Infinitary использовать внешние тома или эту папку в Системных настройках → Конфиденциальность и безопасность → Файлы и папки и повторите попытку.`;
+      case "vi":
+        return `Infinitary không thể ghi vào ${path}. Trên Mac, hãy cho phép Infinitary dùng ổ đĩa rời hoặc thư mục này trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tệp & Thư mục, rồi thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法写入 ${path}。在 Mac 上，请在“系统设置”→“隐私与安全性”→“文件和文件夹”中允许 Infinitary 使用可移除的宗卷或此文件夹，然后重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法寫入 ${path}。在 Mac 上，請在「系統設定」→「隱私權與安全性」→「檔案與資料夾」中允許 Infinitary 使用可移除的磁碟區或此資料夾，然後再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çáññöţ ŵŕîţé ţö ${path}. Öñ á Ṁáç, áļļöŵ Îñƒîñîţáŕý ţö ûšé ŕéɱöṽáƀļé ṽöļûɱéš öŕ ţĥîš ƒöļðéŕ îñ Šýšţéɱ Šéţţîñĝš → Þŕîṽáçý & Šéçûŕîţý → Ƒîļéš & Ƒöļðéŕš, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary cannot write to ‬${path}‮. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again.‬`;
+    }
+    return `Infinitary cannot write to ${path}. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again.`;
+  }
+  function workingCopiesFolderDiskMissing(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد نسخ العمل ${path} غير موجود، لذلك لم تبدأ المهمة. صِل قرصه أو اختر مجلدًا آخر من الإعدادات ← المشاريع.`;
+      case "de":
+        return `Der Ordner für Arbeitskopien ${path} ist nicht vorhanden, deshalb wurde die Aufgabe nicht gestartet. Schließe den Datenträger an oder wähle in den Einstellungen → Projekte einen anderen Ordner.`;
+      case "es":
+        return `La carpeta de copias de trabajo ${path} no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.`;
+      case "fr":
+        return `Le dossier des copies de travail ${path} est introuvable, la tâche n’a donc pas démarré. Branche son disque ou choisis un autre dossier dans Réglages → Projets.`;
+      case "ja":
+        return `作業コピーのフォルダ ${path} が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。`;
+      case "ko":
+        return `작업 사본 폴더 ${path}을(를) 찾을 수 없어 작업을 시작하지 않았습니다. 디스크를 연결하거나 설정 → 프로젝트에서 다른 폴더를 선택하세요.`;
+      case "pt-BR":
+        return `A pasta das cópias de trabalho ${path} não está disponível, então a tarefa não começou. Conecte o disco dela ou escolha outra pasta em Configurações → Projetos.`;
+      case "ru":
+        return `Папка рабочих копий ${path} недоступна, поэтому задача не началась. Подключите её диск или выберите другую папку в Настройки → Проекты.`;
+      case "vi":
+        return `Không tìm thấy thư mục bản sao làm việc ${path} nên tác vụ chưa bắt đầu. Hãy cắm ổ đĩa của nó hoặc chọn thư mục khác trong Cài đặt → Dự án.`;
+      case "zh-Hans":
+        return `工作副本文件夹 ${path} 不存在，所以任务没有开始。请接上它所在的磁盘，或在“设置”→“项目”中选择其他文件夹。`;
+      case "zh-Hant":
+        return `工作副本資料夾 ${path} 不存在，所以任務沒有開始。請接上它所在的磁碟，或在「設定」→「專案」中選擇其他資料夾。`;
+      case "en-XA":
+        return `[Ţĥé ŵöŕķîñĝ çöþîéš ƒöļðéŕ ${path} îš ñöţ ţĥéŕé, šö ţĥé ţášķ ðîð ñöţ šţáŕţ. Þļûĝ îñ îţš ðîšķ, öŕ çĥööšé áñöţĥéŕ ƒöļðéŕ îñ Šéţţîñĝš → Þŕöĵéçţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The working copies folder ‬${path}‮ is not there, so the task did not start. Plug in its disk, or choose another folder in Settings → Projects.‬`;
+    }
+    return `The working copies folder ${path} is not there, so the task did not start. Plug in its disk, or choose another folder in Settings → Projects.`;
+  }
+  function workingCopiesFolderHoldsCopies(input2) {
+    const tasks = input2.tasks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زالت هذه المهام تحتفظ بنسخ عمل على هذا الكمبيوتر: ${tasks}. أنهِها أو تخلَّ عنها ثم غيّر المجلد.`;
+      case "de":
+        return `Diese Aufgaben halten auf diesem Computer noch Arbeitskopien: ${tasks}. Schließe sie ab oder verwirf sie und ändere dann den Ordner.`;
+      case "es":
+        return `Estas tareas aún tienen copias de trabajo en este equipo: ${tasks}. Termínalas o descártalas y luego cambia la carpeta.`;
+      case "fr":
+        return `Ces tâches détiennent encore des copies de travail sur cet ordinateur : ${tasks}. Termine-les ou abandonne-les, puis change le dossier.`;
+      case "ja":
+        return `このコンピュータでは、次のタスクがまだ作業コピーを持っています: ${tasks}。それらを完了または破棄してから、フォルダを変更してください。`;
+      case "ko":
+        return `이 컴퓨터에서 다음 작업이 아직 작업 사본을 가지고 있습니다: ${tasks}. 작업을 끝내거나 버린 뒤 폴더를 바꾸세요.`;
+      case "pt-BR":
+        return `Estas tarefas ainda mantêm cópias de trabalho neste computador: ${tasks}. Conclua ou descarte as tarefas e depois mude a pasta.`;
+      case "ru":
+        return `У этих задач на этом компьютере ещё есть рабочие копии: ${tasks}. Завершите или отмените их, затем смените папку.`;
+      case "vi":
+        return `Các tác vụ này vẫn giữ bản sao làm việc trên máy tính này: ${tasks}. Hãy hoàn tất hoặc bỏ chúng rồi mới đổi thư mục.`;
+      case "zh-Hans":
+        return `这些任务仍在这台电脑上保留工作副本：${tasks}。请先完成或放弃它们，再更改文件夹。`;
+      case "zh-Hant":
+        return `這些任務仍在這台電腦上保留工作副本：${tasks}。請先完成或放棄它們，再變更資料夾。`;
+      case "en-XA":
+        return `[Ţĥéšé ţášķš šţîļļ ĥöļð ŵöŕķîñĝ çöþîéš öñ ţĥîš çöɱþûţéŕ: ${tasks}. Ƒîñîšĥ öŕ ðŕöþ ţĥéɱ, ţĥéñ çĥáñĝé ţĥé ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These tasks still hold working copies on this computer: ‬${tasks}‮. Finish or drop them, then change the folder.‬`;
+    }
+    return `These tasks still hold working copies on this computer: ${tasks}. Finish or drop them, then change the folder.`;
+  }
+  function workingCopiesFolderInsideData(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${path} داخل بيانات Infinitary نفسها. اختر مجلدًا خارجها.`;
+      case "de":
+        return `${path} liegt in den eigenen Daten von Infinitary. Wähle einen Ordner außerhalb davon.`;
+      case "es":
+        return `${path} está dentro de los datos propios de Infinitary. Elige una carpeta fuera de ellos.`;
+      case "fr":
+        return `${path} se trouve dans les données propres d’Infinitary. Choisis un dossier en dehors.`;
+      case "ja":
+        return `${path} は Infinitary 自身のデータの中にあります。その外のフォルダを選んでください。`;
+      case "ko":
+        return `${path}은(는) Infinitary 자체 데이터 안에 있습니다. 그 밖의 폴더를 선택하세요.`;
+      case "pt-BR":
+        return `${path} está dentro dos dados do próprio Infinitary. Escolha uma pasta fora deles.`;
+      case "ru":
+        return `${path} находится внутри собственных данных Infinitary. Выберите папку вне их.`;
+      case "vi":
+        return `${path} nằm trong dữ liệu riêng của Infinitary. Hãy chọn thư mục bên ngoài đó.`;
+      case "zh-Hans":
+        return `${path} 位于 Infinitary 自己的数据之内。请选择其外部的文件夹。`;
+      case "zh-Hant":
+        return `${path} 位於 Infinitary 自己的資料之內。請選擇其外部的資料夾。`;
+      case "en-XA":
+        return `[${path} îš îñšîðé Îñƒîñîţáŕý'š öŵñ ðáţá. Çĥööšé á ƒöļðéŕ öûţšîðé îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ is inside Infinitary's own data. Choose a folder outside it.‬`;
+    }
+    return `${path} is inside Infinitary's own data. Choose a folder outside it.`;
+  }
+  function workingCopiesFolderInsideProject(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${path} داخل مشروع. اختر مجلدًا لا يحتويه أي مشروع.`;
+      case "de":
+        return `${path} liegt in einem Projekt. Wähle einen Ordner, der in keinem Projekt liegt.`;
+      case "es":
+        return `${path} está dentro de un proyecto. Elige una carpeta que ningún proyecto contenga.`;
+      case "fr":
+        return `${path} se trouve dans un projet. Choisis un dossier qu’aucun projet ne contient.`;
+      case "ja":
+        return `${path} はプロジェクトの中にあります。どのプロジェクトにも含まれないフォルダを選んでください。`;
+      case "ko":
+        return `${path}은(는) 프로젝트 안에 있습니다. 어떤 프로젝트에도 속하지 않는 폴더를 선택하세요.`;
+      case "pt-BR":
+        return `${path} está dentro de um projeto. Escolha uma pasta que nenhum projeto contenha.`;
+      case "ru":
+        return `${path} находится внутри проекта. Выберите папку, которую не содержит ни один проект.`;
+      case "vi":
+        return `${path} nằm trong một dự án. Hãy chọn thư mục không thuộc dự án nào.`;
+      case "zh-Hans":
+        return `${path} 位于某个项目之内。请选择不被任何项目包含的文件夹。`;
+      case "zh-Hant":
+        return `${path} 位於某個專案之內。請選擇不被任何專案包含的資料夾。`;
+      case "en-XA":
+        return `[${path} îš îñšîðé á þŕöĵéçţ. Çĥööšé á ƒöļðéŕ ţĥáţ ñö þŕöĵéçţ çöñţáîñš. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ is inside a project. Choose a folder that no project contains.‬`;
+    }
+    return `${path} is inside a project. Choose a folder that no project contains.`;
+  }
+  function workingCopiesFolderNeedsUpdate(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجب تحديث ${name} قبل أن يمكن ضبط مجلد نسخ العمل هنا.`;
+      case "de":
+        return `${name} muss aktualisiert werden, bevor der Ordner für Arbeitskopien hier festgelegt werden kann.`;
+      case "es":
+        return `${name} debe actualizarse antes de poder fijar aquí su carpeta de copias de trabajo.`;
+      case "fr":
+        return `${name} doit être mis à jour avant que son dossier de copies de travail puisse être défini ici.`;
+      case "ja":
+        return `ここで作業コピーのフォルダを設定する前に、${name} を更新する必要があります。`;
+      case "ko":
+        return `여기서 작업 사본 폴더를 설정하려면 먼저 ${name}을(를) 업데이트해야 합니다.`;
+      case "pt-BR":
+        return `${name} precisa ser atualizado antes que a pasta das cópias de trabalho possa ser definida aqui.`;
+      case "ru":
+        return `Прежде чем задать здесь папку рабочих копий, нужно обновить компьютер ${name}.`;
+      case "vi":
+        return `Cần cập nhật ${name} trước khi đặt thư mục bản sao làm việc tại đây.`;
+      case "zh-Hans":
+        return `必须先更新 ${name}，才能在这里设置它的工作副本文件夹。`;
+      case "zh-Hant":
+        return `必須先更新 ${name}，才能在這裡設定它的工作副本資料夾。`;
+      case "en-XA":
+        return `[${name} ɱûšţ ƀé ûþðáţéð ƀéƒöŕé îţš ŵöŕķîñĝ çöþîéš ƒöļðéŕ çáñ ƀé šéţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮ must be updated before its working copies folder can be set here.‬`;
+    }
+    return `${name} must be updated before its working copies folder can be set here.`;
+  }
+  function workingCopiesFolderNoLinks(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `القرص الذي يحتوي على ${path} لا يستطيع إنشاء روابط ولا الاحتفاظ بأذونات الملفات، كما هي الحال مع أقراص exFAT وFAT. اختر مجلدًا على قرص آخر.`;
+      case "de":
+        return `Der Datenträger mit ${path} kann keine Links anlegen und keine Dateiberechtigungen speichern, wie es bei exFAT und FAT der Fall ist. Wähle einen Ordner auf einem anderen Datenträger.`;
+      case "es":
+        return `El disco que contiene ${path} no puede crear enlaces ni conservar permisos de archivo, como ocurre con los discos exFAT y FAT. Elige una carpeta en otro disco.`;
+      case "fr":
+        return `Le disque qui contient ${path} ne peut pas créer de liens ni conserver les permissions des fichiers, comme les disques exFAT et FAT. Choisis un dossier sur un autre disque.`;
+      case "ja":
+        return `${path} があるディスクはリンクを作成できず、ファイルのアクセス権も保持できません（exFAT や FAT のディスクと同様です）。別のディスクのフォルダを選んでください。`;
+      case "ko":
+        return `${path}이(가) 있는 디스크는 exFAT, FAT 디스크처럼 링크를 만들거나 파일 권한을 유지할 수 없습니다. 다른 디스크의 폴더를 선택하세요.`;
+      case "pt-BR":
+        return `O disco que contém ${path} não consegue criar links nem manter permissões de arquivo, como os discos exFAT e FAT. Escolha uma pasta em outro disco.`;
+      case "ru":
+        return `Диск с ${path} не умеет создавать ссылки и хранить права доступа к файлам, как диски exFAT и FAT. Выберите папку на другом диске.`;
+      case "vi":
+        return `Ổ đĩa chứa ${path} không tạo được liên kết và không giữ được quyền tệp, giống ổ exFAT và FAT. Hãy chọn thư mục trên ổ đĩa khác.`;
+      case "zh-Hans":
+        return `${path} 所在的磁盘无法创建链接，也无法保留文件权限，exFAT 和 FAT 磁盘就是如此。请选择另一块磁盘上的文件夹。`;
+      case "zh-Hant":
+        return `${path} 所在的磁碟無法建立連結，也無法保留檔案權限，exFAT 和 FAT 磁碟就是如此。請選擇另一個磁碟上的資料夾。`;
+      case "en-XA":
+        return `[Ţĥé ðîšķ ĥöļðîñĝ ${path} çáññöţ ɱáķé ļîñķš öŕ ķééþ ƒîļé þéŕɱîššîöñš, áš éẋƑÅŢ áñð ƑÅŢ ðîšķš çáññöţ. Çĥööšé á ƒöļðéŕ öñ áñöţĥéŕ ðîšķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The disk holding ‬${path}‮ cannot make links or keep file permissions, as exFAT and FAT disks cannot. Choose a folder on another disk.‬`;
+    }
+    return `The disk holding ${path} cannot make links or keep file permissions, as exFAT and FAT disks cannot. Choose a folder on another disk.`;
+  }
+  function workingCopiesFolderNotAbsolute(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${path} ليس مسارًا كاملًا. أدخل المسار الكامل لمجلد.`;
+      case "de":
+        return `${path} ist kein vollständiger Pfad. Gib den vollständigen Pfad eines Ordners an.`;
+      case "es":
+        return `${path} no es una ruta completa. Indica la ruta completa de una carpeta.`;
+      case "fr":
+        return `${path} n’est pas un chemin complet. Indique le chemin complet d’un dossier.`;
+      case "ja":
+        return `${path} は完全なパスではありません。フォルダの完全なパスを指定してください。`;
+      case "ko":
+        return `${path}은(는) 전체 경로가 아닙니다. 폴더의 전체 경로를 입력하세요.`;
+      case "pt-BR":
+        return `${path} não é um caminho completo. Informe o caminho completo de uma pasta.`;
+      case "ru":
+        return `${path} — не полный путь. Укажите полный путь к папке.`;
+      case "vi":
+        return `${path} không phải đường dẫn đầy đủ. Hãy nhập đường dẫn đầy đủ của một thư mục.`;
+      case "zh-Hans":
+        return `${path} 不是完整路径。请提供文件夹的完整路径。`;
+      case "zh-Hant":
+        return `${path} 不是完整路徑。請提供資料夾的完整路徑。`;
+      case "en-XA":
+        return `[${path} îš ñöţ á ƒûļļ þáţĥ. Ĝîṽé ţĥé ƒûļļ þáţĥ öƒ á ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ is not a full path. Give the full path of a folder.‬`;
+    }
+    return `${path} is not a full path. Give the full path of a folder.`;
+  }
+  function workingCopiesFolderNotThere(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد مجلد في ${path}.`;
+      case "de":
+        return `Unter ${path} gibt es keinen Ordner.`;
+      case "es":
+        return `No hay ninguna carpeta en ${path}.`;
+      case "fr":
+        return `Il n’y a aucun dossier à l’emplacement ${path}.`;
+      case "ja":
+        return `${path} にフォルダはありません。`;
+      case "ko":
+        return `${path}에 폴더가 없습니다.`;
+      case "pt-BR":
+        return `Não há nenhuma pasta em ${path}.`;
+      case "ru":
+        return `По пути ${path} нет папки.`;
+      case "vi":
+        return `Không có thư mục nào tại ${path}.`;
+      case "zh-Hans":
+        return `${path} 处没有文件夹。`;
+      case "zh-Hant":
+        return `${path} 沒有資料夾。`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ƒöļðéŕ áţ ${path}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no folder at ‬${path}‮.‬`;
+    }
+    return `There is no folder at ${path}.`;
+  }
   function wrappedBrand() {
     switch (currentLanguage()) {
       case "ar":
@@ -222774,6 +223220,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsWebsiteSignInsSavedYesterday,
     settingsWebsiteSignInsStorage,
     settingsWebsiteSignInsUnreachable,
+    settingsWorkingCopiesFolderLabel,
+    settingsWorkingCopiesLine,
+    settingsWorkingCopiesLineOn,
+    settingsWorkingCopiesSaveFailed,
     settleApprovalChanges,
     settleApprovalChangesBy,
     settleApprovalDraftAsks,
@@ -223414,6 +223864,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     welcomeStartersLead,
     welcomeTasks,
     welcomeTitle,
+    workingCopiesFolderCannotWrite,
+    workingCopiesFolderCannotWriteMac,
+    workingCopiesFolderDiskMissing,
+    workingCopiesFolderHoldsCopies,
+    workingCopiesFolderInsideData,
+    workingCopiesFolderInsideProject,
+    workingCopiesFolderNeedsUpdate,
+    workingCopiesFolderNoLinks,
+    workingCopiesFolderNotAbsolute,
+    workingCopiesFolderNotThere,
     wrappedBrand,
     wrappedFigurePhrase,
     wrappedFile,
@@ -229028,6 +229488,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsWebsiteSignInsSavedYesterday": [],
     "settingsWebsiteSignInsStorage": [],
     "settingsWebsiteSignInsUnreachable": ["computer"],
+    "settingsWorkingCopiesFolderLabel": ["name"],
+    "settingsWorkingCopiesLine": [],
+    "settingsWorkingCopiesLineOn": ["name"],
+    "settingsWorkingCopiesSaveFailed": [],
     "settleApprovalChanges": [],
     "settleApprovalChangesBy": ["who"],
     "settleApprovalDraftAsks": ["who"],
@@ -229668,6 +230132,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "welcomeStartersLead": [],
     "welcomeTasks": [],
     "welcomeTitle": [],
+    "workingCopiesFolderCannotWrite": ["path"],
+    "workingCopiesFolderCannotWriteMac": ["path"],
+    "workingCopiesFolderDiskMissing": ["path"],
+    "workingCopiesFolderHoldsCopies": ["tasks"],
+    "workingCopiesFolderInsideData": ["path"],
+    "workingCopiesFolderInsideProject": ["path"],
+    "workingCopiesFolderNeedsUpdate": ["name"],
+    "workingCopiesFolderNoLinks": ["path"],
+    "workingCopiesFolderNotAbsolute": ["path"],
+    "workingCopiesFolderNotThere": ["path"],
     "wrappedBrand": [],
     "wrappedFigurePhrase": ["label", "value"],
     "wrappedFile": [],
@@ -238405,6 +238879,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answering the app's spent-start card stays the captain's, by its buttons or their words"
     ],
     "projects-folder": true,
+    "working-copies-folder": [
+      "ruling",
+      "Where a computer keeps its working copies stays the captain's choice, in Settings → Projects or their words"
+    ],
     "custom-connection-file": true,
     "project-batch-answer": true,
     "project-batch-control": true,
@@ -248564,6 +249042,11 @@ ${startersHtml()}`;
   object({
     path: string(),
     custom: boolean()
+  });
+  object({
+    path: string(),
+    custom: boolean(),
+    update: boolean().optional()
   });
   const accountHoldSchema = object({
     class: _enum(CUT_OFF_CLASSES),

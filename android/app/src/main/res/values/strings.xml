@@ -7612,6 +7612,10 @@
     <string name="settingsWebsiteSignInsSavedYesterday">signed in yesterday</string>
     <string name="settingsWebsiteSignInsStorage">They stay in that computer\'s browser profile, not in protected storage.</string>
     <string name="settingsWebsiteSignInsUnreachable">%1$s could not be asked for its sites right now.</string>
+    <string name="settingsWorkingCopiesFolderLabel">Working copies folder on %1$s</string>
+    <string name="settingsWorkingCopiesLine">Working copies go in</string>
+    <string name="settingsWorkingCopiesLineOn">Working copies on %1$s go in</string>
+    <string name="settingsWorkingCopiesSaveFailed">Could not change where working copies go. Please try again.</string>
     <string name="settleApprovalChanges">changes requested</string>
     <string name="settleApprovalChangesBy">changes requested by %1$s</string>
     <string name="settleApprovalDraftAsks">your click asks %1$s, then merges once they approve</string>
@@ -8297,6 +8301,16 @@
     <string name="welcomeStartersLead">To begin, press one and finish the sentence:</string>
     <string name="welcomeTasks">Every ask gets a record here.</string>
     <string name="welcomeTitle">How we work</string>
+    <string name="workingCopiesFolderCannotWrite">Infinitary cannot write to %1$s. Choose a folder it may write to.</string>
+    <string name="workingCopiesFolderCannotWriteMac">Infinitary cannot write to %1$s. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy &amp; Security → Files &amp; Folders, then try again.</string>
+    <string name="workingCopiesFolderDiskMissing">The working copies folder %1$s is not there, so the task did not start. Plug in its disk, or choose another folder in Settings → Projects.</string>
+    <string name="workingCopiesFolderHoldsCopies">These tasks still hold working copies on this computer: %1$s. Finish or drop them, then change the folder.</string>
+    <string name="workingCopiesFolderInsideData">%1$s is inside Infinitary\'s own data. Choose a folder outside it.</string>
+    <string name="workingCopiesFolderInsideProject">%1$s is inside a project. Choose a folder that no project contains.</string>
+    <string name="workingCopiesFolderNeedsUpdate">%1$s must be updated before its working copies folder can be set here.</string>
+    <string name="workingCopiesFolderNoLinks">The disk holding %1$s cannot make links or keep file permissions, as exFAT and FAT disks cannot. Choose a folder on another disk.</string>
+    <string name="workingCopiesFolderNotAbsolute">%1$s is not a full path. Give the full path of a folder.</string>
+    <string name="workingCopiesFolderNotThere">There is no folder at %1$s.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

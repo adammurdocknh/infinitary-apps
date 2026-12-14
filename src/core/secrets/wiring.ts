@@ -111,8 +111,8 @@ export function startSecrets(options: {
   host: HostCapabilities["secrets"];
   install?: SecretsInstall;
   userData: string;
-  /** Where the app makes each task's working copy, by task id (`createTaskWorktree`). */
-  worktreesDir: string;
+  /** Where the app makes each task's working copy now, by task id (`createTaskWorktree`); the folder can change. */
+  worktreesDir: () => string;
   /** A task's working copy on a computer that runs work, as that computer's roster names it. */
   placedCopyFolder?: (computer: string, task: string) => string | undefined;
   beforeUse: () => Promise<void>;
@@ -147,7 +147,7 @@ export function startSecrets(options: {
               custody: host.custody,
               ...(host.authentication ? { authentication: host.authentication } : {}),
               environment: hostEnv,
-              workingCopy: (task) => workingCopyOf(tasks.get(task), options.worktreesDir),
+              workingCopy: (task) => workingCopyOf(tasks.get(task), options.worktreesDir()),
               ...(options.approves ? { approves: options.approves } : {}),
               placedCopy: (task, computer) =>
                 placedCopyOf(tasks.get(task), computer, options.placedCopyFolder?.(computer, task)),

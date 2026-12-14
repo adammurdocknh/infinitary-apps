@@ -40,7 +40,7 @@ function home() {
         },
       },
       userData,
-      worktreesDir: join(userData, "worktrees"),
+      worktreesDir: () => join(userData, "worktrees"),
       beforeUse: async () => {},
       supervisor: {
         cards: {

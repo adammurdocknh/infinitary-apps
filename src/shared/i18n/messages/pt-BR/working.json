@@ -1,0 +1,12 @@
+{
+  "workingCopiesFolderCannotWrite": "O Infinitary não consegue gravar em {path}. Escolha uma pasta em que ele possa gravar.",
+  "workingCopiesFolderCannotWriteMac": "O Infinitary não consegue gravar em {path}. No Mac, permita que o Infinitary use volumes removíveis ou esta pasta em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas e tente de novo.",
+  "workingCopiesFolderDiskMissing": "A pasta das cópias de trabalho {path} não está disponível, então a tarefa não começou. Conecte o disco dela ou escolha outra pasta em Configurações → Projetos.",
+  "workingCopiesFolderHoldsCopies": "Estas tarefas ainda mantêm cópias de trabalho neste computador: {tasks}. Conclua ou descarte as tarefas e depois mude a pasta.",
+  "workingCopiesFolderInsideData": "{path} está dentro dos dados do próprio Infinitary. Escolha uma pasta fora deles.",
+  "workingCopiesFolderInsideProject": "{path} está dentro de um projeto. Escolha uma pasta que nenhum projeto contenha.",
+  "workingCopiesFolderNeedsUpdate": "{name} precisa ser atualizado antes que a pasta das cópias de trabalho possa ser definida aqui.",
+  "workingCopiesFolderNoLinks": "O disco que contém {path} não consegue criar links nem manter permissões de arquivo, como os discos exFAT e FAT. Escolha uma pasta em outro disco.",
+  "workingCopiesFolderNotAbsolute": "{path} não é um caminho completo. Informe o caminho completo de uma pasta.",
+  "workingCopiesFolderNotThere": "Não há nenhuma pasta em {path}."
+}

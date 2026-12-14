@@ -34,7 +34,7 @@ type TasksReader = Pick<
 >;
 
 export type ClosedTaskFilesOptions = {
-  paths: Pick<AppPaths, "crewmatesDir" | "worktreeTrashDir">;
+  paths: Pick<AppPaths, "crewmatesDir" | "leftoversTrashDir">;
   tasks: TasksReader;
   /** Deletes a folder already moved into the trash, below the UI (`WorkspaceService`). */
   deleteInBackground: (dir: string) => void;
@@ -275,7 +275,7 @@ export class ClosedTaskFiles {
     if (until === null || record.closedAt === null || !this.options.keep) {
       const { removedFiles, bytes } = await removeTaskLeftovers(
         folder,
-        this.options.paths.worktreeTrashDir,
+        this.options.paths.leftoversTrashDir,
         record.id,
         APP_KEPT_PARTS,
         this.options.deleteInBackground,

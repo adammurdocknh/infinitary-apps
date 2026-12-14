@@ -2569,5 +2569,9 @@
   "settingsWebsiteSignInsSavedToday": "今天登入",
   "settingsWebsiteSignInsSavedYesterday": "昨天登入",
   "settingsWebsiteSignInsStorage": "它們保存在那台電腦的瀏覽器設定檔中，不在受保護的儲存空間中。",
-  "settingsWebsiteSignInsUnreachable": "目前無法向 {computer} 詢問它的網站。"
+  "settingsWebsiteSignInsUnreachable": "目前無法向 {computer} 詢問它的網站。",
+  "settingsWorkingCopiesFolderLabel": "{name} 上的工作副本資料夾",
+  "settingsWorkingCopiesLine": "工作副本存放在",
+  "settingsWorkingCopiesLineOn": "{name} 上的工作副本存放在",
+  "settingsWorkingCopiesSaveFailed": "無法變更工作副本的存放位置。請再試一次。"
 }

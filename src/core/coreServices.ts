@@ -77,6 +77,7 @@ import type { HomeBrowsers } from "./placed/placedBrowsers";
 import type { PlacedWork } from "./placed/placedWork";
 import type { ShellGroups } from "./placed/shellGroups";
 import type { WorkDevices } from "./placed/workDevices";
+import type { WorkingCopiesFolders } from "./placed/workingCopiesFolders";
 import type { MediatedFetch } from "./plugins/mediatedFetch";
 import type { SaidPolicies } from "./policy/computerPolicies";
 import type { LocalYes } from "./policy/localYes";
@@ -374,6 +375,8 @@ export type CoreServices = {
   /** Demand-only resource facts; does not choose or move a task. */
   computerResources: ComputerResources;
   computerResourceFeed: ComputerResourceFeed;
+  /** Where each computer keeps its working copies (Settings -> Projects). */
+  workingCopies: WorkingCopiesFolders;
   loadLine: LoadLine;
   computerLoads: ComputerLoads;
   automaticPlacement: AutomaticPlacement;

@@ -29,6 +29,8 @@ const OWN_POLICY = "this computer's own surface applies its own administrator's 
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
+const WORKING_COPIES_LINE = "a computer keeps its own working copies folder: this Mac's line has a picker, and every other computer's takes a typed path and is asked by its device id";
+
 const JOIN_HERE = "a first mate started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
 
 export const LEDGER: Ledger = {
@@ -189,6 +191,7 @@ export const LEDGER: Ledger = {
     "src/renderer/src/settings/devicesState.ts": [stands("link", DEVICES, 3)],
     "src/renderer/src/settings/DevicesTab.tsx": [stands("link", DEVICES, 1)],
     "src/renderer/src/settings/DeviceTopology.tsx": [stands("link", DEVICES, 1)],
+    "src/renderer/src/settings/WorkingCopiesFolderLine.tsx": [stands("one record", WORKING_COPIES_LINE, 1)],
     "src/renderer/src/settings/HomeMove.tsx": [stands("one record", "moving the home moves the one record to another computer", 1)],
     "src/shared/actions.ts": [
       stands(
@@ -352,6 +355,7 @@ export const LEDGER: Ledger = {
   },
 
   flags: {
+    "src/renderer/src/settings/WorkingCopiesFolderLine.tsx": [stands("one record", WORKING_COPIES_LINE, 1)],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 10)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
@@ -390,7 +394,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/workflowEvidence.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/routing/placementEngine.ts": [stands("one record", NULL_IS_HOME, 2)],
     "src/core/routing/router.ts": [stands("owns", "a placed task routes among the sign-ins of the computer it runs on, which that computer prepares", 8)],
-    "src/core/services.ts": [stands("link", HANDS_IN_ADAPTER, 17)],
+    "src/core/services.ts": [stands("link", HANDS_IN_ADAPTER, 18)],
     "src/core/storage/askStore.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/storage/settingsStore.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/tasks/closedTaskFiles.ts": [stands("owns", FILES_THERE, 8)],

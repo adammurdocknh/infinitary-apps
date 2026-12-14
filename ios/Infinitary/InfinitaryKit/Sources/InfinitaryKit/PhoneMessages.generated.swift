@@ -6894,6 +6894,10 @@ public enum PhoneMessages {
     public static func `settingsWebsiteSignInsSavedYesterday`() -> String { PhoneWords.format("settingsWebsiteSignInsSavedYesterday", []) }
     public static func `settingsWebsiteSignInsStorage`() -> String { PhoneWords.format("settingsWebsiteSignInsStorage", []) }
     public static func `settingsWebsiteSignInsUnreachable`(`computer`: String) -> String { PhoneWords.format("settingsWebsiteSignInsUnreachable", [`computer`]) }
+    public static func `settingsWorkingCopiesFolderLabel`(`name`: String) -> String { PhoneWords.format("settingsWorkingCopiesFolderLabel", [`name`]) }
+    public static func `settingsWorkingCopiesLine`() -> String { PhoneWords.format("settingsWorkingCopiesLine", []) }
+    public static func `settingsWorkingCopiesLineOn`(`name`: String) -> String { PhoneWords.format("settingsWorkingCopiesLineOn", [`name`]) }
+    public static func `settingsWorkingCopiesSaveFailed`() -> String { PhoneWords.format("settingsWorkingCopiesSaveFailed", []) }
     public static func `settleApprovalChanges`() -> String { PhoneWords.format("settleApprovalChanges", []) }
     public static func `settleApprovalChangesBy`(`who`: String) -> String { PhoneWords.format("settleApprovalChangesBy", [`who`]) }
     public static func `settleApprovalDraftAsks`(`who`: String) -> String { PhoneWords.format("settleApprovalDraftAsks", [`who`]) }
@@ -7534,6 +7538,16 @@ public enum PhoneMessages {
     public static func `welcomeStartersLead`() -> String { PhoneWords.format("welcomeStartersLead", []) }
     public static func `welcomeTasks`() -> String { PhoneWords.format("welcomeTasks", []) }
     public static func `welcomeTitle`() -> String { PhoneWords.format("welcomeTitle", []) }
+    public static func `workingCopiesFolderCannotWrite`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderCannotWrite", [`path`]) }
+    public static func `workingCopiesFolderCannotWriteMac`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderCannotWriteMac", [`path`]) }
+    public static func `workingCopiesFolderDiskMissing`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderDiskMissing", [`path`]) }
+    public static func `workingCopiesFolderHoldsCopies`(`tasks`: String) -> String { PhoneWords.format("workingCopiesFolderHoldsCopies", [`tasks`]) }
+    public static func `workingCopiesFolderInsideData`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderInsideData", [`path`]) }
+    public static func `workingCopiesFolderInsideProject`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderInsideProject", [`path`]) }
+    public static func `workingCopiesFolderNeedsUpdate`(`name`: String) -> String { PhoneWords.format("workingCopiesFolderNeedsUpdate", [`name`]) }
+    public static func `workingCopiesFolderNoLinks`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderNoLinks", [`path`]) }
+    public static func `workingCopiesFolderNotAbsolute`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderNotAbsolute", [`path`]) }
+    public static func `workingCopiesFolderNotThere`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderNotThere", [`path`]) }
     public static func `wrappedBrand`() -> String { PhoneWords.format("wrappedBrand", []) }
     public static func `wrappedFigurePhrase`(`label`: String, `value`: String) -> String { PhoneWords.format("wrappedFigurePhrase", [`label`, `value`]) }
     public static func `wrappedFile`() -> String { PhoneWords.format("wrappedFile", []) }
@@ -14468,6 +14482,10 @@ extension PhoneWords {
         "settingsWebsiteSignInsSavedYesterday": [],
         "settingsWebsiteSignInsStorage": [],
         "settingsWebsiteSignInsUnreachable": ["computer"],
+        "settingsWorkingCopiesFolderLabel": ["name"],
+        "settingsWorkingCopiesLine": [],
+        "settingsWorkingCopiesLineOn": ["name"],
+        "settingsWorkingCopiesSaveFailed": [],
         "settleApprovalChanges": [],
         "settleApprovalChangesBy": ["who"],
         "settleApprovalDraftAsks": ["who"],
@@ -15108,6 +15126,16 @@ extension PhoneWords {
         "welcomeStartersLead": [],
         "welcomeTasks": [],
         "welcomeTitle": [],
+        "workingCopiesFolderCannotWrite": ["path"],
+        "workingCopiesFolderCannotWriteMac": ["path"],
+        "workingCopiesFolderDiskMissing": ["path"],
+        "workingCopiesFolderHoldsCopies": ["tasks"],
+        "workingCopiesFolderInsideData": ["path"],
+        "workingCopiesFolderInsideProject": ["path"],
+        "workingCopiesFolderNeedsUpdate": ["name"],
+        "workingCopiesFolderNoLinks": ["path"],
+        "workingCopiesFolderNotAbsolute": ["path"],
+        "workingCopiesFolderNotThere": ["path"],
         "wrappedBrand": [],
         "wrappedFigurePhrase": ["label", "value"],
         "wrappedFile": [],

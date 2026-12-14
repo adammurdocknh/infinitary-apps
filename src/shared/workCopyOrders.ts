@@ -5,6 +5,7 @@ import {
   projectFileChangeSchema,
   projectSettingChangeSchema,
 } from "./projectFiles";
+import { workingCopiesFolderViewSchema } from "./repos";
 import {
   bundledRefSchema,
   bundleSchema,
@@ -47,6 +48,28 @@ const sourceFileSchema = z.object({
  * into `workOrders` (`work.ts`).
  */
 export const workingCopyOrders = {
+  /**
+   * The folder this computer keeps its working copies in (`working-copies-folder.md`):
+   * the data folder's own unless the person chose another there or from a view.
+   */
+  "inf:working-copy:folder": {
+    effect: "read",
+    request: z.tuple([]),
+    response: workingCopiesFolderViewSchema,
+  },
+  /**
+   * Chooses that folder, or null for the default. The computer checks the
+   * folder itself and answers its refusal in its own words, with the tasks
+   * whose working copies a change waits on.
+   */
+  "inf:working-copy:folder-set": {
+    effect: "change",
+    request: z.tuple([z.object({ path: z.string().min(1).max(4096).nullable() })]),
+    response: z.union([
+      workingCopiesFolderViewSchema,
+      z.object({ refused: z.string().max(2000), tasks: z.array(placedTaskIdSchema).optional() }),
+    ]),
+  },
   /**
    * Makes the task's working copy there: the project cloned there once,
    * then a working copy on the task's branch from where the project lives,

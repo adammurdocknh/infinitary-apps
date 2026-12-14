@@ -195,6 +195,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/wording-change-command.test.ts` | real git and node: the wording script run on a throwaway project, from a base commit and from an uncommitted edit | 5 s default |
 | `src/core/workspace/changeLines.test.ts` | real git: a change rebuilt on a batch, at the run's own priority | 5 s default |
 | `src/core/workspace/workspaceService.test.ts` | real git, at the run's own priority | 15 s |
+| `src/core/workspace/workspaceService.workingCopiesFolder.test.ts` | real git on a second disk, at the run's own priority | 30 s |
 | `src/core/workspace/clone.test.ts` | real git: the one clone of a project from a bare repository on disk, at the run's own priority | 5 s default (Mac whole file 1.4 s) |
 | `src/core/computers/copies.bounded.test.ts` | real git on the home's and a computer's working copies: every case of the rule that removing a copy at a close or in a leftover pass loses no unmerged work, four lanes at once, at the run's own priority | 90 s per side's sweep (Mac whole file 21 s of tests) |
 | `src/core/orchestrator/reviewCopy.bounded.test.ts` | real git on the home's and a computer's working copies: every case of the rule that a review's close and discard hold only on the work it made past the builder's version, four lanes at once, at the run's own priority | 110 s for the home's sweep and 185 s for the computer's (busy Mac fastest 22 s and 36 s) |
@@ -234,6 +235,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/placed/placedReach.approval.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority: a computer without the crew's approval held until the approval returns to Full access or it updates | 10 s |
 | `src/core/placed/placedJobs.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 10 s |
 | `src/core/placed/placedWorkingCopies.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 25 s (Linux check fastest slowest case 4.9 s) |
+| `src/core/placed/placedWorkingCopiesFolder.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 25 s, as `placedWorkingCopies.test.ts` |
 | `src/core/placed/placedRebuild.test.ts` | real git on both sides of a placed task's working copy, at the run's own priority | 25 s, as `placedWorkingCopies.test.ts` |
 | `src/core/placed/placedStuckStop.test.ts` | real git on both sides of a placed task's working copy and a computer's stop held halfway, at the run's own priority | 10 s (Mac slowest case 2.8 s) |
 | `src/core/placed/placedLostStarts.test.ts` | real git on both sides of a placed task's working copy and a connection that goes and comes back, at the run's own priority | 10 s |

@@ -736,6 +736,20 @@ export const projectsFolderViewSchema = z.object({
 });
 export type ProjectsFolderView = z.infer<typeof projectsFolderViewSchema>;
 
+/**
+ * Where a computer keeps its tasks' working copies (Settings -> Projects,
+ * "Working copies go in"): the folder, and whether the person chose it
+ * (`custom`) or it is the data folder's own. `update` marks a computer that
+ * runs work and is older than the setting: it has no folder to read, and
+ * must be updated first.
+ */
+export const workingCopiesFolderViewSchema = z.object({
+  path: z.string(),
+  custom: z.boolean(),
+  update: z.boolean().optional(),
+});
+export type WorkingCopiesFolderView = z.infer<typeof workingCopiesFolderViewSchema>;
+
 /** The one `repo_configured` payload Settings and `app_change project-settings` broadcast. */
 export function repoConfiguredEvent(repo: RepoView): {
   type: "repo_configured";

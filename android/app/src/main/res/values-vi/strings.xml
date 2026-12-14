@@ -7372,6 +7372,10 @@
     <string name="settingsWebsiteSignInsSavedYesterday">đăng nhập hôm qua</string>
     <string name="settingsWebsiteSignInsStorage">Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.</string>
     <string name="settingsWebsiteSignInsUnreachable">Hiện không thể hỏi %1$s về danh sách trang của máy.</string>
+    <string name="settingsWorkingCopiesFolderLabel">Thư mục bản sao làm việc trên %1$s</string>
+    <string name="settingsWorkingCopiesLine">Các bản sao làm việc nằm trong</string>
+    <string name="settingsWorkingCopiesLineOn">Các bản sao làm việc trên %1$s nằm trong</string>
+    <string name="settingsWorkingCopiesSaveFailed">Không thể đổi nơi lưu các bản sao làm việc. Vui lòng thử lại.</string>
     <string name="settleApprovalChanges">yêu cầu chỉnh sửa</string>
     <string name="settleApprovalChangesBy">%1$s yêu cầu chỉnh sửa</string>
     <string name="settleApprovalDraftAsks">nhấn sẽ mời %1$s, sau đó gộp ngay khi họ phê duyệt</string>
@@ -8042,6 +8046,16 @@
     <string name="welcomeStartersLead">Để bắt đầu, hãy nhấn một mục và hoàn thành câu:</string>
     <string name="welcomeTasks">Mọi yêu cầu đều có một hồ sơ tại đây.</string>
     <string name="welcomeTitle">Cách chúng ta làm việc</string>
+    <string name="workingCopiesFolderCannotWrite">Infinitary không thể ghi vào %1$s. Hãy chọn một thư mục mà nó được phép ghi.</string>
+    <string name="workingCopiesFolderCannotWriteMac">Infinitary không thể ghi vào %1$s. Trên Mac, hãy cho phép Infinitary dùng ổ đĩa rời hoặc thư mục này trong Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Tệp &amp; Thư mục, rồi thử lại.</string>
+    <string name="workingCopiesFolderDiskMissing">Không tìm thấy thư mục bản sao làm việc %1$s nên tác vụ chưa bắt đầu. Hãy cắm ổ đĩa của nó hoặc chọn thư mục khác trong Cài đặt → Dự án.</string>
+    <string name="workingCopiesFolderHoldsCopies">Các tác vụ này vẫn giữ bản sao làm việc trên máy tính này: %1$s. Hãy hoàn tất hoặc bỏ chúng rồi mới đổi thư mục.</string>
+    <string name="workingCopiesFolderInsideData">%1$s nằm trong dữ liệu riêng của Infinitary. Hãy chọn thư mục bên ngoài đó.</string>
+    <string name="workingCopiesFolderInsideProject">%1$s nằm trong một dự án. Hãy chọn thư mục không thuộc dự án nào.</string>
+    <string name="workingCopiesFolderNeedsUpdate">Cần cập nhật %1$s trước khi đặt thư mục bản sao làm việc tại đây.</string>
+    <string name="workingCopiesFolderNoLinks">Ổ đĩa chứa %1$s không tạo được liên kết và không giữ được quyền tệp, giống ổ exFAT và FAT. Hãy chọn thư mục trên ổ đĩa khác.</string>
+    <string name="workingCopiesFolderNotAbsolute">%1$s không phải đường dẫn đầy đủ. Hãy nhập đường dẫn đầy đủ của một thư mục.</string>
+    <string name="workingCopiesFolderNotThere">Không có thư mục nào tại %1$s.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

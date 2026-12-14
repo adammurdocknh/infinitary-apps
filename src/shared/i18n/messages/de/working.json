@@ -1,0 +1,12 @@
+{
+  "workingCopiesFolderCannotWrite": "Infinitary kann nicht in {path} schreiben. Wähle einen Ordner, in den es schreiben darf.",
+  "workingCopiesFolderCannotWriteMac": "Infinitary kann nicht in {path} schreiben. Erlaube auf dem Mac unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien & Ordner den Zugriff auf externe Volumes oder diesen Ordner und versuche es dann erneut.",
+  "workingCopiesFolderDiskMissing": "Der Ordner für Arbeitskopien {path} ist nicht vorhanden, deshalb wurde die Aufgabe nicht gestartet. Schließe den Datenträger an oder wähle in den Einstellungen → Projekte einen anderen Ordner.",
+  "workingCopiesFolderHoldsCopies": "Diese Aufgaben halten auf diesem Computer noch Arbeitskopien: {tasks}. Schließe sie ab oder verwirf sie und ändere dann den Ordner.",
+  "workingCopiesFolderInsideData": "{path} liegt in den eigenen Daten von Infinitary. Wähle einen Ordner außerhalb davon.",
+  "workingCopiesFolderInsideProject": "{path} liegt in einem Projekt. Wähle einen Ordner, der in keinem Projekt liegt.",
+  "workingCopiesFolderNeedsUpdate": "{name} muss aktualisiert werden, bevor der Ordner für Arbeitskopien hier festgelegt werden kann.",
+  "workingCopiesFolderNoLinks": "Der Datenträger mit {path} kann keine Links anlegen und keine Dateiberechtigungen speichern, wie es bei exFAT und FAT der Fall ist. Wähle einen Ordner auf einem anderen Datenträger.",
+  "workingCopiesFolderNotAbsolute": "{path} ist kein vollständiger Pfad. Gib den vollständigen Pfad eines Ordners an.",
+  "workingCopiesFolderNotThere": "Unter {path} gibt es keinen Ordner."
+}

@@ -2669,5 +2669,9 @@
   "settingsWebsiteSignInsSavedToday": "connecté aujourd’hui",
   "settingsWebsiteSignInsSavedYesterday": "connecté hier",
   "settingsWebsiteSignInsStorage": "Ils restent dans le profil de navigateur de cet ordinateur, et non dans le stockage protégé.",
-  "settingsWebsiteSignInsUnreachable": "Impossible de demander ses sites à {computer} pour l’instant."
+  "settingsWebsiteSignInsUnreachable": "Impossible de demander ses sites à {computer} pour l’instant.",
+  "settingsWorkingCopiesFolderLabel": "Dossier des copies de travail sur {name}",
+  "settingsWorkingCopiesLine": "Les copies de travail vont dans",
+  "settingsWorkingCopiesLineOn": "Les copies de travail sur {name} vont dans",
+  "settingsWorkingCopiesSaveFailed": "Impossible de changer l’emplacement des copies de travail. Réessaie."
 }

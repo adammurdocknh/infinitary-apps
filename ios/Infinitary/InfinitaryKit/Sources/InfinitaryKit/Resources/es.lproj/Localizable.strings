@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "sesión iniciada ayer";
 "settingsWebsiteSignInsStorage" = "Se quedan en el perfil de navegador de esa computadora, no en el almacenamiento protegido.";
 "settingsWebsiteSignInsUnreachable" = "No se pudo preguntar a %1$@ por sus sitios en este momento.";
+"settingsWorkingCopiesFolderLabel" = "Carpeta de copias de trabajo en %1$@";
+"settingsWorkingCopiesLine" = "Las copias de trabajo van en";
+"settingsWorkingCopiesLineOn" = "Las copias de trabajo en %1$@ van en";
+"settingsWorkingCopiesSaveFailed" = "No se pudo cambiar dónde van las copias de trabajo. Inténtalo de nuevo.";
 "settleApprovalChanges" = "cambios solicitados";
 "settleApprovalChangesBy" = "%1$@ pidió cambios";
 "settleApprovalDraftAsks" = "tu clic pide revisión a %1$@ y fusiona cuando la aprueben";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "Para empezar, presiona una y termina la frase:";
 "welcomeTasks" = "Cada petición tiene un registro aquí.";
 "welcomeTitle" = "Cómo trabajamos";
+"workingCopiesFolderCannotWrite" = "Infinitary no puede escribir en %1$@. Elige una carpeta en la que pueda escribir.";
+"workingCopiesFolderCannotWriteMac" = "Infinitary no puede escribir en %1$@. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.";
+"workingCopiesFolderDiskMissing" = "La carpeta de copias de trabajo %1$@ no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.";
+"workingCopiesFolderHoldsCopies" = "Estas tareas aún tienen copias de trabajo en este equipo: %1$@. Termínalas o descártalas y luego cambia la carpeta.";
+"workingCopiesFolderInsideData" = "%1$@ está dentro de los datos propios de Infinitary. Elige una carpeta fuera de ellos.";
+"workingCopiesFolderInsideProject" = "%1$@ está dentro de un proyecto. Elige una carpeta que ningún proyecto contenga.";
+"workingCopiesFolderNeedsUpdate" = "%1$@ debe actualizarse antes de poder fijar aquí su carpeta de copias de trabajo.";
+"workingCopiesFolderNoLinks" = "El disco que contiene %1$@ no puede crear enlaces ni conservar permisos de archivo, como ocurre con los discos exFAT y FAT. Elige una carpeta en otro disco.";
+"workingCopiesFolderNotAbsolute" = "%1$@ no es una ruta completa. Indica la ruta completa de una carpeta.";
+"workingCopiesFolderNotThere" = "No hay ninguna carpeta en %1$@.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

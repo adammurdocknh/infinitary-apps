@@ -1418,6 +1418,28 @@ const actionLines = {
     readValue: (current) => ({ path: (current as { path: string }).path }),
     done: (v) => `new projects now go in ${v.path}`,
   },
+  "working-copies-folder": {
+    area: "projects",
+    tier: "own-words",
+    change: "inf:working-copies:folder:set",
+    current: null,
+    value: z.strictObject({
+      path: z.string().trim().min(1).nullable(),
+      computer: z.string().trim().min(1).max(64).optional(),
+    }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Where a computer keeps its tasks' working copies; null restores the data folder, and computer is this-mac (the default) or a device id. Only on the captain's own words. Existing copies stay put, so the change is refused while that computer holds any, naming their tasks; a missing folder, one inside Infinitary's data or a project, or one on a disk that cannot keep links or permissions is refused.",
+    toRequest: (v, _current, expandHome) => [
+      (v.computer as string | undefined) ?? "this-mac",
+      v.path === null ? null : expandHome(v.path as string),
+    ],
+    readValue: () => ({ path: null }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) =>
+      v.path === null
+        ? "working copies now go in the data folder"
+        : `working copies now go in ${v.path}`,
+  },
   ...batchLines,
   "cost-limit": {
     area: "intelligence",

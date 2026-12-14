@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "b083965ba875514e"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "aa29f8ec21026628"
   "#several-repositories-in-one-project":
@@ -59,6 +59,11 @@ A linha **Adicionar projeto** tem quatro botões:
 Um projeto clonado ou novo vai para a sua pasta de projetos.
 A linha **Novos projetos vão para** mostra essa pasta, e **Escolher pasta** a muda.
 Os projetos que você já adicionou nunca saem do lugar quando você a muda.
+
+Cada computador também guarda as cópias de trabalho de suas tarefas em uma pasta.
+A linha **As cópias de trabalho vão para** mostra a pasta deste computador, e cada outro computador que recebe trabalho tem a sua.
+**Escolher pasta** muda a pasta, e **Usar a padrão** volta para a pasta própria do Infinitary.
+A mudança espera até que esse computador não tenha mais cópias de trabalho, e a pasta precisa estar em um disco que preserve links e permissões, então não serve um disco FAT ou exFAT.
 
 **Chave das tarefas** é opcional.
 Digite até quatro letras ou números, e as tarefas do próximo projeto são numeradas com ela.

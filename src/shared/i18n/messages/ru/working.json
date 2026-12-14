@@ -1,0 +1,12 @@
+{
+  "workingCopiesFolderCannotWrite": "Infinitary не может записывать в {path}. Выберите папку, в которую он может записывать.",
+  "workingCopiesFolderCannotWriteMac": "Infinitary не может записывать в {path}. На Mac разрешите Infinitary использовать внешние тома или эту папку в Системных настройках → Конфиденциальность и безопасность → Файлы и папки и повторите попытку.",
+  "workingCopiesFolderDiskMissing": "Папка рабочих копий {path} недоступна, поэтому задача не началась. Подключите её диск или выберите другую папку в Настройки → Проекты.",
+  "workingCopiesFolderHoldsCopies": "У этих задач на этом компьютере ещё есть рабочие копии: {tasks}. Завершите или отмените их, затем смените папку.",
+  "workingCopiesFolderInsideData": "{path} находится внутри собственных данных Infinitary. Выберите папку вне их.",
+  "workingCopiesFolderInsideProject": "{path} находится внутри проекта. Выберите папку, которую не содержит ни один проект.",
+  "workingCopiesFolderNeedsUpdate": "Прежде чем задать здесь папку рабочих копий, нужно обновить компьютер {name}.",
+  "workingCopiesFolderNoLinks": "Диск с {path} не умеет создавать ссылки и хранить права доступа к файлам, как диски exFAT и FAT. Выберите папку на другом диске.",
+  "workingCopiesFolderNotAbsolute": "{path} — не полный путь. Укажите полный путь к папке.",
+  "workingCopiesFolderNotThere": "По пути {path} нет папки."
+}

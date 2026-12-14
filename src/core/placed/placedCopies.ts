@@ -11,6 +11,7 @@ import { forgeOf } from "@shared/forge";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidLine } from "@shared/i18n/said";
 import type { AwayCopy } from "@shared/placement";
+import type { WorkingCopiesFolderView } from "@shared/repos";
 import {
   CHECKED_FILES_MAX_PER_ORDER,
   PLACED_COPY_CHUNK_BYTES,
@@ -151,6 +152,8 @@ const WORKING_COPY_ADOPT_BRANCH = contractChange("working-copy-adopt-branch");
 const REVIEW_SINCE_READ = contractChange("review-since-read");
 /** A keep there saves always, a retire there discards, and files are checked there (`working-copy-shape.md`). */
 const WORKING_COPY_SHAPE = contractChange("working-copy-shape");
+/** A computer there keeps its working copies in a folder the person chooses (`working-copies-folder.md`). */
+const WORKING_COPIES_FOLDER = contractChange("working-copies-folder");
 
 export class PreparationUnknown extends Error {}
 export class PreparationFailed extends Error {}
@@ -1642,6 +1645,40 @@ export class PlacedCopies {
   ): Promise<WorkOrderResponse<C>> {
     const raw = await this.options.devices.ask(deviceId, channel, args);
     return workOrders[channel].response.parse(raw) as WorkOrderResponse<C>;
+  }
+
+  /** Whether the computer keeps its working copies in a folder the person chooses. */
+  takesWorkingCopiesFolder(deviceId: string): boolean {
+    return listsChange(this.options.devices.version(deviceId)?.changes, WORKING_COPIES_FOLDER);
+  }
+
+  /** The folder that computer keeps its working copies in; an older one is marked to update first. */
+  async folder(deviceId: string): Promise<WorkingCopiesFolderView> {
+    if (!this.takesWorkingCopiesFolder(deviceId)) return { path: "", custom: false, update: true };
+    return this.ask(deviceId, "inf:working-copy:folder", []);
+  }
+
+  /**
+   * Chooses the folder that computer keeps its working copies in. Its
+   * refusal reads in its own words; a change that waits on working copies
+   * names the tasks here, by their keys.
+   */
+  async setFolder(
+    deviceId: string,
+    path: string | null,
+    keyOf: (task: string) => string,
+  ): Promise<WorkingCopiesFolderView> {
+    if (!this.takesWorkingCopiesFolder(deviceId))
+      throw new Error(
+        m.workingCopiesFolderNeedsUpdate({ name: this.options.deviceName(deviceId) }),
+      );
+    const answer = await this.ask(deviceId, "inf:working-copy:folder-set", [{ path }]);
+    if (!("refused" in answer)) return answer;
+    if (answer.tasks?.length)
+      throw new Error(
+        m.workingCopiesFolderHoldsCopies({ tasks: answer.tasks.map(keyOf).join(", ") }),
+      );
+    throw new Error(answer.refused);
   }
 
   /** Seal the queues and wait for every admitted operation before SQLite closes. */

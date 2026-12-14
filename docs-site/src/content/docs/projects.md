@@ -33,6 +33,11 @@ A cloned or new project goes into your projects folder.
 The line **New projects go in** shows that folder, and **Choose folder** changes it.
 Projects you already added never move when you change it.
 
+Each computer keeps its tasks' working copies in a folder too.
+The line **Working copies go in** shows this computer's folder, and each other computer that takes work has a line of its own.
+**Choose folder** changes it, and **Use default** goes back to Infinitary's own folder.
+A change waits until that computer holds no working copies, and the folder must be on a disk that keeps links and permissions, so not a FAT or exFAT disk.
+
 **Task key** is optional.
 Type up to four letters or digits, and the next project's tasks are numbered with it.
 Leave it empty, and Infinitary makes a key from the project's name.

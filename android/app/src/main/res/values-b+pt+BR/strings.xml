@@ -7852,6 +7852,10 @@
     <string name="settingsWebsiteSignInsSavedYesterday">login ontem</string>
     <string name="settingsWebsiteSignInsStorage">Eles ficam no perfil de navegador desse computador, não no armazenamento protegido.</string>
     <string name="settingsWebsiteSignInsUnreachable">Não foi possível perguntar a %1$s quais são os sites dele agora.</string>
+    <string name="settingsWorkingCopiesFolderLabel">Pasta das cópias de trabalho em %1$s</string>
+    <string name="settingsWorkingCopiesLine">As cópias de trabalho vão para</string>
+    <string name="settingsWorkingCopiesLineOn">As cópias de trabalho em %1$s vão para</string>
+    <string name="settingsWorkingCopiesSaveFailed">Não foi possível mudar para onde vão as cópias de trabalho. Tente de novo.</string>
     <string name="settleApprovalChanges">mudanças solicitadas</string>
     <string name="settleApprovalChangesBy">mudanças pedidas por %1$s</string>
     <string name="settleApprovalDraftAsks">seu clique pede revisão a %1$s e mescla quando aprovarem</string>
@@ -8552,6 +8556,16 @@
     <string name="welcomeStartersLead">Para começar, pressione um e complete a frase:</string>
     <string name="welcomeTasks">Todo pedido ganha um registro aqui.</string>
     <string name="welcomeTitle">Como trabalhamos</string>
+    <string name="workingCopiesFolderCannotWrite">O Infinitary não consegue gravar em %1$s. Escolha uma pasta em que ele possa gravar.</string>
+    <string name="workingCopiesFolderCannotWriteMac">O Infinitary não consegue gravar em %1$s. No Mac, permita que o Infinitary use volumes removíveis ou esta pasta em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas e tente de novo.</string>
+    <string name="workingCopiesFolderDiskMissing">A pasta das cópias de trabalho %1$s não está disponível, então a tarefa não começou. Conecte o disco dela ou escolha outra pasta em Configurações → Projetos.</string>
+    <string name="workingCopiesFolderHoldsCopies">Estas tarefas ainda mantêm cópias de trabalho neste computador: %1$s. Conclua ou descarte as tarefas e depois mude a pasta.</string>
+    <string name="workingCopiesFolderInsideData">%1$s está dentro dos dados do próprio Infinitary. Escolha uma pasta fora deles.</string>
+    <string name="workingCopiesFolderInsideProject">%1$s está dentro de um projeto. Escolha uma pasta que nenhum projeto contenha.</string>
+    <string name="workingCopiesFolderNeedsUpdate">%1$s precisa ser atualizado antes que a pasta das cópias de trabalho possa ser definida aqui.</string>
+    <string name="workingCopiesFolderNoLinks">O disco que contém %1$s não consegue criar links nem manter permissões de arquivo, como os discos exFAT e FAT. Escolha uma pasta em outro disco.</string>
+    <string name="workingCopiesFolderNotAbsolute">%1$s não é um caminho completo. Informe o caminho completo de uma pasta.</string>
+    <string name="workingCopiesFolderNotThere">Não há nenhuma pasta em %1$s.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

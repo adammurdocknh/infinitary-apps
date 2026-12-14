@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { LOCAL_DOOR_FOLDER } from "../shared/connection";
 import { PHONE_DOOR_FOLDER } from "../shared/phoneLink";
+import { WorkingCopiesFolder } from "./workspace/workingCopiesFolder";
 
 /** The personal workspace's fleet-root name; the repo registry refuses it for anything else. */
 export const PERSONAL_WORKSPACE_NAME = "personal";
@@ -100,13 +101,26 @@ export type AppPaths = {
   piAgentDir: string;
   /** Per-crewmate session dirs: crewmates/<taskId>/sessions/. */
   crewmatesDir: string;
-  /** Worktree-per-task area (decision D-8). */
+  /**
+   * Worktree-per-task area (decision D-8). A live reading: it follows this
+   * computer's working copies folder (`workingCopies`), so no reader holds
+   * a stale one, and the data folder's own `worktrees/` is the default.
+   */
   worktreesDir: string;
   /**
    * Retired worktrees awaiting deletion: moved here in one rename so a
    * settle never waits on deleting the tree; emptied in the background.
+   * Live like `worktreesDir`, on the same disk as the copies.
    */
   worktreeTrashDir: string;
+  /**
+   * The data folder's own trash, for a closed task's leftover files, which
+   * leave by rename from `crewmates/<task>/` whatever folder the copies
+   * are in.
+   */
+  leftoversTrashDir: string;
+  /** The one owner of where this computer's working copies go. */
+  workingCopies: WorkingCopiesFolder;
   /**
    * Kept working files: a closed task's evidence, temporary folder and other
    * crewmate leftovers, moved here instead of deleted while the person keeps
@@ -119,7 +133,8 @@ export type AppPaths = {
    * Warm working copies between tasks (the worktree pool): a closed task's
    * tree, saved and reset clean with its dependencies kept, parked here
    * until the next task on the same repository takes it. Same volume as
-   * the worktrees area, so parking and taking one are renames.
+   * the worktrees area, so parking and taking one are renames. Live like
+   * `worktreesDir`.
    */
   worktreePoolDir: string;
   /**
@@ -186,6 +201,7 @@ export type AppPaths = {
 };
 
 export function appPathsFor(userData: string): AppPaths {
+  const workingCopies = WorkingCopiesFolder.at(userData);
   return {
     userData,
     authDir: join(userData, "auth"),
@@ -208,10 +224,18 @@ export function appPathsFor(userData: string): AppPaths {
     localDoorDir: join(userData, LOCAL_DOOR_FOLDER),
     piAgentDir: join(userData, "pi-agent"),
     crewmatesDir: join(userData, "crewmates"),
-    worktreesDir: join(userData, "worktrees"),
-    worktreeTrashDir: join(userData, "worktree-trash"),
+    get worktreesDir() {
+      return workingCopies.worktreesDir();
+    },
+    get worktreeTrashDir() {
+      return workingCopies.trashDir();
+    },
+    leftoversTrashDir: workingCopies.leftoversTrashDir(),
+    workingCopies,
     keptFilesDir: join(userData, "kept-files"),
-    worktreePoolDir: join(userData, "worktree-pool"),
+    get worktreePoolDir() {
+      return workingCopies.poolDir();
+    },
     fleetDir: join(userData, "fleet"),
     personalWorkspaceDir: join(userData, "fleet", PERSONAL_WORKSPACE_NAME),
     personalCacheDir: join(userData, "cache", "personal"),

@@ -2569,5 +2569,9 @@
   "settingsWebsiteSignInsSavedToday": "đăng nhập hôm nay",
   "settingsWebsiteSignInsSavedYesterday": "đăng nhập hôm qua",
   "settingsWebsiteSignInsStorage": "Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.",
-  "settingsWebsiteSignInsUnreachable": "Hiện không thể hỏi {computer} về danh sách trang của máy."
+  "settingsWebsiteSignInsUnreachable": "Hiện không thể hỏi {computer} về danh sách trang của máy.",
+  "settingsWorkingCopiesFolderLabel": "Thư mục bản sao làm việc trên {name}",
+  "settingsWorkingCopiesLine": "Các bản sao làm việc nằm trong",
+  "settingsWorkingCopiesLineOn": "Các bản sao làm việc trên {name} nằm trong",
+  "settingsWorkingCopiesSaveFailed": "Không thể đổi nơi lưu các bản sao làm việc. Vui lòng thử lại."
 }

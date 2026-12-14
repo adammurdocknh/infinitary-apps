@@ -12,23 +12,29 @@ import { clearManagedOriginPush, git } from "../workspace/git";
  * `refs/infinitary/`, which another run of the app on the same project may
  * also hold.
  */
-export async function undoProjectSettings(repo: string, dataDir: string): Promise<void> {
+export async function undoProjectSettings(
+  repo: string,
+  dataDir: string,
+  ...alsoInside: string[]
+): Promise<void> {
   await clearManagedOriginPush(repo);
   const common = resolve(
     repo,
     await git(repo, ["rev-parse", "--path-format=absolute", "--git-common-dir"]),
   );
-  for (const link of worktreeLinksInside(common, dataDir)) removeAll(link);
+  for (const link of worktreeLinksInside(common, [dataDir, ...alsoInside])) removeAll(link);
 }
 
 /**
  * The repository's links to working copies that live inside the data folder:
  * git keeps one folder per working copy under its common directory, whose
  * `gitdir` file names where the copy is. Removing the link is what `git
- * worktree prune` would do once the folder is gone; the folder is still there
- * now, and every other working copy keeps its link.
+ * worktree prune` would do once the folder is gone, and it also takes a
+ * lock a copy on another disk carries; the folder is still there now, and
+ * every other working copy keeps its link. `roots` are the data folder and
+ * a working copies folder the person chose.
  */
-function worktreeLinksInside(commonDir: string, dataDir: string): string[] {
+function worktreeLinksInside(commonDir: string, roots: readonly string[]): string[] {
   const linksDir = join(commonDir, "worktrees");
   let names: string[];
   try {
@@ -36,7 +42,7 @@ function worktreeLinksInside(commonDir: string, dataDir: string): string[] {
   } catch {
     return [];
   }
-  const inside = real(dataDir);
+  const insides = roots.map(real);
   return names
     .map((name) => join(linksDir, name))
     .filter((link) => {
@@ -47,7 +53,7 @@ function worktreeLinksInside(commonDir: string, dataDir: string): string[] {
         return false;
       }
       const copy = real(resolve(link, gitdir));
-      return copy !== inside && within(inside, copy);
+      return insides.some((inside) => copy !== inside && within(inside, copy));
     });
 }
 

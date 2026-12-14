@@ -64,6 +64,7 @@ import {
   workTips,
   worktreeTree,
 } from "./unmergedWork";
+import type { WorkingCopiesFolder } from "./workingCopiesFolder";
 import { WorktreePool, type WorktreePoolOptions } from "./worktreePool";
 
 const execFileAsync = promisify(execFile);
@@ -139,7 +140,16 @@ export type DependencyInstall =
 export type WorkspacePaths = Pick<
   AppPaths,
   "worktreesDir" | "worktreeTrashDir" | "worktreePoolDir" | "defaultWorkspaceDir"
->;
+> & {
+  /**
+   * This computer's working copies folder (`WorkingCopiesFolder`), whose
+   * live folders the three above read. Absent, the folders never change and
+   * sit on the data folder's disk.
+   */
+  workingCopies?: Pick<WorkingCopiesFolder, "assertReady" | "elsewhere" | "sweepLeftBehind">;
+  /** The data folder's trash, swept at boot beside the copies' own when they differ. */
+  leftoversTrashDir?: string;
+};
 
 export type WorkspaceServiceOptions = {
   /** The pnpm executable; tests point it at a stub. */
@@ -309,7 +319,11 @@ export class WorkspaceService {
     this.pool =
       options.pool === false
         ? null
-        : new WorktreePool(paths.worktreePoolDir, (dir) => this.discardDir(dir), options.pool);
+        : new WorktreePool(
+            () => paths.worktreePoolDir,
+            (dir) => this.discardDir(dir),
+            options.pool,
+          );
   }
 
   /**
@@ -700,6 +714,8 @@ export class WorkspaceService {
     fromBranch?: string,
   ): Promise<TaskWorkspace> {
     const started = Date.now();
+    // A folder whose disk is unplugged refuses the start; the copy never lands in the data folder instead.
+    this.paths.workingCopies?.assertReady();
     const at = startAt && "headSha" in startAt ? startAt : undefined;
     const repo = repoDir ?? (await this.ensureDefaultRepo());
     const cwd = join(this.paths.worktreesDir, taskId);
@@ -766,6 +782,7 @@ export class WorkspaceService {
         }
       }
       if (source === "new") await git(repo, ["worktree", "add", ...add]);
+      await this.lockElsewhere(repo, cwd);
       if (remote) await inheritWorktreeRemotes(repo, cwd, remote);
       await markTaskBranch(repo, branch, taskId);
       return {
@@ -1463,6 +1480,7 @@ export class WorkspaceService {
     // directory: there is no worktree, and the fallback below would delete
     // that folder with everything in it (INF-585).
     if (!workspace.cwd || holds(workspace.cwd, workspace.repoDir)) return;
+    await this.unlockCopy(workspace.repoDir, workspace.cwd);
     // Optional metadata cleanup must not prevent retirement when the project moved or vanished.
     await releaseTaskRemote(workspace.repoDir, workspace.branch).catch((error: unknown) => {
       console.warn("[workspace] task remote cleanup was unavailable:", gitFailure(error));
@@ -1525,6 +1543,35 @@ export class WorkspaceService {
   }
 
   /**
+   * A copy on another disk than the data folder is locked in git, so a
+   * `git worktree prune` run while that disk is unplugged keeps its
+   * bookkeeping instead of forgetting a copy that is only out of reach.
+   * Never throws: a copy that stays unlocked is only as safe as before.
+   */
+  private async lockElsewhere(repoDir: string, cwd: string): Promise<void> {
+    if (!this.paths.workingCopies?.elsewhere()) return;
+    // i18n-exempt: the reason git prints for the lock, never shown by the app
+    await git(repoDir, ["worktree", "lock", "--reason", "Infinitary working copy", cwd]).catch(
+      (error: unknown) => {
+        console.warn("[workspace] could not lock a working copy:", gitFailure(error));
+      },
+    );
+  }
+
+  /** Unlocks a copy before it moves or goes: git refuses to move or remove a locked one. */
+  private async unlockCopy(repoDir: string, cwd: string): Promise<void> {
+    if (!this.paths.workingCopies?.elsewhere()) return;
+    await git(repoDir, ["worktree", "unlock", cwd]).catch(() => {
+      // Not locked, or not a worktree of this repository: nothing to unlock.
+    });
+  }
+
+  /** Retires the idle spare copies of the folder being left (`WorkingCopiesFolder.set`). */
+  async retireSpareCopies(): Promise<void> {
+    await this.pool?.retireIdle();
+  }
+
+  /**
    * Boot: finish the pool returns a quit interrupted, and retire idle trees
    * past the pool's budget or age. Runs in the background; never throws.
    */
@@ -1547,13 +1594,20 @@ export class WorkspaceService {
    * cannot be deleted now is tried again at the next boot.
    */
   sweepTrash(): void {
-    let entries: string[];
-    try {
-      entries = readdirSync(this.paths.worktreeTrashDir);
-    } catch {
-      return;
+    const trashes = new Set([this.paths.worktreeTrashDir]);
+    if (this.paths.leftoversTrashDir) trashes.add(this.paths.leftoversTrashDir);
+    for (const trash of trashes) {
+      let entries: string[];
+      try {
+        entries = readdirSync(trash);
+      } catch {
+        continue;
+      }
+      for (const entry of entries) this.deleteInBackground(join(trash, entry));
     }
-    for (const entry of entries) this.deleteInBackground(join(this.paths.worktreeTrashDir, entry));
+    void this.paths.workingCopies
+      ?.sweepLeftBehind((dir) => rm(dir, { recursive: true, force: true }))
+      .catch(() => undefined);
   }
 
   async deletionsSettled(): Promise<void> {

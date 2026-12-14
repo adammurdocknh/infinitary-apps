@@ -2819,5 +2819,9 @@
   "settingsWebsiteSignInsSavedToday": "سُجّل الدخول اليوم",
   "settingsWebsiteSignInsSavedYesterday": "سُجّل الدخول أمس",
   "settingsWebsiteSignInsStorage": "تبقى في ملف متصفح ذلك الحاسوب، لا في التخزين المحمي.",
-  "settingsWebsiteSignInsUnreachable": "تعذّر سؤال {computer} عن مواقعه الآن."
+  "settingsWebsiteSignInsUnreachable": "تعذّر سؤال {computer} عن مواقعه الآن.",
+  "settingsWorkingCopiesFolderLabel": "مجلد نسخ العمل على {name}",
+  "settingsWorkingCopiesLine": "توضع نسخ العمل في",
+  "settingsWorkingCopiesLineOn": "توضع نسخ العمل على {name} في",
+  "settingsWorkingCopiesSaveFailed": "تعذّر تغيير مكان نسخ العمل. حاول مرة أخرى."
 }

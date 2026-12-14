@@ -24026,6 +24026,11 @@ ${events}` : prompt;
     path: string(),
     custom: boolean()
   });
+  object({
+    path: string(),
+    custom: boolean(),
+    update: boolean().optional()
+  });
   const BUILTIN_RUNBOOK_WORDS = {
     architecture: {
       name: settingsRunbookArchitectureName,

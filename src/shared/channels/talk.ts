@@ -26,6 +26,7 @@ import {
   repoSetupResultSchema,
   repoSetupSpecSchema,
   repoViewSchema,
+  workingCopiesFolderViewSchema,
 } from "../repos";
 import { takeBackRequestSchema, takeBackResultSchema } from "../takeBack";
 import { moveOptionsSchema } from "../tasks";
@@ -438,5 +439,23 @@ export const talkChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(4096).nullable()]),
     response: projectsFolderViewSchema,
+  },
+  // Where a computer keeps its tasks' working copies (Settings -> Projects,
+  // "Working copies go in"): the computer is `this-mac` or a device id. Null
+  // puts it back to the data folder; copies already made never move, so a
+  // change waits until that computer holds none.
+  "inf:working-copies:folder": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: workingCopiesFolderViewSchema,
+  },
+  "inf:working-copies:folder:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), z.string().min(1).max(4096).nullable()]),
+    response: workingCopiesFolderViewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

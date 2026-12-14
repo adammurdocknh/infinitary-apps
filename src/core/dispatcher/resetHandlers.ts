@@ -105,6 +105,10 @@ export function resetDeps(services: CoreServices): ResetPrepareDeps {
         .list()
         .map((repo) => real(repo.path))
         .filter((path) => !within(real(dataDir()), path)),
-    undoProject: (folder) => undoProjectSettings(folder, dataDir()),
+    undoProject: (folder) => {
+      // Working copies in a chosen folder are links of the project too, and go with the reset.
+      const chosen = services.paths.workingCopies.chosen();
+      return undoProjectSettings(folder, dataDir(), ...(chosen ? [chosen] : []));
+    },
   };
 }

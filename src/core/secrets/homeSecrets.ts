@@ -46,7 +46,7 @@ export function startHomeSecrets({
     host: host.secrets,
     install: hostSecretsInstall(host.app),
     userData: paths.userData,
-    worktreesDir: paths.worktreesDir,
+    worktreesDir: () => paths.worktreesDir,
     placedCopyFolder: (computer, task) => placed.copyFolder(computer, task),
     beforeUse: beforeAct,
     supervisor,

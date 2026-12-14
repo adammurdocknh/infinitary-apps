@@ -37,6 +37,8 @@ export const RESET_OUTSIDE_KINDS = [
   "phone-keys",
   /** The command's link Settings made and the agent skill it wrote. */
   "command-link",
+  /** What Infinitary made in the working copies folder the person chose, outside the data folder. */
+  "working-copies-folder",
 ] as const;
 export type ResetOutsideKind = (typeof RESET_OUTSIDE_KINDS)[number];
 

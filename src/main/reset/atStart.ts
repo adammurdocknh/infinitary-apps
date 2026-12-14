@@ -94,6 +94,8 @@ async function clearAtStart(
     );
   if (kind === "start-entries")
     return (await answerBootCommand({ boot: ["--off"], help: null }, place.dataDir)).code === 0;
+  // Its record of the choice went with the folder, so only the running app, before the quit, could reach it.
+  if (kind === "working-copies-folder") return true;
   if (kind === "safe-storage") return clearSafeStorage({ ...place, appName: app.getName() });
   if (kind === "phone-keys") return clearPhoneKeys({ ...place, homeDir: homedir() });
   if (kind === "command-link")

@@ -94,6 +94,31 @@ A chosen key is normalized to capitals and refused in words when it is not 2-4 l
 The refusal comes before anything is cloned, created or linked, and for a clone it is never turned into a sign-in refusal.
 A project already on the list is answered as it is, with the key it has.
 
+## Where working copies go
+
+Each computer that runs work keeps its tasks' working copies in a folder of its own, the home's included (`WorkingCopiesFolder`, `src/core/workspace/workingCopiesFolder.ts`, the one owner on every computer).
+The default is the computer's data folder, as before, and choosing nothing moves nothing.
+A chosen folder holds `worktrees/`, `worktree-pool/`, `worktree-trash/` and the marker file `.infinitary-working-copies`, which a save writes and a start looks for; the three move together because the pool and the trash take a copy by rename, and a rename works on one disk only.
+The choice sits in `working-copies-folder.json` in that computer's data folder, never in the task record or the settings database, which move with the first mate.
+A task's leftover files and a kept task's files go to the data folder's own `worktree-trash/` whatever is chosen (`AppPaths.leftoversTrashDir`).
+
+A person sets it in Settings → Projects, on one line under "New projects go in" for this computer and one per computer that runs work: Choose folder and Use default on this Mac, a typed path from a view and for every other computer (`inf:working-copies:folder`, `inf:working-copies:folder:set`; for another computer the orders `inf:working-copy:folder` and `inf:working-copy:folder-set`).
+The first mate changes it on the person's own words through the action catalog's `working-copies-folder` line, with an optional `computer`.
+A computer that predates the `working-copies-folder` contract change is told to update first (`PlacedCopies.setFolder`).
+
+A save refuses, with the reason, and keeps the choice as it was:
+
+- a path that is not absolute, or a folder that is not there;
+- a folder inside Infinitary's data, a project or a clone;
+- a folder Infinitary cannot write to;
+- a disk that cannot make a hard link or a symbolic link, or keep a file's permissions, as exFAT and FAT cannot;
+- a change while that computer holds working copies, naming their tasks (`WorkingCopiesFolderRefused.tasks`); once it holds none, the idle spare copies of the folder being left are retired and the choice changes.
+
+A start whose chosen folder lacks its marker, as an unplugged disk or an empty mount point does, is refused and never made in the data folder.
+A copy outside the data folder's disk is locked in git (`git worktree lock`), so a prune with the disk away keeps its record, and unlocked before a move or a removal.
+The boot sweep empties both trashes and, for a folder the person left, its pool, trash and marker, then forgets it; a folder whose disk is not there stays listed for the next boot.
+The reset and the "nothing kept" clean-up of a computer that runs work remove the chosen folder's own entries and the choice file.
+
 ## Changing a project
 
 Settings and the first mate use the same action catalog and dispatcher for every project change.

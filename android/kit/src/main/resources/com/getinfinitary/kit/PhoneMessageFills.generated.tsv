@@ -6888,6 +6888,10 @@ settingsWebsiteSignInsSavedToday
 settingsWebsiteSignInsSavedYesterday		
 settingsWebsiteSignInsStorage		
 settingsWebsiteSignInsUnreachable	computer	
+settingsWorkingCopiesFolderLabel	name	
+settingsWorkingCopiesLine		
+settingsWorkingCopiesLineOn	name	
+settingsWorkingCopiesSaveFailed		
 settleApprovalChanges		
 settleApprovalChangesBy	who	
 settleApprovalDraftAsks	who	
@@ -7528,6 +7532,16 @@ welcomeStarterNewWords
 welcomeStartersLead		
 welcomeTasks		
 welcomeTitle		
+workingCopiesFolderCannotWrite	path	
+workingCopiesFolderCannotWriteMac	path	
+workingCopiesFolderDiskMissing	path	
+workingCopiesFolderHoldsCopies	tasks	
+workingCopiesFolderInsideData	path	
+workingCopiesFolderInsideProject	path	
+workingCopiesFolderNeedsUpdate	name	
+workingCopiesFolderNoLinks	path	
+workingCopiesFolderNotAbsolute	path	
+workingCopiesFolderNotThere	path	
 wrappedBrand		
 wrappedFigurePhrase	label,value	
 wrappedFile		

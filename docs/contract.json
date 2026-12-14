@@ -15023,6 +15023,88 @@
         ]
       }
     },
+    "inf:working-copies:folder": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "custom": {
+            "type": "boolean"
+          },
+          "update": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "custom"
+        ]
+      }
+    },
+    "inf:working-copies:folder:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "custom": {
+            "type": "boolean"
+          },
+          "update": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "custom"
+        ]
+      }
+    },
     "inf:computers:presence": {
       "effect": "read",
       "reach": "views",
@@ -182573,6 +182655,104 @@
           "required": [
             "files",
             "more"
+          ]
+        }
+      },
+      "inf:working-copy:folder": {
+        "effect": "read",
+        "request": {
+          "type": "array",
+          "items": false,
+          "maxItems": 0
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "custom": {
+              "type": "boolean"
+            },
+            "update": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "path",
+            "custom"
+          ]
+        }
+      },
+      "inf:working-copy:folder-set": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "custom": {
+                  "type": "boolean"
+                },
+                "update": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "path",
+                "custom"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "refused": {
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                  }
+                }
+              },
+              "required": [
+                "refused"
+              ]
+            }
           ]
         }
       },

@@ -80,6 +80,7 @@ import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { shellGroupsOf } from "./placed/shellGroups";
+import { WorkingCopiesFolders } from "./placed/workingCopiesFolders";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
@@ -1577,6 +1578,13 @@ export async function createServices(
     computerLoads,
     automaticPlacement,
     placed,
+    workingCopies: new WorkingCopiesFolders({
+      folder: paths.workingCopies,
+      workspace,
+      projectFolders: () => repos.list().map((repo) => repo.path),
+      keyOf: (task) => tasks.get(task)?.key ?? task,
+      placed: placed.copies,
+    }),
     keptRunning: keptRunningAt(placed.keptJobs, workDevices, devices, homeName),
     leftovers: leftoverPrograms,
     deviceSignIns,

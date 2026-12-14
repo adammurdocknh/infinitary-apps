@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "b083965ba875514e"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "aa29f8ec21026628"
   "#several-repositories-in-one-project":
@@ -59,6 +59,11 @@ Die Zeile **Projekt hinzufügen** hat vier Schaltflächen:
 Ein geklontes oder neues Projekt kommt in deinen Projektordner.
 Die Zeile **Neue Projekte kommen in** zeigt diesen Ordner, und **Ordner wählen** ändert ihn.
 Projekte, die du schon hinzugefügt hast, wandern dabei nie um.
+
+Auch die Arbeitskopien deiner Aufgaben legt jeder Computer in einem Ordner ab.
+Die Zeile **Arbeitskopien kommen in** zeigt den Ordner dieses Computers, und für jeden anderen Computer, der Arbeit übernimmt, gibt es eine eigene Zeile.
+**Ordner wählen** ändert den Ordner, und **Standard verwenden** geht zurück zu Infinitarys eigenem Ordner.
+Eine Änderung geht erst, wenn dieser Computer keine Arbeitskopien mehr hält, und der Ordner muss auf einem Datenträger liegen, der Links und Dateirechte behält, also nicht auf einem FAT- oder exFAT-Datenträger.
 
 Das **Aufgabenkürzel** ist optional.
 Gib bis zu vier Buchstaben oder Ziffern ein, und die Aufgaben des nächsten Projekts werden damit nummeriert.

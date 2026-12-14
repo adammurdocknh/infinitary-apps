@@ -217,7 +217,7 @@ type TasksReader = Pick<
 >;
 
 export type TaskTempFilesOptions = {
-  paths: Pick<AppPaths, "crewmatesDir" | "worktreeTrashDir">;
+  paths: Pick<AppPaths, "crewmatesDir" | "leftoversTrashDir">;
   tasks: TasksReader;
   deleteInBackground: (dir: string) => void;
   now: () => number;
@@ -366,7 +366,7 @@ export class TaskTempFiles {
     const keeping = keep && closedAt !== null && keep.keptUntil(closedAt) !== null;
     return removeOwnedTempFolder(
       join(this.options.paths.crewmatesDir, record.id),
-      this.options.paths.worktreeTrashDir,
+      this.options.paths.leftoversTrashDir,
       record.id,
       this.options.deleteInBackground,
       keeping ? (temp) => keep.keepTemp(record.id, closedAt, temp) : undefined,

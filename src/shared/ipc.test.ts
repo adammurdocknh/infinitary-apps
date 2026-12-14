@@ -858,6 +858,8 @@ describe("ipc contract", () => {
       "inf:view:tailscale",
       "inf:window:front",
       "inf:window:someone-here",
+      "inf:working-copies:folder",
+      "inf:working-copies:folder:set",
     ]);
   });
 

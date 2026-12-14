@@ -8092,6 +8092,10 @@
     <string name="settingsWebsiteSignInsSavedYesterday">вход выполнен вчера</string>
     <string name="settingsWebsiteSignInsStorage">Они хранятся в профиле браузера этого компьютера, а не в защищённом хранилище.</string>
     <string name="settingsWebsiteSignInsUnreachable">Сейчас не удалось запросить список сайтов у компьютера %1$s.</string>
+    <string name="settingsWorkingCopiesFolderLabel">Папка рабочих копий на %1$s</string>
+    <string name="settingsWorkingCopiesLine">Рабочие копии создаются в</string>
+    <string name="settingsWorkingCopiesLineOn">Рабочие копии на %1$s создаются в</string>
+    <string name="settingsWorkingCopiesSaveFailed">Не удалось изменить папку рабочих копий. Попробуйте ещё раз.</string>
     <string name="settleApprovalChanges">запрошены изменения</string>
     <string name="settleApprovalChangesBy">изменения запросил %1$s</string>
     <string name="settleApprovalDraftAsks">ваше нажатие запросит одобрение (%1$s), а слияние выполнится после одобрения</string>
@@ -8807,6 +8811,16 @@
     <string name="welcomeStartersLead">Чтобы начать, нажмите одну из них и допишите фразу:</string>
     <string name="welcomeTasks">Здесь у каждой просьбы есть свой журнал.</string>
     <string name="welcomeTitle">Как мы работаем</string>
+    <string name="workingCopiesFolderCannotWrite">Infinitary не может записывать в %1$s. Выберите папку, в которую он может записывать.</string>
+    <string name="workingCopiesFolderCannotWriteMac">Infinitary не может записывать в %1$s. На Mac разрешите Infinitary использовать внешние тома или эту папку в Системных настройках → Конфиденциальность и безопасность → Файлы и папки и повторите попытку.</string>
+    <string name="workingCopiesFolderDiskMissing">Папка рабочих копий %1$s недоступна, поэтому задача не началась. Подключите её диск или выберите другую папку в Настройки → Проекты.</string>
+    <string name="workingCopiesFolderHoldsCopies">У этих задач на этом компьютере ещё есть рабочие копии: %1$s. Завершите или отмените их, затем смените папку.</string>
+    <string name="workingCopiesFolderInsideData">%1$s находится внутри собственных данных Infinitary. Выберите папку вне их.</string>
+    <string name="workingCopiesFolderInsideProject">%1$s находится внутри проекта. Выберите папку, которую не содержит ни один проект.</string>
+    <string name="workingCopiesFolderNeedsUpdate">Прежде чем задать здесь папку рабочих копий, нужно обновить компьютер %1$s.</string>
+    <string name="workingCopiesFolderNoLinks">Диск с %1$s не умеет создавать ссылки и хранить права доступа к файлам, как диски exFAT и FAT. Выберите папку на другом диске.</string>
+    <string name="workingCopiesFolderNotAbsolute">%1$s — не полный путь. Укажите полный путь к папке.</string>
+    <string name="workingCopiesFolderNotThere">По пути %1$s нет папки.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

@@ -19,6 +19,7 @@ import { hostEnv } from "@core/hostEnv";
 import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
 import { removeAll } from "@core/removeWhole";
 import type { CustodySlot, SecretCustody } from "@core/secrets/custody";
+import { WORKING_COPIES_MARKER, WorkingCopiesFolder } from "@core/workspace/workingCopiesFolder";
 import { appIdOf, runLabelOf, workLabels } from "@shared/codeNames";
 import { PHONE_KEY_COMMENT } from "@shared/phoneLink";
 import { type BuildFlavor, userDataFoldersNewestFirst } from "@shared/userDataFolders";
@@ -321,5 +322,23 @@ export async function clearAppFiles(
   }
   let cleared = true;
   for (const path of appFilePaths(input)) if (!remove(path)) cleared = false;
+  return cleared;
+}
+
+/**
+ * A working copies folder the person chose (`WorkingCopiesFolder`) sits
+ * outside the data folder, so the reset empties it here, before the data
+ * folder and its record of the choice go: the three folders Infinitary made
+ * in it and its marker, never the folder itself. True once nothing of
+ * Infinitary's is left in it; a folder whose disk is not there is left.
+ */
+export async function clearWorkingCopiesFolder(dataDir: string): Promise<boolean> {
+  const folder = WorkingCopiesFolder.at(dataDir);
+  const chosen = folder.chosen();
+  if (!chosen) return true;
+  if (!existsSync(join(chosen, WORKING_COPIES_MARKER))) return false;
+  let cleared = true;
+  for (const name of ["worktrees", "worktree-pool", "worktree-trash", WORKING_COPIES_MARKER])
+    if (!removeAll(join(chosen, name))) cleared = false;
   return cleared;
 }

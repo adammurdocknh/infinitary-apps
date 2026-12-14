@@ -25,6 +25,7 @@ import {
   clearCommandLink,
   clearPasswordStore,
   clearPhoneKeys,
+  clearWorkingCopiesFolder,
   ownCommand,
   passwordStoreCustodies,
 } from "./outside";
@@ -166,8 +167,11 @@ export function outsideNow(
   const { choice } = input;
   const platform = hostPlatform();
   const own = choice.kind === "flavor" ? choice : null;
+  // A chosen working copies folder is outside every kind of data folder, an isolated one included.
+  const copies = { "working-copies-folder": () => clearWorkingCopiesFolder(input.dataDir) };
   return own
     ? {
+        ...copies,
         "password-store": () =>
           clearPasswordStore(passwordStoreCustodies({ platform, flavor: own.flavor })),
         "start-entries": () => clearStartEntries(input, own),
@@ -190,7 +194,7 @@ export function outsideNow(
             }),
           }),
       }
-    : {};
+    : copies;
 }
 
 /** Kinds the next start clears whatever happened now, once the old app no longer writes them. */

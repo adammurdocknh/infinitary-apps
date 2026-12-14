@@ -109,6 +109,7 @@ The move runs in this order, and writes its record, `folder-move.json`, before e
    The disk itself says whether it clones (its volume capabilities, `copyClones` in `src/core/folderMove/copy.ts`); its kind's number is no answer, because a Mac numbers each kind of disk as it registers at startup.
 4. It copies the older folder into `<folder>.moving-<process>`, a private folder beside the app's own, keeping permissions, times and links as links; a Mac clones each file with `cp -c`, elsewhere Node's copy asks for a reflink.
    It copies four entries at once: each top-level entry, each entry of `worktrees/`, `crewmates/`, `fleet/` and `work/`, and each spare working copy of the warm pool, `worktree-pool/<project>/<slot>` (`copyUnits`, `src/core/folderMove/copy.ts`).
+   A chosen working copies folder (`working-copies-folder.json`, `docs/fleet.md`, "Where working copies go") is a path the move keeps as it is: the file copies with the other top-level entries and the folder itself stays where it is, so the move copies only what sits in the data folder.
    The Mac's copier runs with `-v`, naming each entry it copies, so the window counts the copy as it goes.
    Each attempt builds in a folder of its own, because a Mac's copier outlives an app that was stopped hard and keeps writing where it was told.
    Chromium's locks and caches, `worktree-trash` and `task-channel` stay behind (`LEFT_BEHIND`, `src/core/folderMove/tree.ts`), and so do sockets and pipes.

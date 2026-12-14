@@ -1,0 +1,12 @@
+{
+  "workingCopiesFolderCannotWrite": "Infinitary가 {path}에 쓸 수 없습니다. 쓸 수 있는 폴더를 선택하세요.",
+  "workingCopiesFolderCannotWriteMac": "Infinitary가 {path}에 쓸 수 없습니다. Mac에서는 시스템 설정 → 개인정보 보호 및 보안 → 파일 및 폴더에서 이동식 볼륨 또는 이 폴더에 대한 Infinitary의 접근을 허용한 뒤 다시 시도하세요.",
+  "workingCopiesFolderDiskMissing": "작업 사본 폴더 {path}을(를) 찾을 수 없어 작업을 시작하지 않았습니다. 디스크를 연결하거나 설정 → 프로젝트에서 다른 폴더를 선택하세요.",
+  "workingCopiesFolderHoldsCopies": "이 컴퓨터에서 다음 작업이 아직 작업 사본을 가지고 있습니다: {tasks}. 작업을 끝내거나 버린 뒤 폴더를 바꾸세요.",
+  "workingCopiesFolderInsideData": "{path}은(는) Infinitary 자체 데이터 안에 있습니다. 그 밖의 폴더를 선택하세요.",
+  "workingCopiesFolderInsideProject": "{path}은(는) 프로젝트 안에 있습니다. 어떤 프로젝트에도 속하지 않는 폴더를 선택하세요.",
+  "workingCopiesFolderNeedsUpdate": "여기서 작업 사본 폴더를 설정하려면 먼저 {name}을(를) 업데이트해야 합니다.",
+  "workingCopiesFolderNoLinks": "{path}이(가) 있는 디스크는 exFAT, FAT 디스크처럼 링크를 만들거나 파일 권한을 유지할 수 없습니다. 다른 디스크의 폴더를 선택하세요.",
+  "workingCopiesFolderNotAbsolute": "{path}은(는) 전체 경로가 아닙니다. 폴더의 전체 경로를 입력하세요.",
+  "workingCopiesFolderNotThere": "{path}에 폴더가 없습니다."
+}

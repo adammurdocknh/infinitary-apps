@@ -188,7 +188,7 @@ export class PlacedTasks {
    */
   constructor(
     dataDir: string,
-    private readonly worktreesDir?: string,
+    private readonly worktreesFolder?: string | (() => string),
     outboxWriter: OutboxTransportFactory = outboxThread,
   ) {
     this.outboxes = new OutboxWriter(
@@ -214,6 +214,13 @@ export class PlacedTasks {
       void rm(dir, { recursive: true, force: true }).catch(() => undefined);
     });
     migrateConversations(dataDir);
+  }
+
+  /** Where this computer's working copies are now; they can change folder (`WorkingCopiesFolder`). */
+  private get worktreesDir(): string | undefined {
+    return typeof this.worktreesFolder === "function"
+      ? this.worktreesFolder()
+      : this.worktreesFolder;
   }
 
   /** The task's folders, by the layout the home writes instructions with. */

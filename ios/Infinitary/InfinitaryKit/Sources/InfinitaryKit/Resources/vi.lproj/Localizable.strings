@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "đăng nhập hôm qua";
 "settingsWebsiteSignInsStorage" = "Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.";
 "settingsWebsiteSignInsUnreachable" = "Hiện không thể hỏi %1$@ về danh sách trang của máy.";
+"settingsWorkingCopiesFolderLabel" = "Thư mục bản sao làm việc trên %1$@";
+"settingsWorkingCopiesLine" = "Các bản sao làm việc nằm trong";
+"settingsWorkingCopiesLineOn" = "Các bản sao làm việc trên %1$@ nằm trong";
+"settingsWorkingCopiesSaveFailed" = "Không thể đổi nơi lưu các bản sao làm việc. Vui lòng thử lại.";
 "settleApprovalChanges" = "yêu cầu chỉnh sửa";
 "settleApprovalChangesBy" = "%1$@ yêu cầu chỉnh sửa";
 "settleApprovalDraftAsks" = "nhấn sẽ mời %1$@, sau đó gộp ngay khi họ phê duyệt";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "Để bắt đầu, hãy nhấn một mục và hoàn thành câu:";
 "welcomeTasks" = "Mọi yêu cầu đều có một hồ sơ tại đây.";
 "welcomeTitle" = "Cách chúng ta làm việc";
+"workingCopiesFolderCannotWrite" = "Infinitary không thể ghi vào %1$@. Hãy chọn một thư mục mà nó được phép ghi.";
+"workingCopiesFolderCannotWriteMac" = "Infinitary không thể ghi vào %1$@. Trên Mac, hãy cho phép Infinitary dùng ổ đĩa rời hoặc thư mục này trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tệp & Thư mục, rồi thử lại.";
+"workingCopiesFolderDiskMissing" = "Không tìm thấy thư mục bản sao làm việc %1$@ nên tác vụ chưa bắt đầu. Hãy cắm ổ đĩa của nó hoặc chọn thư mục khác trong Cài đặt → Dự án.";
+"workingCopiesFolderHoldsCopies" = "Các tác vụ này vẫn giữ bản sao làm việc trên máy tính này: %1$@. Hãy hoàn tất hoặc bỏ chúng rồi mới đổi thư mục.";
+"workingCopiesFolderInsideData" = "%1$@ nằm trong dữ liệu riêng của Infinitary. Hãy chọn thư mục bên ngoài đó.";
+"workingCopiesFolderInsideProject" = "%1$@ nằm trong một dự án. Hãy chọn thư mục không thuộc dự án nào.";
+"workingCopiesFolderNeedsUpdate" = "Cần cập nhật %1$@ trước khi đặt thư mục bản sao làm việc tại đây.";
+"workingCopiesFolderNoLinks" = "Ổ đĩa chứa %1$@ không tạo được liên kết và không giữ được quyền tệp, giống ổ exFAT và FAT. Hãy chọn thư mục trên ổ đĩa khác.";
+"workingCopiesFolderNotAbsolute" = "%1$@ không phải đường dẫn đầy đủ. Hãy nhập đường dẫn đầy đủ của một thư mục.";
+"workingCopiesFolderNotThere" = "Không có thư mục nào tại %1$@.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

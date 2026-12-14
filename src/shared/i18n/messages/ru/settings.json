@@ -2719,5 +2719,9 @@
   "settingsWebsiteSignInsSavedToday": "вход выполнен сегодня",
   "settingsWebsiteSignInsSavedYesterday": "вход выполнен вчера",
   "settingsWebsiteSignInsStorage": "Они хранятся в профиле браузера этого компьютера, а не в защищённом хранилище.",
-  "settingsWebsiteSignInsUnreachable": "Сейчас не удалось запросить список сайтов у компьютера {computer}."
+  "settingsWebsiteSignInsUnreachable": "Сейчас не удалось запросить список сайтов у компьютера {computer}.",
+  "settingsWorkingCopiesFolderLabel": "Папка рабочих копий на {name}",
+  "settingsWorkingCopiesLine": "Рабочие копии создаются в",
+  "settingsWorkingCopiesLineOn": "Рабочие копии на {name} создаются в",
+  "settingsWorkingCopiesSaveFailed": "Не удалось изменить папку рабочих копий. Попробуйте ещё раз."
 }

@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "b083965ba875514e"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "aa29f8ec21026628"
   "#several-repositories-in-one-project":
@@ -59,6 +59,11 @@ Hàng **Thêm dự án** có bốn nút:
 Một dự án được clone hoặc dự án mới sẽ nằm trong thư mục dự án của bạn.
 Dòng **Các dự án mới nằm trong** hiển thị thư mục đó, và **Chọn thư mục** thay đổi nó.
 Các dự án bạn đã thêm không bao giờ bị di chuyển khi bạn thay đổi thư mục này.
+
+Mỗi máy tính cũng giữ các bản sao làm việc của tác vụ trong một thư mục.
+Dòng **Các bản sao làm việc nằm trong** cho thấy thư mục của máy tính này, và mỗi máy tính khác nhận việc có một dòng riêng.
+**Chọn thư mục** đổi thư mục, còn **Dùng mặc định** quay về thư mục riêng của Infinitary.
+Chỉ đổi được khi máy tính đó không còn giữ bản sao làm việc nào, và thư mục phải nằm trên ổ đĩa giữ được liên kết và quyền tệp, nên ổ FAT hoặc exFAT không dùng được.
 
 **Mã tác vụ** là tùy chọn.
 Nhập tối đa bốn chữ cái hoặc chữ số, và các tác vụ của dự án tiếp theo sẽ được đánh số theo mã đó.

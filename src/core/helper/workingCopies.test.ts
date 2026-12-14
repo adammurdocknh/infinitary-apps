@@ -938,3 +938,34 @@ describe("the working copies a computer that runs work keeps", () => {
     expect(existsSync(join(dir, ".infinitary-artifacts", "run-41", "artifact-10.zip"))).toBe(false);
   });
 });
+
+// Issue 452's second request: a computer that runs work keeps its copies
+// in the folder its person chose, and changes it only while it holds none.
+describe("the folder a computer that runs work keeps its working copies in", () => {
+  it("makes new copies in the chosen folder and refuses a change while one is held, naming its task", async () => {
+    const { origin } = await project();
+    const { dataDir, copies } = computer();
+    const chosen = realpathSync(scratchDir("infinitary-copies-chosen-"));
+    expect(copies.folderView()).toEqual({ path: dataDir, custom: false });
+
+    expect(await copies.setFolder(chosen)).toEqual({ path: chosen, custom: true });
+    const made = await copies.prepare("t-chosen", { origin });
+    expect(made.dir).toBe(join(chosen, "worktrees", "t-chosen"));
+    expect(copies.worktreesDir).toBe(join(chosen, "worktrees"));
+
+    const other = realpathSync(scratchDir("infinitary-copies-other-"));
+    const refused = await copies.setFolder(other);
+    expect(refused).toMatchObject({ tasks: ["t-chosen"] });
+    expect(refused).toHaveProperty("refused");
+    expect(copies.folderView()).toEqual({ path: chosen, custom: true });
+  });
+
+  it("answers a refusal in words, not an error, for a folder inside its own data", async () => {
+    const { dataDir, copies } = computer();
+    const inside = join(dataDir, "elsewhere");
+    mkdirSync(inside);
+    const answer = await copies.setFolder(inside);
+    expect(answer).toHaveProperty("refused");
+    expect(copies.folderView()).toEqual({ path: dataDir, custom: false });
+  });
+});

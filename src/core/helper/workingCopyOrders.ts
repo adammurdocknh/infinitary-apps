@@ -91,6 +91,12 @@ export async function workingCopyOrder<H extends CopyingConversation>(
       const [piece] = request as WorkOrderRequest<"inf:working-copy:artifact">;
       return copies.artifact(piece);
     }
+    case "inf:working-copy:folder":
+      return copies.folderView();
+    case "inf:working-copy:folder-set": {
+      const [{ path }] = request as WorkOrderRequest<"inf:working-copy:folder-set">;
+      return copies.setFolder(path);
+    }
     default:
       break;
   }

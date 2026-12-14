@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "gestern angemeldet";
 "settingsWebsiteSignInsStorage" = "Sie bleiben im Browserprofil dieses Computers, nicht im geschützten Speicher.";
 "settingsWebsiteSignInsUnreachable" = "%1$@ konnte gerade nicht nach seinen Websites gefragt werden.";
+"settingsWorkingCopiesFolderLabel" = "Ordner für Arbeitskopien auf %1$@";
+"settingsWorkingCopiesLine" = "Arbeitskopien kommen in";
+"settingsWorkingCopiesLineOn" = "Arbeitskopien auf %1$@ kommen in";
+"settingsWorkingCopiesSaveFailed" = "Der Ordner für Arbeitskopien konnte nicht geändert werden. Bitte versuche es erneut.";
 "settleApprovalChanges" = "Änderungen angefordert";
 "settleApprovalChangesBy" = "Änderungen angefordert von %1$@";
 "settleApprovalDraftAsks" = "dein Klick fragt %1$@ und führt zusammen, sobald sie genehmigen";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "Drück zum Anfangen auf einen und vervollständige den Satz:";
 "welcomeTasks" = "Jede Bitte bekommt hier ein Protokoll.";
 "welcomeTitle" = "So arbeiten wir";
+"workingCopiesFolderCannotWrite" = "Infinitary kann nicht in %1$@ schreiben. Wähle einen Ordner, in den es schreiben darf.";
+"workingCopiesFolderCannotWriteMac" = "Infinitary kann nicht in %1$@ schreiben. Erlaube auf dem Mac unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien & Ordner den Zugriff auf externe Volumes oder diesen Ordner und versuche es dann erneut.";
+"workingCopiesFolderDiskMissing" = "Der Ordner für Arbeitskopien %1$@ ist nicht vorhanden, deshalb wurde die Aufgabe nicht gestartet. Schließe den Datenträger an oder wähle in den Einstellungen → Projekte einen anderen Ordner.";
+"workingCopiesFolderHoldsCopies" = "Diese Aufgaben halten auf diesem Computer noch Arbeitskopien: %1$@. Schließe sie ab oder verwirf sie und ändere dann den Ordner.";
+"workingCopiesFolderInsideData" = "%1$@ liegt in den eigenen Daten von Infinitary. Wähle einen Ordner außerhalb davon.";
+"workingCopiesFolderInsideProject" = "%1$@ liegt in einem Projekt. Wähle einen Ordner, der in keinem Projekt liegt.";
+"workingCopiesFolderNeedsUpdate" = "%1$@ muss aktualisiert werden, bevor der Ordner für Arbeitskopien hier festgelegt werden kann.";
+"workingCopiesFolderNoLinks" = "Der Datenträger mit %1$@ kann keine Links anlegen und keine Dateiberechtigungen speichern, wie es bei exFAT und FAT der Fall ist. Wähle einen Ordner auf einem anderen Datenträger.";
+"workingCopiesFolderNotAbsolute" = "%1$@ ist kein vollständiger Pfad. Gib den vollständigen Pfad eines Ordners an.";
+"workingCopiesFolderNotThere" = "Unter %1$@ gibt es keinen Ordner.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

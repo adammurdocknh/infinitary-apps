@@ -2669,5 +2669,9 @@
   "settingsWebsiteSignInsSavedToday": "login hoje",
   "settingsWebsiteSignInsSavedYesterday": "login ontem",
   "settingsWebsiteSignInsStorage": "Eles ficam no perfil de navegador desse computador, não no armazenamento protegido.",
-  "settingsWebsiteSignInsUnreachable": "Não foi possível perguntar a {computer} quais são os sites dele agora."
+  "settingsWebsiteSignInsUnreachable": "Não foi possível perguntar a {computer} quais são os sites dele agora.",
+  "settingsWorkingCopiesFolderLabel": "Pasta das cópias de trabalho em {name}",
+  "settingsWorkingCopiesLine": "As cópias de trabalho vão para",
+  "settingsWorkingCopiesLineOn": "As cópias de trabalho em {name} vão para",
+  "settingsWorkingCopiesSaveFailed": "Não foi possível mudar para onde vão as cópias de trabalho. Tente de novo."
 }

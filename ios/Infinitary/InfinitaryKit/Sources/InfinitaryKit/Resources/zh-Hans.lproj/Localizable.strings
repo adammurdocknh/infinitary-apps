@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "昨天登录";
 "settingsWebsiteSignInsStorage" = "它们保存在那台电脑的浏览器配置文件中，不在受保护的存储中。";
 "settingsWebsiteSignInsUnreachable" = "暂时无法向 %1$@ 询问它的网站。";
+"settingsWorkingCopiesFolderLabel" = "%1$@ 上的工作副本文件夹";
+"settingsWorkingCopiesLine" = "工作副本存放在";
+"settingsWorkingCopiesLineOn" = "%1$@ 上的工作副本存放在";
+"settingsWorkingCopiesSaveFailed" = "无法更改工作副本的存放位置。请重试。";
 "settleApprovalChanges" = "已要求修改";
 "settleApprovalChangesBy" = "%1$@ 要求修改";
 "settleApprovalDraftAsks" = "你的点击会请 %1$@ 审查，他们批准后合并";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "要开始，请点击一个开头语，然后把句子补完：";
 "welcomeTasks" = "每个请求都会在这里留下记录。";
 "welcomeTitle" = "我们如何协作";
+"workingCopiesFolderCannotWrite" = "Infinitary 无法写入 %1$@。请选择它可以写入的文件夹。";
+"workingCopiesFolderCannotWriteMac" = "Infinitary 无法写入 %1$@。在 Mac 上，请在“系统设置”→“隐私与安全性”→“文件和文件夹”中允许 Infinitary 使用可移除的宗卷或此文件夹，然后重试。";
+"workingCopiesFolderDiskMissing" = "工作副本文件夹 %1$@ 不存在，所以任务没有开始。请接上它所在的磁盘，或在“设置”→“项目”中选择其他文件夹。";
+"workingCopiesFolderHoldsCopies" = "这些任务仍在这台电脑上保留工作副本：%1$@。请先完成或放弃它们，再更改文件夹。";
+"workingCopiesFolderInsideData" = "%1$@ 位于 Infinitary 自己的数据之内。请选择其外部的文件夹。";
+"workingCopiesFolderInsideProject" = "%1$@ 位于某个项目之内。请选择不被任何项目包含的文件夹。";
+"workingCopiesFolderNeedsUpdate" = "必须先更新 %1$@，才能在这里设置它的工作副本文件夹。";
+"workingCopiesFolderNoLinks" = "%1$@ 所在的磁盘无法创建链接，也无法保留文件权限，exFAT 和 FAT 磁盘就是如此。请选择另一块磁盘上的文件夹。";
+"workingCopiesFolderNotAbsolute" = "%1$@ 不是完整路径。请提供文件夹的完整路径。";
+"workingCopiesFolderNotThere" = "%1$@ 处没有文件夹。";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@：%2$@";
 "wrappedFile" = "Infinitary Wrapped";

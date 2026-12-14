@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "b083965ba875514e"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "aa29f8ec21026628"
   "#several-repositories-in-one-project":
@@ -59,6 +59,11 @@ La ligne **Ajouter un projet** a quatre boutons :
 Un projet cloné ou nouveau va dans votre dossier de projets.
 La ligne **Les nouveaux projets vont dans** affiche ce dossier, et **Choisir un dossier** le change.
 Les projets déjà ajoutés ne bougent jamais quand vous le changez.
+
+Chaque ordinateur garde aussi les copies de travail de ses tâches dans un dossier.
+La ligne **Les copies de travail vont dans** montre le dossier de cet ordinateur, et chaque autre ordinateur qui prend du travail a la sienne.
+**Choisir un dossier** change le dossier, et **Utiliser le dossier par défaut** revient au dossier propre à Infinitary.
+Un changement attend que cet ordinateur ne garde plus aucune copie de travail, et le dossier doit se trouver sur un disque qui conserve les liens et les permissions, donc pas sur un disque FAT ou exFAT.
 
 **Clé des tâches** est facultative.
 Tapez jusqu’à quatre lettres ou chiffres, et les tâches du prochain projet sont numérotées avec.

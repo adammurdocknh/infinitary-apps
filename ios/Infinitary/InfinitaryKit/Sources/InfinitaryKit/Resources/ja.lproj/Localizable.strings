@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "昨日サインイン";
 "settingsWebsiteSignInsStorage" = "これらはそのコンピューターのブラウザプロファイルに保管され、保護された保存場所には入りません。";
 "settingsWebsiteSignInsUnreachable" = "現在 %1$@ にサイトを問い合わせられませんでした。";
+"settingsWorkingCopiesFolderLabel" = "%1$@ の作業コピーのフォルダ";
+"settingsWorkingCopiesLine" = "作業コピーの保存先";
+"settingsWorkingCopiesLineOn" = "%1$@ の作業コピーの保存先";
+"settingsWorkingCopiesSaveFailed" = "作業コピーの保存先を変更できませんでした。もう一度お試しください。";
 "settleApprovalChanges" = "変更が要求されています";
 "settleApprovalChangesBy" = "%1$@ が変更を要求";
 "settleApprovalDraftAsks" = "クリックで %1$@ にレビューを依頼し、承認されたらマージします";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "始めるには、どれかを押して文を完成させてください：";
 "welcomeTasks" = "依頼ごとに、ここに記録が作られます。";
 "welcomeTitle" = "私たちの進め方";
+"workingCopiesFolderCannotWrite" = "Infinitary は %1$@ に書き込めません。書き込める別のフォルダを選んでください。";
+"workingCopiesFolderCannotWriteMac" = "Infinitary は %1$@ に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。";
+"workingCopiesFolderDiskMissing" = "作業コピーのフォルダ %1$@ が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。";
+"workingCopiesFolderHoldsCopies" = "このコンピュータでは、次のタスクがまだ作業コピーを持っています: %1$@。それらを完了または破棄してから、フォルダを変更してください。";
+"workingCopiesFolderInsideData" = "%1$@ は Infinitary 自身のデータの中にあります。その外のフォルダを選んでください。";
+"workingCopiesFolderInsideProject" = "%1$@ はプロジェクトの中にあります。どのプロジェクトにも含まれないフォルダを選んでください。";
+"workingCopiesFolderNeedsUpdate" = "ここで作業コピーのフォルダを設定する前に、%1$@ を更新する必要があります。";
+"workingCopiesFolderNoLinks" = "%1$@ があるディスクはリンクを作成できず、ファイルのアクセス権も保持できません（exFAT や FAT のディスクと同様です）。別のディスクのフォルダを選んでください。";
+"workingCopiesFolderNotAbsolute" = "%1$@ は完全なパスではありません。フォルダの完全なパスを指定してください。";
+"workingCopiesFolderNotThere" = "%1$@ にフォルダはありません。";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

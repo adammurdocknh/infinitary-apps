@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "signed in yesterday";
 "settingsWebsiteSignInsStorage" = "They stay in that computer's browser profile, not in protected storage.";
 "settingsWebsiteSignInsUnreachable" = "%1$@ could not be asked for its sites right now.";
+"settingsWorkingCopiesFolderLabel" = "Working copies folder on %1$@";
+"settingsWorkingCopiesLine" = "Working copies go in";
+"settingsWorkingCopiesLineOn" = "Working copies on %1$@ go in";
+"settingsWorkingCopiesSaveFailed" = "Could not change where working copies go. Please try again.";
 "settleApprovalChanges" = "changes requested";
 "settleApprovalChangesBy" = "changes requested by %1$@";
 "settleApprovalDraftAsks" = "your click asks %1$@, then merges once they approve";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "To begin, press one and finish the sentence:";
 "welcomeTasks" = "Every ask gets a record here.";
 "welcomeTitle" = "How we work";
+"workingCopiesFolderCannotWrite" = "Infinitary cannot write to %1$@. Choose a folder it may write to.";
+"workingCopiesFolderCannotWriteMac" = "Infinitary cannot write to %1$@. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again.";
+"workingCopiesFolderDiskMissing" = "The working copies folder %1$@ is not there, so the task did not start. Plug in its disk, or choose another folder in Settings → Projects.";
+"workingCopiesFolderHoldsCopies" = "These tasks still hold working copies on this computer: %1$@. Finish or drop them, then change the folder.";
+"workingCopiesFolderInsideData" = "%1$@ is inside Infinitary's own data. Choose a folder outside it.";
+"workingCopiesFolderInsideProject" = "%1$@ is inside a project. Choose a folder that no project contains.";
+"workingCopiesFolderNeedsUpdate" = "%1$@ must be updated before its working copies folder can be set here.";
+"workingCopiesFolderNoLinks" = "The disk holding %1$@ cannot make links or keep file permissions, as exFAT and FAT disks cannot. Choose a folder on another disk.";
+"workingCopiesFolderNotAbsolute" = "%1$@ is not a full path. Give the full path of a folder.";
+"workingCopiesFolderNotThere" = "There is no folder at %1$@.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

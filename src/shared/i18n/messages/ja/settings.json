@@ -2569,5 +2569,9 @@
   "settingsWebsiteSignInsSavedToday": "今日サインイン",
   "settingsWebsiteSignInsSavedYesterday": "昨日サインイン",
   "settingsWebsiteSignInsStorage": "これらはそのコンピューターのブラウザプロファイルに保管され、保護された保存場所には入りません。",
-  "settingsWebsiteSignInsUnreachable": "現在 {computer} にサイトを問い合わせられませんでした。"
+  "settingsWebsiteSignInsUnreachable": "現在 {computer} にサイトを問い合わせられませんでした。",
+  "settingsWorkingCopiesFolderLabel": "{name} の作業コピーのフォルダ",
+  "settingsWorkingCopiesLine": "作業コピーの保存先",
+  "settingsWorkingCopiesLineOn": "{name} の作業コピーの保存先",
+  "settingsWorkingCopiesSaveFailed": "作業コピーの保存先を変更できませんでした。もう一度お試しください。"
 }

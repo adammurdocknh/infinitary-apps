@@ -9,6 +9,10 @@ import { removeAll } from "../removeWhole";
 import { STANDBY_DIR } from "../standby/keeper";
 import { holdsUnmergedWork } from "../workspace/unmergedWork";
 import {
+  WORKING_COPIES_CHOICE_FILE,
+  WORKING_COPIES_MARKER,
+} from "../workspace/workingCopiesFolder";
+import {
   type BackgroundContext,
   forgetInstalled,
   readInstalled,
@@ -192,6 +196,14 @@ export async function cleanUp(options: CleanUpOptions): Promise<CleanUpResult> {
   if (kept.length === 0) {
     for (const folder of CLONES) remove(join(dataDir, folder));
     remove(copies.worktreesDir);
+    // A chosen folder holds the pool, the trash and the marker beside the copies; the folder itself is the person's.
+    const chosen = copies.folder.chosen();
+    if (chosen) {
+      remove(copies.folder.poolDir());
+      remove(copies.folder.trashDir());
+      remove(join(chosen, WORKING_COPIES_MARKER));
+    }
+    remove(join(dataDir, WORKING_COPIES_CHOICE_FILE));
   } else {
     for (const task of listed ?? []) if (!kept.includes(copies.dir(task))) remove(copies.dir(task));
   }

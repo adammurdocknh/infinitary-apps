@@ -2619,5 +2619,9 @@
   "settingsWebsiteSignInsSavedToday": "heute angemeldet",
   "settingsWebsiteSignInsSavedYesterday": "gestern angemeldet",
   "settingsWebsiteSignInsStorage": "Sie bleiben im Browserprofil dieses Computers, nicht im geschützten Speicher.",
-  "settingsWebsiteSignInsUnreachable": "{computer} konnte gerade nicht nach seinen Websites gefragt werden."
+  "settingsWebsiteSignInsUnreachable": "{computer} konnte gerade nicht nach seinen Websites gefragt werden.",
+  "settingsWorkingCopiesFolderLabel": "Ordner für Arbeitskopien auf {name}",
+  "settingsWorkingCopiesLine": "Arbeitskopien kommen in",
+  "settingsWorkingCopiesLineOn": "Arbeitskopien auf {name} kommen in",
+  "settingsWorkingCopiesSaveFailed": "Der Ordner für Arbeitskopien konnte nicht geändert werden. Bitte versuche es erneut."
 }

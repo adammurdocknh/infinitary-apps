@@ -44,7 +44,6 @@ import {
   tailscaleTargetsOf,
 } from "@shared/tailscale";
 import { TERMINAL_STEP_ORDER, terminalStepOrders } from "@shared/terminalStep";
-import { worktreesDirOf } from "@shared/work";
 import { browserOrders, isBrowserOrderChannel } from "@shared/workBrowsers";
 import {
   downloadOrders,
@@ -113,6 +112,7 @@ import { runKeptJobHere } from "../tasks/keptRunning";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
 import { keptRoot } from "../tasks/taskStops";
 import { runInTerminal } from "../terminalStep/opener";
+import { WorkingCopiesFolder } from "../workspace/workingCopiesFolder";
 import { readAutomaticStartup, retireStrays, separateMac } from "./background";
 import { type CleanUpResult, LEFT_CLAUDE_ACCOUNTS, signOutLeftClaude } from "./cleanUp";
 import type { Conversations } from "./conversations";
@@ -312,7 +312,9 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   });
   // The one PlacedTasks of this run, which the conversations write through,
   // so the open tasks it keeps in memory see every close (docs/helper.md).
-  const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
+  const placedTasks = new PlacedTasks(dataDir, () =>
+    WorkingCopiesFolder.at(dataDir).worktreesDir(),
+  );
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
   const leftBehind = leftBehindHere({
@@ -341,7 +343,13 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         { path: dirname(dataDir), location: { kind: "app-data" } },
         { path: dataDir, location: { kind: "helper-data" } },
         { path: placedTasks.tasksDir, location: { kind: "task-area" } },
-        { path: worktreesDirOf(dataDir), location: { kind: "work-area" } },
+        {
+          // Read at each sample, since the working copies can change disk.
+          get path() {
+            return WorkingCopiesFolder.at(dataDir).worktreesDir();
+          },
+          location: { kind: "work-area" },
+        },
       ],
       tasks: () => placedTasks.open().map((task) => placedTasks.sampledFolders(task)),
     },

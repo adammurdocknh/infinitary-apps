@@ -157,6 +157,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "allowance-reader-offer": { unreadable: "names" },
   "spent-start": { unreadable: "act" },
   "projects-folder": { unreadable: "names" },
+  "working-copies-folder": { unreadable: "names" },
   "custom-connection-file": { unreadable: "names" },
   "project-batch-answer": { unreadable: "names" },
   "project-batch-control": { unreadable: "names" },

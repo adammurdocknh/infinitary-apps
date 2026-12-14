@@ -173,6 +173,7 @@ import type {
   RepoSetupResult,
   RepoSetupSpec,
   RepoView,
+  WorkingCopiesFolderView,
 } from "./repos";
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
@@ -474,6 +475,12 @@ export type FirstmateApi = {
     folder: () => Promise<ProjectsFolderView>;
     /** A folder the person chose, or null for the default; refused with a readable reason. */
     setFolder: (path: string | null) => Promise<ProjectsFolderView>;
+  };
+  /** Where a computer keeps its tasks' working copies, by `this-mac` or a device id. */
+  workingCopies: {
+    folder: (computer: string) => Promise<WorkingCopiesFolderView>;
+    /** A folder the person chose, or null for the data folder; refused with a readable reason. */
+    setFolder: (computer: string, path: string | null) => Promise<WorkingCopiesFolderView>;
   };
   /** The window's keys (docs/keyboard.md). */
   keyboard: {

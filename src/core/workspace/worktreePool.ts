@@ -56,11 +56,26 @@ export class WorktreePool {
   private readonly returns = new Set<Promise<void>>();
 
   constructor(
-    private readonly poolDir: string,
+    /** A function when the folder can change under it (`WorkingCopiesFolder`): each change reads the current one. */
+    private readonly poolFolder: string | (() => string),
     /** Removes a directory the pool gives up on (rename into the trash, delete in the background). */
     private readonly discard: (dir: string) => Promise<void>,
     private readonly options: WorktreePoolOptions = {},
   ) {}
+
+  private get poolDir(): string {
+    return typeof this.poolFolder === "function" ? this.poolFolder() : this.poolFolder;
+  }
+
+  /**
+   * Retires every idle slot, as a change of the working copies folder
+   * does before the pool starts again under the new one.
+   */
+  retireIdle(): Promise<void> {
+    return this.serial(async () => {
+      for (const slot of this.allIdleSlots()) await this.retire(slot.dir);
+    });
+  }
 
   /**
    * Moves a warm slot of `repoDir`'s repository to `target` and answers

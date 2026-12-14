@@ -267,7 +267,13 @@ export async function startHomeDevices(options: {
         roots: [
           { path: paths.userData, location: { kind: "app-data" } },
           { path: paths.crewmatesDir, location: { kind: "task-area" } },
-          { path: paths.worktreesDir, location: { kind: "work-area" } },
+          {
+            // Read at each sample, since the working copies can change disk.
+            get path() {
+              return paths.worktreesDir;
+            },
+            location: { kind: "work-area" },
+          },
         ],
         tasks: () =>
           tasks

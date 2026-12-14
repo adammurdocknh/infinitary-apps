@@ -2619,5 +2619,9 @@
   "settingsWebsiteSignInsSavedToday": "signed in today",
   "settingsWebsiteSignInsSavedYesterday": "signed in yesterday",
   "settingsWebsiteSignInsStorage": "They stay in that computer's browser profile, not in protected storage.",
-  "settingsWebsiteSignInsUnreachable": "{computer} could not be asked for its sites right now."
+  "settingsWebsiteSignInsUnreachable": "{computer} could not be asked for its sites right now.",
+  "settingsWorkingCopiesFolderLabel": "Working copies folder on {name}",
+  "settingsWorkingCopiesLine": "Working copies go in",
+  "settingsWorkingCopiesLineOn": "Working copies on {name} go in",
+  "settingsWorkingCopiesSaveFailed": "Could not change where working copies go. Please try again."
 }

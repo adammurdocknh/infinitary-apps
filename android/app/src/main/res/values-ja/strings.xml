@@ -7372,6 +7372,10 @@
     <string name="settingsWebsiteSignInsSavedYesterday">昨日サインイン</string>
     <string name="settingsWebsiteSignInsStorage">これらはそのコンピューターのブラウザプロファイルに保管され、保護された保存場所には入りません。</string>
     <string name="settingsWebsiteSignInsUnreachable">現在 %1$s にサイトを問い合わせられませんでした。</string>
+    <string name="settingsWorkingCopiesFolderLabel">%1$s の作業コピーのフォルダ</string>
+    <string name="settingsWorkingCopiesLine">作業コピーの保存先</string>
+    <string name="settingsWorkingCopiesLineOn">%1$s の作業コピーの保存先</string>
+    <string name="settingsWorkingCopiesSaveFailed">作業コピーの保存先を変更できませんでした。もう一度お試しください。</string>
     <string name="settleApprovalChanges">変更が要求されています</string>
     <string name="settleApprovalChangesBy">%1$s が変更を要求</string>
     <string name="settleApprovalDraftAsks">クリックで %1$s にレビューを依頼し、承認されたらマージします</string>
@@ -8042,6 +8046,16 @@
     <string name="welcomeStartersLead">始めるには、どれかを押して文を完成させてください：</string>
     <string name="welcomeTasks">依頼ごとに、ここに記録が作られます。</string>
     <string name="welcomeTitle">私たちの進め方</string>
+    <string name="workingCopiesFolderCannotWrite">Infinitary は %1$s に書き込めません。書き込める別のフォルダを選んでください。</string>
+    <string name="workingCopiesFolderCannotWriteMac">Infinitary は %1$s に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。</string>
+    <string name="workingCopiesFolderDiskMissing">作業コピーのフォルダ %1$s が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。</string>
+    <string name="workingCopiesFolderHoldsCopies">このコンピュータでは、次のタスクがまだ作業コピーを持っています: %1$s。それらを完了または破棄してから、フォルダを変更してください。</string>
+    <string name="workingCopiesFolderInsideData">%1$s は Infinitary 自身のデータの中にあります。その外のフォルダを選んでください。</string>
+    <string name="workingCopiesFolderInsideProject">%1$s はプロジェクトの中にあります。どのプロジェクトにも含まれないフォルダを選んでください。</string>
+    <string name="workingCopiesFolderNeedsUpdate">ここで作業コピーのフォルダを設定する前に、%1$s を更新する必要があります。</string>
+    <string name="workingCopiesFolderNoLinks">%1$s があるディスクはリンクを作成できず、ファイルのアクセス権も保持できません（exFAT や FAT のディスクと同様です）。別のディスクのフォルダを選んでください。</string>
+    <string name="workingCopiesFolderNotAbsolute">%1$s は完全なパスではありません。フォルダの完全なパスを指定してください。</string>
+    <string name="workingCopiesFolderNotThere">%1$s にフォルダはありません。</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

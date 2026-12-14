@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "b083965ba875514e"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "aa29f8ec21026628"
   "#several-repositories-in-one-project":
@@ -59,6 +59,11 @@ La fila **Agregar proyecto** tiene cuatro botones:
 Un proyecto clonado o nuevo va a tu carpeta de proyectos.
 La línea **Los proyectos nuevos van en** muestra esa carpeta, y **Elegir carpeta** la cambia.
 Los proyectos que ya agregaste nunca se mueven cuando la cambias.
+
+Cada computadora también guarda las copias de trabajo de sus tareas en una carpeta.
+La línea **Las copias de trabajo van en** muestra la carpeta de esta computadora, y cada otra computadora que recibe trabajo tiene la suya.
+**Elegir carpeta** cambia la carpeta, y **Usar la predeterminada** vuelve a la carpeta propia de Infinitary.
+El cambio espera a que esa computadora no tenga copias de trabajo, y la carpeta debe estar en un disco que conserve enlaces y permisos, así que no sirve un disco FAT ni exFAT.
 
 **Clave de tareas** es opcional.
 Escribe hasta cuatro letras o dígitos, y las tareas del siguiente proyecto se numeran con ella.

@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { RepoPolicyPatch, RepoView } from "@shared/repos";
+import { type RepoPolicyPatch, type RepoView, RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { ProjectView } from "@shared/tasks";
 import type { KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +15,7 @@ import { PROJECT_ROW_WORDS, projectRowWords } from "./projectsWords";
 import { runsOnWhere, useWorkComputers } from "./RunsOn";
 import { LABEL_GAP, ROW_GAP, SettingError } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
+import { WorkingCopiesFolderLine } from "./WorkingCopiesFolderLine";
 
 /**
  * The Projects settings tab: the managed fleet (decision D-8, fleet-root
@@ -469,6 +470,14 @@ export function ProjectsTab() {
         ))}
         <AddProject repos={repos} onAdded={added} />
         <ProjectsFolderLine folder={folder} />
+        <WorkingCopiesFolderLine computer={RUNS_ON_THIS_MAC} />
+        {computers?.map((computer) => (
+          <WorkingCopiesFolderLine
+            key={computer.deviceId}
+            computer={computer.deviceId}
+            name={computer.name}
+          />
+        ))}
       </div>
     </div>
   );

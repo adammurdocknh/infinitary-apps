@@ -37,7 +37,7 @@ import { TEMP_DIR_NAME } from "./taskTemp";
 type TasksReader = Pick<TaskService, "get" | "note">;
 
 export type KeptWorkingFilesOptions = {
-  paths: Pick<AppPaths, "keptFilesDir" | "worktreeTrashDir" | "crewmatesDir">;
+  paths: Pick<AppPaths, "keptFilesDir" | "leftoversTrashDir" | "crewmatesDir">;
   tasks: TasksReader;
   /** The person's chosen length, read at each decision so a change applies at once. */
   length: () => KeptFilesLength;
@@ -102,7 +102,7 @@ export class KeptWorkingFiles {
   constructor(private readonly options: KeptWorkingFilesOptions) {
     this.store = new KeptFilesStore(
       options.paths.keptFilesDir,
-      options.paths.worktreeTrashDir,
+      options.paths.leftoversTrashDir,
       options.deleteInBackground,
     );
   }

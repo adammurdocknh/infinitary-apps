@@ -6649,6 +6649,10 @@
 "settingsWebsiteSignInsSavedYesterday" = "سُجّل الدخول أمس";
 "settingsWebsiteSignInsStorage" = "تبقى في ملف متصفح ذلك الحاسوب، لا في التخزين المحمي.";
 "settingsWebsiteSignInsUnreachable" = "تعذّر سؤال %1$@ عن مواقعه الآن.";
+"settingsWorkingCopiesFolderLabel" = "مجلد نسخ العمل على %1$@";
+"settingsWorkingCopiesLine" = "توضع نسخ العمل في";
+"settingsWorkingCopiesLineOn" = "توضع نسخ العمل على %1$@ في";
+"settingsWorkingCopiesSaveFailed" = "تعذّر تغيير مكان نسخ العمل. حاول مرة أخرى.";
 "settleApprovalChanges" = "طُلبت تغييرات";
 "settleApprovalChangesBy" = "طلب %1$@ تغييرات";
 "settleApprovalDraftAsks" = "نقرتك تطلب المراجعة من %1$@، ثم تدمج بعد موافقتهم";
@@ -7274,6 +7278,16 @@
 "welcomeStartersLead" = "للبدء، اضغط إحداها وأكمل الجملة:";
 "welcomeTasks" = "لكل طلب سجل هنا.";
 "welcomeTitle" = "طريقة عملنا";
+"workingCopiesFolderCannotWrite" = "لا يستطيع Infinitary الكتابة في %1$@. اختر مجلدًا يمكنه الكتابة فيه.";
+"workingCopiesFolderCannotWriteMac" = "لا يستطيع Infinitary الكتابة في %1$@. على جهاز Mac، اسمح لـ Infinitary باستخدام وحدات التخزين القابلة للإزالة أو هذا المجلد من إعدادات النظام ← الخصوصية والأمان ← الملفات والمجلدات، ثم حاول مرة أخرى.";
+"workingCopiesFolderDiskMissing" = "مجلد نسخ العمل %1$@ غير موجود، لذلك لم تبدأ المهمة. صِل قرصه أو اختر مجلدًا آخر من الإعدادات ← المشاريع.";
+"workingCopiesFolderHoldsCopies" = "ما زالت هذه المهام تحتفظ بنسخ عمل على هذا الكمبيوتر: %1$@. أنهِها أو تخلَّ عنها ثم غيّر المجلد.";
+"workingCopiesFolderInsideData" = "%1$@ داخل بيانات Infinitary نفسها. اختر مجلدًا خارجها.";
+"workingCopiesFolderInsideProject" = "%1$@ داخل مشروع. اختر مجلدًا لا يحتويه أي مشروع.";
+"workingCopiesFolderNeedsUpdate" = "يجب تحديث %1$@ قبل أن يمكن ضبط مجلد نسخ العمل هنا.";
+"workingCopiesFolderNoLinks" = "القرص الذي يحتوي على %1$@ لا يستطيع إنشاء روابط ولا الاحتفاظ بأذونات الملفات، كما هي الحال مع أقراص exFAT وFAT. اختر مجلدًا على قرص آخر.";
+"workingCopiesFolderNotAbsolute" = "%1$@ ليس مسارًا كاملًا. أدخل المسار الكامل لمجلد.";
+"workingCopiesFolderNotThere" = "لا يوجد مجلد في %1$@.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

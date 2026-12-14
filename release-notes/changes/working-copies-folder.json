@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "working-copies-folder",
+      "kind": "feature",
+      "title": "Choose where each computer keeps its working copies",
+      "body": "+ Settings \u2192 Projects now has a line under New projects go in for each computer that takes work: Working copies go in. Choose folder keeps its tasks' working copies on another disk, such as a big external drive, and Use default goes back to Infinitary's own folder. A computer takes a new folder once it holds no working copies, and Infinitary says which tasks still do. It refuses a folder that is missing, inside Infinitary's data or a project, one it cannot write to, or a disk that cannot keep links and file permissions, such as an exFAT disk. A task never starts in the wrong place: with the disk unplugged it does not start, and your first mate can change the folder when you ask.",
+      "area": "projects",
+      "picture": {
+        "dark": "working-copies-folder-dark.webp",
+        "light": "working-copies-folder-light.webp",
+        "alt": "Settings, Projects, with a Working copies go in line under New projects go in, showing a folder with Choose folder and Use default"
+      },
+      "docsSite": [
+        "projects"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

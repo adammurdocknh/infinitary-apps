@@ -17,7 +17,6 @@ import {
   type WorkingCopyBase,
   type WorkOrderRequest,
   type WorkOrderResponse,
-  worktreesDirOf,
 } from "@shared/work";
 import type { BundledRef, ReadableRef } from "@shared/workCopies";
 import { checkKeptFile, refuseUnkeptWork } from "../computers/copies";
@@ -37,6 +36,7 @@ import {
   unpushedPast,
 } from "../workspace/git";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
+import { WorkingCopiesFolder, WorkingCopiesFolderRefused } from "../workspace/workingCopiesFolder";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
 import {
   type DependencyInstall,
@@ -117,7 +117,8 @@ const FETCH_TIMEOUT_MS = 2 * 60 * 1000;
 type Arriving = { file: string; size: number };
 
 export class WorkingCopies {
-  readonly worktreesDir: string;
+  /** This computer's choice of where its working copies go (`WorkingCopiesFolder`), in its own data folder. */
+  readonly folder: WorkingCopiesFolder;
   private readonly reposDir: string;
   private readonly bundlesDir: string;
   private readonly artifactsDir: string;
@@ -137,17 +138,27 @@ export class WorkingCopies {
   constructor(dataDir: string, options: WorkingCopiesOptions = {}) {
     this.signedInTo = options.signedInTo ?? (() => false);
     this.knownHosts = options.knownHosts ?? (() => []);
-    this.worktreesDir = worktreesDirOf(dataDir);
+    this.folder = WorkingCopiesFolder.at(dataDir);
     this.reposDir = join(dataDir, "repos");
     this.defaultWorkspaceDir = join(dataDir, "default-workspace");
     this.bundlesDir = join(dataDir, "bundles");
     this.artifactsDir = join(dataDir, "artifacts");
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? FETCH_TIMEOUT_MS;
+    const folder = this.folder;
     this.workspace = copyKeeper(
       {
-        worktreesDir: this.worktreesDir,
-        worktreeTrashDir: join(dataDir, "worktree-trash"),
-        worktreePoolDir: join(dataDir, "worktree-pool"),
+        // Live readings, so a change of the folder reaches every copy made after it.
+        get worktreesDir() {
+          return folder.worktreesDir();
+        },
+        get worktreeTrashDir() {
+          return folder.trashDir();
+        },
+        get worktreePoolDir() {
+          return folder.poolDir();
+        },
+        leftoversTrashDir: folder.leftoversTrashDir(),
+        workingCopies: folder,
         defaultWorkspaceDir: this.defaultWorkspaceDir,
       },
       {
@@ -157,6 +168,37 @@ export class WorkingCopies {
         fetchTimeoutMs: this.fetchTimeoutMs,
       },
     );
+  }
+
+  /** Where the task working copies of this computer are, now. */
+  get worktreesDir(): string {
+    return this.folder.worktreesDir();
+  }
+
+  folderView(): WorkOrderResponse<"inf:working-copy:folder"> {
+    return this.folder.view();
+  }
+
+  /**
+   * Chooses where this computer's working copies go, or null for the data
+   * folder. A refusal comes back typed, in this computer's words, with the
+   * tasks a change waits on, since the home names them by their keys.
+   */
+  async setFolder(raw: string | null): Promise<WorkOrderResponse<"inf:working-copy:folder-set">> {
+    try {
+      return await this.folder.set(raw, {
+        holding: () => this.list(),
+        // Clones live in `repos/`, inside the data folder, which no folder may sit in.
+        projectFolders: () => [],
+        retireSpares: () => this.workspace.retireSpareCopies(),
+      });
+    } catch (caught) {
+      if (!(caught instanceof WorkingCopiesFolderRefused)) throw caught;
+      return {
+        refused: caught.message,
+        ...(caught.tasks.length > 0 ? { tasks: [...caught.tasks] } : {}),
+      };
+    }
   }
 
   list(): string[] {
