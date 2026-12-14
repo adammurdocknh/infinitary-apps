@@ -141,12 +141,11 @@ export type WorkspacePaths = Pick<
   AppPaths,
   "worktreesDir" | "worktreeTrashDir" | "worktreePoolDir" | "defaultWorkspaceDir"
 > & {
-  /**
-   * This computer's working copies folder (`WorkingCopiesFolder`), whose
-   * live folders the three above read. Absent, the folders never change and
-   * sit on the data folder's disk.
-   */
-  workingCopies?: Pick<WorkingCopiesFolder, "assertReady" | "elsewhere" | "sweepLeftBehind">;
+  /** This computer's working copies folder, whose live folders the three above read; absent, they never change. */
+  workingCopies?: Pick<
+    WorkingCopiesFolder,
+    "assertReady" | "duringStart" | "elsewhere" | "sweepLeftBehind"
+  >;
   /** The data folder's trash, swept at boot beside the copies' own when they differ. */
   leftoversTrashDir?: string;
 };
@@ -705,7 +704,20 @@ export class WorkspaceService {
    * or an exact review commit. An existing review copy moves only from its
    * previous assigned base, never over other commits or edits.
    */
-  async createTaskWorktree(
+  createTaskWorktree(
+    taskId: string,
+    repoDir?: string,
+    startAt?: DispatchBase | { headSha: string; previousHead?: string },
+    remote?: { origin: string; pushOrigin?: string },
+    named?: string | TaskBranchStem,
+    fromBranch?: string,
+  ): Promise<TaskWorkspace> {
+    const start = () => this.startTaskWorktree(taskId, repoDir, startAt, remote, named, fromBranch);
+    // A change of the working copies folder waits for a start, and a start for a change.
+    return this.paths.workingCopies ? this.paths.workingCopies.duringStart(start) : start();
+  }
+
+  private async startTaskWorktree(
     taskId: string,
     repoDir?: string,
     startAt?: DispatchBase | { headSha: string; previousHead?: string },
@@ -1542,12 +1554,7 @@ export class WorkspaceService {
     return this.pool.park(cwd, repoDir);
   }
 
-  /**
-   * A copy on another disk than the data folder is locked in git, so a
-   * `git worktree prune` run while that disk is unplugged keeps its
-   * bookkeeping instead of forgetting a copy that is only out of reach.
-   * Never throws: a copy that stays unlocked is only as safe as before.
-   */
+  /** Locks a copy on another disk, so a `git worktree prune` with that disk unplugged keeps its record. Never throws. */
   private async lockElsewhere(repoDir: string, cwd: string): Promise<void> {
     if (!this.paths.workingCopies?.elsewhere()) return;
     // i18n-exempt: the reason git prints for the lock, never shown by the app
@@ -1561,9 +1568,8 @@ export class WorkspaceService {
   /** Unlocks a copy before it moves or goes: git refuses to move or remove a locked one. */
   private async unlockCopy(repoDir: string, cwd: string): Promise<void> {
     if (!this.paths.workingCopies?.elsewhere()) return;
-    await git(repoDir, ["worktree", "unlock", cwd]).catch(() => {
-      // Not locked, or not a worktree of this repository: nothing to unlock.
-    });
+    // Not locked, or not a worktree of this repository: nothing to unlock.
+    await git(repoDir, ["worktree", "unlock", cwd]).catch(() => undefined);
   }
 
   /** Retires the idle spare copies of the folder being left (`WorkingCopiesFolder.set`). */

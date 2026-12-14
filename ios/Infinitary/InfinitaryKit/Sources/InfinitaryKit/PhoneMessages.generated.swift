@@ -7540,14 +7540,17 @@ public enum PhoneMessages {
     public static func `welcomeTitle`() -> String { PhoneWords.format("welcomeTitle", []) }
     public static func `workingCopiesFolderCannotWrite`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderCannotWrite", [`path`]) }
     public static func `workingCopiesFolderCannotWriteMac`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderCannotWriteMac", [`path`]) }
+    public static func `workingCopiesFolderChangeDiskMissing`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderChangeDiskMissing", [`path`]) }
     public static func `workingCopiesFolderDiskMissing`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderDiskMissing", [`path`]) }
     public static func `workingCopiesFolderHoldsCopies`(`tasks`: String) -> String { PhoneWords.format("workingCopiesFolderHoldsCopies", [`tasks`]) }
+    public static func `workingCopiesFolderHoldsCopiesOn`(`name`: String, `tasks`: String) -> String { PhoneWords.format("workingCopiesFolderHoldsCopiesOn", [`name`, `tasks`]) }
     public static func `workingCopiesFolderInsideData`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderInsideData", [`path`]) }
     public static func `workingCopiesFolderInsideProject`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderInsideProject", [`path`]) }
     public static func `workingCopiesFolderNeedsUpdate`(`name`: String) -> String { PhoneWords.format("workingCopiesFolderNeedsUpdate", [`name`]) }
     public static func `workingCopiesFolderNoLinks`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderNoLinks", [`path`]) }
     public static func `workingCopiesFolderNotAbsolute`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderNotAbsolute", [`path`]) }
     public static func `workingCopiesFolderNotThere`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderNotThere", [`path`]) }
+    public static func `workingCopiesFolderOwned`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderOwned", [`path`]) }
     public static func `wrappedBrand`() -> String { PhoneWords.format("wrappedBrand", []) }
     public static func `wrappedFigurePhrase`(`label`: String, `value`: String) -> String { PhoneWords.format("wrappedFigurePhrase", [`label`, `value`]) }
     public static func `wrappedFile`() -> String { PhoneWords.format("wrappedFile", []) }
@@ -15128,14 +15131,17 @@ extension PhoneWords {
         "welcomeTitle": [],
         "workingCopiesFolderCannotWrite": ["path"],
         "workingCopiesFolderCannotWriteMac": ["path"],
+        "workingCopiesFolderChangeDiskMissing": ["path"],
         "workingCopiesFolderDiskMissing": ["path"],
         "workingCopiesFolderHoldsCopies": ["tasks"],
+        "workingCopiesFolderHoldsCopiesOn": ["name", "tasks"],
         "workingCopiesFolderInsideData": ["path"],
         "workingCopiesFolderInsideProject": ["path"],
         "workingCopiesFolderNeedsUpdate": ["name"],
         "workingCopiesFolderNoLinks": ["path"],
         "workingCopiesFolderNotAbsolute": ["path"],
         "workingCopiesFolderNotThere": ["path"],
+        "workingCopiesFolderOwned": ["path"],
         "wrappedBrand": [],
         "wrappedFigurePhrase": ["label", "value"],
         "wrappedFile": [],

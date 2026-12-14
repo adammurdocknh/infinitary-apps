@@ -196,6 +196,22 @@ describe("warm worktree pool: a closed task's tree is reused, never dirty", () =
     expect(trees).toHaveLength(2);
   });
 
+  it("retires every idle tree for a change of folder", async () => {
+    const repo = await project();
+    const { workspace } = service();
+    const a = await workspace.createTaskWorktree("ffff1111", repo);
+    const b = await workspace.createTaskWorktree("ffff2222", repo);
+    await closeTask(workspace, a);
+    await closeTask(workspace, b);
+    expect(workspace.pooledTrees()).toHaveLength(2);
+
+    await workspace.retireSpareCopies();
+    await workspace.deletionsSettled();
+
+    expect(workspace.pooledTrees()).toHaveLength(0);
+    expect(await git(repo, ["worktree", "list"])).not.toContain("ffff");
+  });
+
   it("retires a tree idle past the age limit instead of handing it out", async () => {
     const repo = await project();
     const { workspace } = service({ pool: { maxIdleAgeMs: 1 } });

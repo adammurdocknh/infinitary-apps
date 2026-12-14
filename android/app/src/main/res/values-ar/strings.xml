@@ -9323,14 +9323,17 @@
     <string name="welcomeTitle">طريقة عملنا</string>
     <string name="workingCopiesFolderCannotWrite">لا يستطيع Infinitary الكتابة في %1$s. اختر مجلدًا يمكنه الكتابة فيه.</string>
     <string name="workingCopiesFolderCannotWriteMac">لا يستطيع Infinitary الكتابة في %1$s. على جهاز Mac، اسمح لـ Infinitary باستخدام وحدات التخزين القابلة للإزالة أو هذا المجلد من إعدادات النظام ← الخصوصية والأمان ← الملفات والمجلدات، ثم حاول مرة أخرى.</string>
+    <string name="workingCopiesFolderChangeDiskMissing">مجلد نسخ العمل %1$s غير موجود، لذا لا يستطيع Infinitary معرفة ما يحتويه. وصّل قرصه ثم غيّر المجلد.</string>
     <string name="workingCopiesFolderDiskMissing">مجلد نسخ العمل %1$s غير موجود، لذلك لم تبدأ المهمة. صِل قرصه أو اختر مجلدًا آخر من الإعدادات ← المشاريع.</string>
     <string name="workingCopiesFolderHoldsCopies">ما زالت هذه المهام تحتفظ بنسخ عمل على هذا الكمبيوتر: %1$s. أنهِها أو تخلَّ عنها ثم غيّر المجلد.</string>
+    <string name="workingCopiesFolderHoldsCopiesOn">ما زالت هذه المهام تحتفظ بنسخ عمل على %1$s: %2$s. أنهِها أو أسقطها ثم غيّر المجلد.</string>
     <string name="workingCopiesFolderInsideData">%1$s داخل بيانات Infinitary نفسها. اختر مجلدًا خارجها.</string>
     <string name="workingCopiesFolderInsideProject">%1$s داخل مشروع. اختر مجلدًا لا يحتويه أي مشروع.</string>
     <string name="workingCopiesFolderNeedsUpdate">يجب تحديث %1$s قبل أن يمكن ضبط مجلد نسخ العمل هنا.</string>
     <string name="workingCopiesFolderNoLinks">القرص الذي يحتوي على %1$s لا يستطيع إنشاء روابط ولا الاحتفاظ بأذونات الملفات، كما هي الحال مع أقراص exFAT وFAT. اختر مجلدًا على قرص آخر.</string>
     <string name="workingCopiesFolderNotAbsolute">%1$s ليس مسارًا كاملًا. أدخل المسار الكامل لمجلد.</string>
     <string name="workingCopiesFolderNotThere">لا يوجد مجلد في %1$s.</string>
+    <string name="workingCopiesFolderOwned">%1$s هو بالفعل مجلد نسخ العمل لمجلد بيانات آخر لـ Infinitary. اختر مجلدًا خاصًا بك.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

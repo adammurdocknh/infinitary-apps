@@ -7280,14 +7280,17 @@
 "welcomeTitle" = "Cómo trabajamos";
 "workingCopiesFolderCannotWrite" = "Infinitary no puede escribir en %1$@. Elige una carpeta en la que pueda escribir.";
 "workingCopiesFolderCannotWriteMac" = "Infinitary no puede escribir en %1$@. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.";
+"workingCopiesFolderChangeDiskMissing" = "La carpeta de copias de trabajo %1$@ no está, así que Infinitary no puede saber qué contiene. Conecta su disco y cambia la carpeta.";
 "workingCopiesFolderDiskMissing" = "La carpeta de copias de trabajo %1$@ no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.";
 "workingCopiesFolderHoldsCopies" = "Estas tareas aún tienen copias de trabajo en este equipo: %1$@. Termínalas o descártalas y luego cambia la carpeta.";
+"workingCopiesFolderHoldsCopiesOn" = "Estas tareas aún tienen copias de trabajo en %1$@: %2$@. Termínalas o descártalas y luego cambia la carpeta.";
 "workingCopiesFolderInsideData" = "%1$@ está dentro de los datos propios de Infinitary. Elige una carpeta fuera de ellos.";
 "workingCopiesFolderInsideProject" = "%1$@ está dentro de un proyecto. Elige una carpeta que ningún proyecto contenga.";
 "workingCopiesFolderNeedsUpdate" = "%1$@ debe actualizarse antes de poder fijar aquí su carpeta de copias de trabajo.";
 "workingCopiesFolderNoLinks" = "El disco que contiene %1$@ no puede crear enlaces ni conservar permisos de archivo, como ocurre con los discos exFAT y FAT. Elige una carpeta en otro disco.";
 "workingCopiesFolderNotAbsolute" = "%1$@ no es una ruta completa. Indica la ruta completa de una carpeta.";
 "workingCopiesFolderNotThere" = "No hay ninguna carpeta en %1$@.";
+"workingCopiesFolderOwned" = "%1$@ ya es la carpeta de copias de trabajo de otra carpeta de datos de Infinitary. Elige una carpeta propia.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

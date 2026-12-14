@@ -2,8 +2,10 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   renameSync,
+  rmSync,
   statSync,
   symlinkSync,
   writeFileSync,
@@ -11,6 +13,7 @@ import {
 import { join } from "node:path";
 import { SKILL_TEXT } from "@core/axi/captainCommands";
 import type { CustodyRemove, SecretCustody } from "@core/secrets/custody";
+import { WorkingCopiesFolder } from "@core/workspace/workingCopiesFolder";
 import { appIdOf } from "@shared/codeNames";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -27,6 +30,7 @@ import {
   clearPasswordStore,
   clearPhoneKeys,
   clearSafeStorage,
+  clearWorkingCopiesFolder,
   passwordStoreNames,
 } from "./outside";
 
@@ -250,5 +254,41 @@ describe("the command's link and skill a reset clears", () => {
     const beside = place(["infinitary-dev"]);
     expect(clearCommandLink({ flavor: "release", ...beside })).toBe(true);
     expect(existsSync(join(beside.skillDir, "SKILL.md"))).toBe(true);
+  });
+});
+
+describe("the working copies folder a reset clears", () => {
+  async function chosenFolder() {
+    const dataDir = scratchDir("infinitary-reset-data-");
+    const chosen = scratchDir("infinitary-reset-chosen-");
+    const folder = WorkingCopiesFolder.at(dataDir);
+    const answer = await folder.set(chosen, {
+      holding: () => [],
+      projectFolders: () => [],
+      retireSpares: async () => {},
+    });
+    expect(answer).toMatchObject({ custom: true });
+    for (const name of ["worktrees", "worktree-pool", "worktree-trash"])
+      mkdirSync(join(chosen, name, "inside"), { recursive: true });
+    writeFileSync(join(chosen, "photo.jpg"), "theirs\n");
+    return { dataDir, chosen: folder.chosen() ?? chosen };
+  }
+
+  it("removes Infinitary's three folders and its marker from a chosen folder, and the person's files stay", async () => {
+    const { dataDir, chosen } = await chosenFolder();
+    expect(await clearWorkingCopiesFolder(dataDir)).toBe(true);
+    expect(readdirSync(chosen)).toEqual(["photo.jpg"]);
+  });
+
+  it("is left for the next start when the chosen folder's disk is not there", async () => {
+    const { dataDir, chosen } = await chosenFolder();
+    renameSync(chosen, `${chosen}-away`);
+    expect(await clearWorkingCopiesFolder(dataDir)).toBe(false);
+    expect(existsSync(join(`${chosen}-away`, "worktrees", "inside"))).toBe(true);
+    rmSync(`${chosen}-away`, { recursive: true, force: true });
+  });
+
+  it("finds nothing to do while the data folder holds the working copies", async () => {
+    expect(await clearWorkingCopiesFolder(scratchDir("infinitary-reset-default-"))).toBe(true);
   });
 });

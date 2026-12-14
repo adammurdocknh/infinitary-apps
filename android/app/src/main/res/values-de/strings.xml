@@ -8303,14 +8303,17 @@
     <string name="welcomeTitle">So arbeiten wir</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary kann nicht in %1$s schreiben. Wähle einen Ordner, in den es schreiben darf.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary kann nicht in %1$s schreiben. Erlaube auf dem Mac unter Systemeinstellungen → Datenschutz &amp; Sicherheit → Dateien &amp; Ordner den Zugriff auf externe Volumes oder diesen Ordner und versuche es dann erneut.</string>
+    <string name="workingCopiesFolderChangeDiskMissing">Der Ordner für Arbeitskopien %1$s ist nicht da, daher weiß Infinitary nicht, was darin liegt. Schließe den Datenträger an und ändere den Ordner dann.</string>
     <string name="workingCopiesFolderDiskMissing">Der Ordner für Arbeitskopien %1$s ist nicht vorhanden, deshalb wurde die Aufgabe nicht gestartet. Schließe den Datenträger an oder wähle in den Einstellungen → Projekte einen anderen Ordner.</string>
     <string name="workingCopiesFolderHoldsCopies">Diese Aufgaben halten auf diesem Computer noch Arbeitskopien: %1$s. Schließe sie ab oder verwirf sie und ändere dann den Ordner.</string>
+    <string name="workingCopiesFolderHoldsCopiesOn">Diese Aufgaben halten auf %1$s noch Arbeitskopien: %2$s. Schließe sie ab oder verwirf sie und ändere dann den Ordner.</string>
     <string name="workingCopiesFolderInsideData">%1$s liegt in den eigenen Daten von Infinitary. Wähle einen Ordner außerhalb davon.</string>
     <string name="workingCopiesFolderInsideProject">%1$s liegt in einem Projekt. Wähle einen Ordner, der in keinem Projekt liegt.</string>
     <string name="workingCopiesFolderNeedsUpdate">%1$s muss aktualisiert werden, bevor der Ordner für Arbeitskopien hier festgelegt werden kann.</string>
     <string name="workingCopiesFolderNoLinks">Der Datenträger mit %1$s kann keine Links anlegen und keine Dateiberechtigungen speichern, wie es bei exFAT und FAT der Fall ist. Wähle einen Ordner auf einem anderen Datenträger.</string>
     <string name="workingCopiesFolderNotAbsolute">%1$s ist kein vollständiger Pfad. Gib den vollständigen Pfad eines Ordners an.</string>
     <string name="workingCopiesFolderNotThere">Unter %1$s gibt es keinen Ordner.</string>
+    <string name="workingCopiesFolderOwned">%1$s ist schon der Arbeitskopien-Ordner eines anderen Infinitary-Datenordners. Wähle einen eigenen Ordner.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

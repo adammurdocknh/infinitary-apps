@@ -22,6 +22,11 @@ import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
 import { TaskWriter } from "../tasks/taskWriter";
 import { git } from "../workspace/git";
+import {
+  WORKING_COPIES_CHOICE_FILE,
+  WORKING_COPIES_MARKER,
+  WorkingCopiesFolder,
+} from "../workspace/workingCopiesFolder";
 import { bringTaskFolders, type CopyHandOver, handOverCopy, worktreeAdmin } from "./handOverCopies";
 import type { HandOverJournal } from "./handOverJournal";
 import { handOverAccounts, handOverForges, handOverWebSignIns } from "./handOverSignIns";
@@ -139,6 +144,9 @@ export async function handOverWork(
   );
   const tasks: HandedOver["tasks"] = [];
   const clones = new Set<string>();
+  // The service's copies sit in the folder its person chose, which stays where it is.
+  const copiesDir = WorkingCopiesFolder.at(workDir).worktreesDir();
+  carryFolderChoice(workDir, homeData, journal);
   const db = openDatabase(homeData);
   try {
     const writer = new TaskWriter({ db });
@@ -159,7 +167,7 @@ export async function handOverWork(
       bringTaskFolders(folder, own, join(aside, "crewmates", id), journal);
       carryOutbox(folder, join(own, "placed"), journal);
       // A conversation that keeps no git worktree works in its task folder's own `work`.
-      let copy = join(workDir, "worktrees", id);
+      let copy = join(copiesDir, id);
       const inFolder = join(folder, "work");
       if (!existsSync(copy) && existsSync(inFolder)) journal.rename(inFolder, copy);
       let how: CopyHandOver | "none" = "none";
@@ -222,6 +230,23 @@ export async function handOverWork(
   forgetDevice(homeData, deviceId);
   setWorkAside(workDir, homeData, move, clones, journal);
   return { accounts, forges, web, tasks, clones: [...clones] };
+}
+
+/**
+ * The folder the service's person chose for working copies becomes the first
+ * mate's own, where it has none, so the copies handed over and the ones made
+ * next share a folder; the marker names the first mate's data folder as its
+ * owner from then on.
+ */
+function carryFolderChoice(workDir: string, homeData: string, journal: HandOverJournal): void {
+  const chosen = WorkingCopiesFolder.at(workDir).chosen();
+  if (!chosen || WorkingCopiesFolder.at(homeData).chosen()) return;
+  journal.write(
+    join(homeData, WORKING_COPIES_CHOICE_FILE),
+    `${JSON.stringify({ path: chosen, leftBehind: [] })}\n`,
+  );
+  journal.write(join(chosen, WORKING_COPIES_MARKER), realpathSync(homeData));
+  WorkingCopiesFolder.release(homeData);
 }
 
 /** The events a task's conversation here made that its home never kept for good, carried into its record (`carryOutbox`). */

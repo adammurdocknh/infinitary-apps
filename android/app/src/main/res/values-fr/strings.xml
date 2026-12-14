@@ -8558,14 +8558,17 @@
     <string name="welcomeTitle">Notre façon de travailler</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary ne peut pas écrire dans %1$s. Choisis un dossier dans lequel il peut écrire.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary ne peut pas écrire dans %1$s. Sur un Mac, autorise Infinitary à utiliser les volumes amovibles ou ce dossier dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers, puis réessaie.</string>
+    <string name="workingCopiesFolderChangeDiskMissing">Le dossier des copies de travail %1$s est introuvable, donc Infinitary ne peut pas savoir ce qu\'il contient. Branchez son disque, puis changez le dossier.</string>
     <string name="workingCopiesFolderDiskMissing">Le dossier des copies de travail %1$s est introuvable, la tâche n’a donc pas démarré. Branche son disque ou choisis un autre dossier dans Réglages → Projets.</string>
     <string name="workingCopiesFolderHoldsCopies">Ces tâches détiennent encore des copies de travail sur cet ordinateur : %1$s. Termine-les ou abandonne-les, puis change le dossier.</string>
+    <string name="workingCopiesFolderHoldsCopiesOn">Ces tâches détiennent encore des copies de travail sur %1$s : %2$s. Terminez-les ou abandonnez-les, puis changez le dossier.</string>
     <string name="workingCopiesFolderInsideData">%1$s se trouve dans les données propres d’Infinitary. Choisis un dossier en dehors.</string>
     <string name="workingCopiesFolderInsideProject">%1$s se trouve dans un projet. Choisis un dossier qu’aucun projet ne contient.</string>
     <string name="workingCopiesFolderNeedsUpdate">%1$s doit être mis à jour avant que son dossier de copies de travail puisse être défini ici.</string>
     <string name="workingCopiesFolderNoLinks">Le disque qui contient %1$s ne peut pas créer de liens ni conserver les permissions des fichiers, comme les disques exFAT et FAT. Choisis un dossier sur un autre disque.</string>
     <string name="workingCopiesFolderNotAbsolute">%1$s n’est pas un chemin complet. Indique le chemin complet d’un dossier.</string>
     <string name="workingCopiesFolderNotThere">Il n’y a aucun dossier à l’emplacement %1$s.</string>
+    <string name="workingCopiesFolderOwned">%1$s est déjà le dossier des copies de travail d\'un autre dossier de données d\'Infinitary. Choisissez un dossier à vous.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s : %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

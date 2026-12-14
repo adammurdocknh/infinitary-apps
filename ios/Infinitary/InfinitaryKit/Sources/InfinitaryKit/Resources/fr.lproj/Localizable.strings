@@ -7280,14 +7280,17 @@
 "welcomeTitle" = "Notre façon de travailler";
 "workingCopiesFolderCannotWrite" = "Infinitary ne peut pas écrire dans %1$@. Choisis un dossier dans lequel il peut écrire.";
 "workingCopiesFolderCannotWriteMac" = "Infinitary ne peut pas écrire dans %1$@. Sur un Mac, autorise Infinitary à utiliser les volumes amovibles ou ce dossier dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers, puis réessaie.";
+"workingCopiesFolderChangeDiskMissing" = "Le dossier des copies de travail %1$@ est introuvable, donc Infinitary ne peut pas savoir ce qu'il contient. Branchez son disque, puis changez le dossier.";
 "workingCopiesFolderDiskMissing" = "Le dossier des copies de travail %1$@ est introuvable, la tâche n’a donc pas démarré. Branche son disque ou choisis un autre dossier dans Réglages → Projets.";
 "workingCopiesFolderHoldsCopies" = "Ces tâches détiennent encore des copies de travail sur cet ordinateur : %1$@. Termine-les ou abandonne-les, puis change le dossier.";
+"workingCopiesFolderHoldsCopiesOn" = "Ces tâches détiennent encore des copies de travail sur %1$@ : %2$@. Terminez-les ou abandonnez-les, puis changez le dossier.";
 "workingCopiesFolderInsideData" = "%1$@ se trouve dans les données propres d’Infinitary. Choisis un dossier en dehors.";
 "workingCopiesFolderInsideProject" = "%1$@ se trouve dans un projet. Choisis un dossier qu’aucun projet ne contient.";
 "workingCopiesFolderNeedsUpdate" = "%1$@ doit être mis à jour avant que son dossier de copies de travail puisse être défini ici.";
 "workingCopiesFolderNoLinks" = "Le disque qui contient %1$@ ne peut pas créer de liens ni conserver les permissions des fichiers, comme les disques exFAT et FAT. Choisis un dossier sur un autre disque.";
 "workingCopiesFolderNotAbsolute" = "%1$@ n’est pas un chemin complet. Indique le chemin complet d’un dossier.";
 "workingCopiesFolderNotThere" = "Il n’y a aucun dossier à l’emplacement %1$@.";
+"workingCopiesFolderOwned" = "%1$@ est déjà le dossier des copies de travail d'un autre dossier de données d'Infinitary. Choisissez un dossier à vous.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@ : %2$@";
 "wrappedFile" = "Infinitary Wrapped";

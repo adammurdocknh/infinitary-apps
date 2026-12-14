@@ -175,6 +175,8 @@ export async function cleanUp(options: CleanUpOptions): Promise<CleanUpResult> {
   let listed: string[] | null = [];
   if (!begun.has(copies.worktreesDir)) {
     try {
+      // A chosen folder whose disk is unplugged lists nothing, which is not the same as holding nothing.
+      copies.folder.assertReady();
       listed = copies.list();
     } catch {
       // Nobody can tell what any copy in it holds: the folder stays whole, with every clone.

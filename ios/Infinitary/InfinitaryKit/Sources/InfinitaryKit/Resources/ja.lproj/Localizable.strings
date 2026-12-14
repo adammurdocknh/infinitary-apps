@@ -7280,14 +7280,17 @@
 "welcomeTitle" = "私たちの進め方";
 "workingCopiesFolderCannotWrite" = "Infinitary は %1$@ に書き込めません。書き込める別のフォルダを選んでください。";
 "workingCopiesFolderCannotWriteMac" = "Infinitary は %1$@ に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。";
+"workingCopiesFolderChangeDiskMissing" = "作業コピーのフォルダ %1$@ が見つからないため、中身を確認できません。ディスクを接続してから、フォルダを変更してください。";
 "workingCopiesFolderDiskMissing" = "作業コピーのフォルダ %1$@ が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。";
 "workingCopiesFolderHoldsCopies" = "このコンピュータでは、次のタスクがまだ作業コピーを持っています: %1$@。それらを完了または破棄してから、フォルダを変更してください。";
+"workingCopiesFolderHoldsCopiesOn" = "次のタスクが %1$@ にまだ作業コピーを持っています: %2$@。完了または破棄してから、フォルダを変更してください。";
 "workingCopiesFolderInsideData" = "%1$@ は Infinitary 自身のデータの中にあります。その外のフォルダを選んでください。";
 "workingCopiesFolderInsideProject" = "%1$@ はプロジェクトの中にあります。どのプロジェクトにも含まれないフォルダを選んでください。";
 "workingCopiesFolderNeedsUpdate" = "ここで作業コピーのフォルダを設定する前に、%1$@ を更新する必要があります。";
 "workingCopiesFolderNoLinks" = "%1$@ があるディスクはリンクを作成できず、ファイルのアクセス権も保持できません（exFAT や FAT のディスクと同様です）。別のディスクのフォルダを選んでください。";
 "workingCopiesFolderNotAbsolute" = "%1$@ は完全なパスではありません。フォルダの完全なパスを指定してください。";
 "workingCopiesFolderNotThere" = "%1$@ にフォルダはありません。";
+"workingCopiesFolderOwned" = "%1$@ は、別の Infinitary データフォルダがすでに作業コピーのフォルダとして使っています。専用のフォルダを選んでください。";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

@@ -216089,6 +216089,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary cannot write to ${path}. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again.`;
   }
+  function workingCopiesFolderChangeDiskMissing(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد نسخ العمل ${path} غير موجود، لذا لا يستطيع Infinitary معرفة ما يحتويه. وصّل قرصه ثم غيّر المجلد.`;
+      case "de":
+        return `Der Ordner für Arbeitskopien ${path} ist nicht da, daher weiß Infinitary nicht, was darin liegt. Schließe den Datenträger an und ändere den Ordner dann.`;
+      case "es":
+        return `La carpeta de copias de trabajo ${path} no está, así que Infinitary no puede saber qué contiene. Conecta su disco y cambia la carpeta.`;
+      case "fr":
+        return `Le dossier des copies de travail ${path} est introuvable, donc Infinitary ne peut pas savoir ce qu'il contient. Branchez son disque, puis changez le dossier.`;
+      case "ja":
+        return `作業コピーのフォルダ ${path} が見つからないため、中身を確認できません。ディスクを接続してから、フォルダを変更してください。`;
+      case "ko":
+        return `작업 사본 폴더 ${path}을(를) 찾을 수 없어 무엇이 들어 있는지 알 수 없습니다. 디스크를 연결한 뒤 폴더를 바꾸세요.`;
+      case "pt-BR":
+        return `A pasta de cópias de trabalho ${path} não está lá, então o Infinitary não sabe o que ela guarda. Conecte o disco e depois mude a pasta.`;
+      case "ru":
+        return `Папка рабочих копий ${path} не найдена, поэтому Infinitary не знает, что в ней лежит. Подключите её диск и затем смените папку.`;
+      case "vi":
+        return `Thư mục bản sao làm việc ${path} không có ở đó nên Infinitary không biết trong đó có gì. Hãy cắm ổ đĩa của nó rồi đổi thư mục.`;
+      case "zh-Hans":
+        return `工作副本文件夹 ${path} 不在，Infinitary 无法确定里面有什么。请接上它的磁盘，再更改文件夹。`;
+      case "zh-Hant":
+        return `工作副本資料夾 ${path} 不在，Infinitary 無法確定裡面有什麼。請接上它的磁碟，再更改資料夾。`;
+      case "en-XA":
+        return `[Ţĥé ŵöŕķîñĝ çöþîéš ƒöļðéŕ ${path} îš ñöţ ţĥéŕé, šö Îñƒîñîţáŕý çáññöţ ţéļļ ŵĥáţ îţ ĥöļðš. Þļûĝ îñ îţš ðîšķ, ţĥéñ çĥáñĝé ţĥé ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The working copies folder ‬${path}‮ is not there, so Infinitary cannot tell what it holds. Plug in its disk, then change the folder.‬`;
+    }
+    return `The working copies folder ${path} is not there, so Infinitary cannot tell what it holds. Plug in its disk, then change the folder.`;
+  }
   function workingCopiesFolderDiskMissing(input2) {
     const path = input2.path;
     switch (currentLanguage()) {
@@ -216152,6 +216184,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮These tasks still hold working copies on this computer: ‬${tasks}‮. Finish or drop them, then change the folder.‬`;
     }
     return `These tasks still hold working copies on this computer: ${tasks}. Finish or drop them, then change the folder.`;
+  }
+  function workingCopiesFolderHoldsCopiesOn(input2) {
+    const name = input2.name;
+    const tasks = input2.tasks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ما زالت هذه المهام تحتفظ بنسخ عمل على ${name}: ${tasks}. أنهِها أو أسقطها ثم غيّر المجلد.`;
+      case "de":
+        return `Diese Aufgaben halten auf ${name} noch Arbeitskopien: ${tasks}. Schließe sie ab oder verwirf sie und ändere dann den Ordner.`;
+      case "es":
+        return `Estas tareas aún tienen copias de trabajo en ${name}: ${tasks}. Termínalas o descártalas y luego cambia la carpeta.`;
+      case "fr":
+        return `Ces tâches détiennent encore des copies de travail sur ${name} : ${tasks}. Terminez-les ou abandonnez-les, puis changez le dossier.`;
+      case "ja":
+        return `次のタスクが ${name} にまだ作業コピーを持っています: ${tasks}。完了または破棄してから、フォルダを変更してください。`;
+      case "ko":
+        return `다음 작업이 ${name}에서 아직 작업 사본을 가지고 있습니다: ${tasks}. 끝내거나 버린 뒤 폴더를 바꾸세요.`;
+      case "pt-BR":
+        return `Estas tarefas ainda guardam cópias de trabalho em ${name}: ${tasks}. Conclua ou descarte e depois mude a pasta.`;
+      case "ru":
+        return `У этих задач ещё есть рабочие копии на ${name}: ${tasks}. Завершите или отбросьте их, затем смените папку.`;
+      case "vi":
+        return `Các tác vụ này vẫn giữ bản sao làm việc trên ${name}: ${tasks}. Hoàn tất hoặc bỏ chúng rồi đổi thư mục.`;
+      case "zh-Hans":
+        return `这些任务在 ${name} 上仍持有工作副本：${tasks}。请完成或放弃它们，再更改文件夹。`;
+      case "zh-Hant":
+        return `這些任務在 ${name} 上仍持有工作副本：${tasks}。請完成或放棄它們，再更改資料夾。`;
+      case "en-XA":
+        return `[Ţĥéšé ţášķš šţîļļ ĥöļð ŵöŕķîñĝ çöþîéš öñ ${name}: ${tasks}. Ƒîñîšĥ öŕ ðŕöþ ţĥéɱ, ţĥéñ çĥáñĝé ţĥé ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These tasks still hold working copies on ‬${name}‮: ‬${tasks}‮. Finish or drop them, then change the folder.‬`;
+    }
+    return `These tasks still hold working copies on ${name}: ${tasks}. Finish or drop them, then change the folder.`;
   }
   function workingCopiesFolderInsideData(input2) {
     const path = input2.path;
@@ -216344,6 +216409,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮There is no folder at ‬${path}‮.‬`;
     }
     return `There is no folder at ${path}.`;
+  }
+  function workingCopiesFolderOwned(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${path} هو بالفعل مجلد نسخ العمل لمجلد بيانات آخر لـ Infinitary. اختر مجلدًا خاصًا بك.`;
+      case "de":
+        return `${path} ist schon der Arbeitskopien-Ordner eines anderen Infinitary-Datenordners. Wähle einen eigenen Ordner.`;
+      case "es":
+        return `${path} ya es la carpeta de copias de trabajo de otra carpeta de datos de Infinitary. Elige una carpeta propia.`;
+      case "fr":
+        return `${path} est déjà le dossier des copies de travail d'un autre dossier de données d'Infinitary. Choisissez un dossier à vous.`;
+      case "ja":
+        return `${path} は、別の Infinitary データフォルダがすでに作業コピーのフォルダとして使っています。専用のフォルダを選んでください。`;
+      case "ko":
+        return `${path}은(는) 이미 다른 Infinitary 데이터 폴더의 작업 사본 폴더입니다. 나만의 폴더를 선택하세요.`;
+      case "pt-BR":
+        return `${path} já é a pasta de cópias de trabalho de outra pasta de dados do Infinitary. Escolha uma pasta só sua.`;
+      case "ru":
+        return `${path} уже служит папкой рабочих копий другой папки данных Infinitary. Выберите свою папку.`;
+      case "vi":
+        return `${path} đã là thư mục bản sao làm việc của một thư mục dữ liệu Infinitary khác. Hãy chọn thư mục riêng.`;
+      case "zh-Hans":
+        return `${path} 已是另一个 Infinitary 数据文件夹的工作副本文件夹。请选择你自己的文件夹。`;
+      case "zh-Hant":
+        return `${path} 已是另一個 Infinitary 資料資料夾的工作副本資料夾。請選擇你自己的資料夾。`;
+      case "en-XA":
+        return `[${path} îš áļŕéáðý ţĥé ŵöŕķîñĝ çöþîéš ƒöļðéŕ öƒ áñöţĥéŕ Îñƒîñîţáŕý ðáţá ƒöļðéŕ öñ ţĥîš ðîšķ öŕ ñéţŵöŕķ. Çĥööšé á ƒöļðéŕ öƒ ýöûŕ öŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${path}‮ is already the working copies folder of another Infinitary data folder on this disk or network. Choose a folder of your own.‬`;
+    }
+    return `${path} is already the working copies folder of another Infinitary data folder on this disk or network. Choose a folder of your own.`;
   }
   function wrappedBrand() {
     switch (currentLanguage()) {
@@ -223866,14 +223963,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     welcomeTitle,
     workingCopiesFolderCannotWrite,
     workingCopiesFolderCannotWriteMac,
+    workingCopiesFolderChangeDiskMissing,
     workingCopiesFolderDiskMissing,
     workingCopiesFolderHoldsCopies,
+    workingCopiesFolderHoldsCopiesOn,
     workingCopiesFolderInsideData,
     workingCopiesFolderInsideProject,
     workingCopiesFolderNeedsUpdate,
     workingCopiesFolderNoLinks,
     workingCopiesFolderNotAbsolute,
     workingCopiesFolderNotThere,
+    workingCopiesFolderOwned,
     wrappedBrand,
     wrappedFigurePhrase,
     wrappedFile,
@@ -230134,14 +230234,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "welcomeTitle": [],
     "workingCopiesFolderCannotWrite": ["path"],
     "workingCopiesFolderCannotWriteMac": ["path"],
+    "workingCopiesFolderChangeDiskMissing": ["path"],
     "workingCopiesFolderDiskMissing": ["path"],
     "workingCopiesFolderHoldsCopies": ["tasks"],
+    "workingCopiesFolderHoldsCopiesOn": ["name", "tasks"],
     "workingCopiesFolderInsideData": ["path"],
     "workingCopiesFolderInsideProject": ["path"],
     "workingCopiesFolderNeedsUpdate": ["name"],
     "workingCopiesFolderNoLinks": ["path"],
     "workingCopiesFolderNotAbsolute": ["path"],
     "workingCopiesFolderNotThere": ["path"],
+    "workingCopiesFolderOwned": ["path"],
     "wrappedBrand": [],
     "wrappedFigurePhrase": ["label", "value"],
     "wrappedFile": [],

@@ -109,6 +109,8 @@ export type PlacedCopiesOptions = {
   workingBranch?: (repoId: string, taskId?: string) => string | null | undefined;
   /** Every project's id, to find the one a leftover working copy there was cloned from. */
   projects: () => readonly string[];
+  /** A computer's working copies folder changed: its cached roster names the new one at once, not at the next reach. */
+  folderChanged?: (deviceId: string, worktreesDir: string) => void;
   /** A paired computer's name, as Devices lists it. */
   deviceName: (deviceId: string) => string;
   projectName: (repoId: string) => string | undefined;
@@ -1654,6 +1656,8 @@ export class PlacedCopies {
 
   /** The folder that computer keeps its working copies in; an older one is marked to update first. */
   async folder(deviceId: string): Promise<WorkingCopiesFolderView> {
+    // A computer this Mac has not heard from is out of reach, not an old one.
+    if (!this.options.devices.version(deviceId)) throw new DeviceOutOfReachError();
     if (!this.takesWorkingCopiesFolder(deviceId)) return { path: "", custom: false, update: true };
     return this.ask(deviceId, "inf:working-copy:folder", []);
   }
@@ -1668,15 +1672,22 @@ export class PlacedCopies {
     path: string | null,
     keyOf: (task: string) => string,
   ): Promise<WorkingCopiesFolderView> {
+    if (!this.options.devices.version(deviceId)) throw new DeviceOutOfReachError();
     if (!this.takesWorkingCopiesFolder(deviceId))
       throw new Error(
         m.workingCopiesFolderNeedsUpdate({ name: this.options.deviceName(deviceId) }),
       );
     const answer = await this.ask(deviceId, "inf:working-copy:folder-set", [{ path }]);
-    if (!("refused" in answer)) return answer;
+    if (!("refused" in answer)) {
+      this.options.folderChanged?.(deviceId, join(answer.path, "worktrees"));
+      return answer;
+    }
     if (answer.tasks?.length)
       throw new Error(
-        m.workingCopiesFolderHoldsCopies({ tasks: answer.tasks.map(keyOf).join(", ") }),
+        m.workingCopiesFolderHoldsCopiesOn({
+          name: this.options.deviceName(deviceId),
+          tasks: answer.tasks.map(keyOf).join(", "),
+        }),
       );
     throw new Error(answer.refused);
   }

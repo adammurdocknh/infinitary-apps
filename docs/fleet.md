@@ -112,12 +112,16 @@ A save refuses, with the reason, and keeps the choice as it was:
 - a folder inside Infinitary's data, a project or a clone;
 - a folder Infinitary cannot write to;
 - a disk that cannot make a hard link or a symbolic link, or keep a file's permissions, as exFAT and FAT cannot;
+- a folder another data folder already keeps its working copies in (the marker names its owner);
+- a change while the chosen folder's disk is not there, since its copies cannot be counted;
 - a change while that computer holds working copies, naming their tasks (`WorkingCopiesFolderRefused.tasks`); once it holds none, the idle spare copies of the folder being left are retired and the choice changes.
 
 A start whose chosen folder lacks its marker, as an unplugged disk or an empty mount point does, is refused and never made in the data folder.
+A change and a start never overlap: a change waits for the starts in flight and a start waits for the change (`WorkingCopiesFolder.duringStart`), and the home's roster follows a change made over the connection.
+A computer joining as the home's work carries its choice over (`carryFolderChoice`, `src/core/homeMove/handOver.ts`).
 A copy outside the data folder's disk is locked in git (`git worktree lock`), so a prune with the disk away keeps its record, and unlocked before a move or a removal.
 The boot sweep empties both trashes and, for a folder the person left, its pool, trash and marker, then forgets it; a folder whose disk is not there stays listed for the next boot.
-The reset and the "nothing kept" clean-up of a computer that runs work remove the chosen folder's own entries and the choice file.
+The reset and the "nothing kept" clean-up of a computer that runs work remove the chosen folder's own entries and the choice file; the clean-up keeps them all while the disk is not there.
 
 ## Changing a project
 

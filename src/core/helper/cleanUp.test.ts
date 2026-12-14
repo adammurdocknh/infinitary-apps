@@ -229,6 +229,40 @@ describe("removing what Firstmate set up on a computer that runs work", () => {
     expect(existsSync(service?.file ?? "")).toBe(false);
   });
 
+  it("removes only Firstmate's folders and marker from a working-copies folder the person chose, and the choice with them", async () => {
+    const origin = await project();
+    const at = await computer();
+    const chosen = scratchDir("infinitary-cleanup-chosen-");
+    writeFileSync(join(chosen, "photo.jpg"), "theirs\n");
+    expect(await at.copies.setFolder(chosen)).toMatchObject({ custom: true });
+    await at.copies.prepare("t-chosen", { origin });
+    expect(existsSync(join(chosen, "worktrees", "t-chosen"))).toBe(true);
+
+    expect(await cleanUp({ dataDir: at.dataDir, background: at.background })).toEqual({
+      kept: [],
+    });
+    expect(readdirSync(chosen)).toEqual(["photo.jpg"]);
+    expect(existsSync(join(at.dataDir, "working-copies-folder.json"))).toBe(false);
+  });
+
+  it("keeps the choice, the clones and the folder when the chosen folder's disk is missing", async () => {
+    const origin = await project();
+    const at = await computer();
+    const chosen = scratchDir("infinitary-cleanup-unplugged-");
+    expect(await at.copies.setFolder(chosen)).toMatchObject({ custom: true });
+    await at.copies.prepare("t-unplugged", { origin });
+    // The disk is unplugged: the folder and its marker are not there to read.
+    const away = `${chosen}-away`;
+    renameSync(chosen, away);
+
+    const left = await cleanUp({ dataDir: at.dataDir, background: at.background });
+    expect(left.kept).toEqual([join(chosen, "worktrees")]);
+    expect(readdirSync(join(at.dataDir, "repos")).length).toBeGreaterThan(0);
+    expect(existsSync(join(at.dataDir, "working-copies-folder.json"))).toBe(true);
+    renameSync(away, chosen);
+    expect(existsSync(join(chosen, "worktrees", "t-unplugged"))).toBe(true);
+  });
+
   it("keeps the working-copy area and its clones when the area cannot be listed, and removes the rest", async () => {
     const at = await computer();
     const service = readInstalled(at.dataDir).service;

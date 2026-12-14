@@ -1,12 +1,15 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary không thể ghi vào {path}. Hãy chọn một thư mục mà nó được phép ghi.",
   "workingCopiesFolderCannotWriteMac": "Infinitary không thể ghi vào {path}. Trên Mac, hãy cho phép Infinitary dùng ổ đĩa rời hoặc thư mục này trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tệp & Thư mục, rồi thử lại.",
+  "workingCopiesFolderChangeDiskMissing": "Thư mục bản sao làm việc {path} không có ở đó nên Infinitary không biết trong đó có gì. Hãy cắm ổ đĩa của nó rồi đổi thư mục.",
   "workingCopiesFolderDiskMissing": "Không tìm thấy thư mục bản sao làm việc {path} nên tác vụ chưa bắt đầu. Hãy cắm ổ đĩa của nó hoặc chọn thư mục khác trong Cài đặt → Dự án.",
   "workingCopiesFolderHoldsCopies": "Các tác vụ này vẫn giữ bản sao làm việc trên máy tính này: {tasks}. Hãy hoàn tất hoặc bỏ chúng rồi mới đổi thư mục.",
+  "workingCopiesFolderHoldsCopiesOn": "Các tác vụ này vẫn giữ bản sao làm việc trên {name}: {tasks}. Hoàn tất hoặc bỏ chúng rồi đổi thư mục.",
   "workingCopiesFolderInsideData": "{path} nằm trong dữ liệu riêng của Infinitary. Hãy chọn thư mục bên ngoài đó.",
   "workingCopiesFolderInsideProject": "{path} nằm trong một dự án. Hãy chọn thư mục không thuộc dự án nào.",
   "workingCopiesFolderNeedsUpdate": "Cần cập nhật {name} trước khi đặt thư mục bản sao làm việc tại đây.",
   "workingCopiesFolderNoLinks": "Ổ đĩa chứa {path} không tạo được liên kết và không giữ được quyền tệp, giống ổ exFAT và FAT. Hãy chọn thư mục trên ổ đĩa khác.",
   "workingCopiesFolderNotAbsolute": "{path} không phải đường dẫn đầy đủ. Hãy nhập đường dẫn đầy đủ của một thư mục.",
-  "workingCopiesFolderNotThere": "Không có thư mục nào tại {path}."
+  "workingCopiesFolderNotThere": "Không có thư mục nào tại {path}.",
+  "workingCopiesFolderOwned": "{path} đã là thư mục bản sao làm việc của một thư mục dữ liệu Infinitary khác. Hãy chọn thư mục riêng."
 }

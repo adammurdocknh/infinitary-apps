@@ -7280,14 +7280,17 @@
 "welcomeTitle" = "我們的合作方式";
 "workingCopiesFolderCannotWrite" = "Infinitary 無法寫入 %1$@。請選擇它可以寫入的資料夾。";
 "workingCopiesFolderCannotWriteMac" = "Infinitary 無法寫入 %1$@。在 Mac 上，請在「系統設定」→「隱私權與安全性」→「檔案與資料夾」中允許 Infinitary 使用可移除的磁碟區或此資料夾，然後再試一次。";
+"workingCopiesFolderChangeDiskMissing" = "工作副本資料夾 %1$@ 不在，Infinitary 無法確定裡面有什麼。請接上它的磁碟，再更改資料夾。";
 "workingCopiesFolderDiskMissing" = "工作副本資料夾 %1$@ 不存在，所以任務沒有開始。請接上它所在的磁碟，或在「設定」→「專案」中選擇其他資料夾。";
 "workingCopiesFolderHoldsCopies" = "這些任務仍在這台電腦上保留工作副本：%1$@。請先完成或放棄它們，再變更資料夾。";
+"workingCopiesFolderHoldsCopiesOn" = "這些任務在 %1$@ 上仍持有工作副本：%2$@。請完成或放棄它們，再更改資料夾。";
 "workingCopiesFolderInsideData" = "%1$@ 位於 Infinitary 自己的資料之內。請選擇其外部的資料夾。";
 "workingCopiesFolderInsideProject" = "%1$@ 位於某個專案之內。請選擇不被任何專案包含的資料夾。";
 "workingCopiesFolderNeedsUpdate" = "必須先更新 %1$@，才能在這裡設定它的工作副本資料夾。";
 "workingCopiesFolderNoLinks" = "%1$@ 所在的磁碟無法建立連結，也無法保留檔案權限，exFAT 和 FAT 磁碟就是如此。請選擇另一個磁碟上的資料夾。";
 "workingCopiesFolderNotAbsolute" = "%1$@ 不是完整路徑。請提供資料夾的完整路徑。";
 "workingCopiesFolderNotThere" = "%1$@ 沒有資料夾。";
+"workingCopiesFolderOwned" = "%1$@ 已是另一個 Infinitary 資料資料夾的工作副本資料夾。請選擇你自己的資料夾。";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@：%2$@";
 "wrappedFile" = "Infinitary Wrapped";

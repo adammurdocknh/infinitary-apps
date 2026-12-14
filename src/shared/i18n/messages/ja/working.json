@@ -1,12 +1,15 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary は {path} に書き込めません。書き込める別のフォルダを選んでください。",
   "workingCopiesFolderCannotWriteMac": "Infinitary は {path} に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。",
+  "workingCopiesFolderChangeDiskMissing": "作業コピーのフォルダ {path} が見つからないため、中身を確認できません。ディスクを接続してから、フォルダを変更してください。",
   "workingCopiesFolderDiskMissing": "作業コピーのフォルダ {path} が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。",
   "workingCopiesFolderHoldsCopies": "このコンピュータでは、次のタスクがまだ作業コピーを持っています: {tasks}。それらを完了または破棄してから、フォルダを変更してください。",
+  "workingCopiesFolderHoldsCopiesOn": "次のタスクが {name} にまだ作業コピーを持っています: {tasks}。完了または破棄してから、フォルダを変更してください。",
   "workingCopiesFolderInsideData": "{path} は Infinitary 自身のデータの中にあります。その外のフォルダを選んでください。",
   "workingCopiesFolderInsideProject": "{path} はプロジェクトの中にあります。どのプロジェクトにも含まれないフォルダを選んでください。",
   "workingCopiesFolderNeedsUpdate": "ここで作業コピーのフォルダを設定する前に、{name} を更新する必要があります。",
   "workingCopiesFolderNoLinks": "{path} があるディスクはリンクを作成できず、ファイルのアクセス権も保持できません（exFAT や FAT のディスクと同様です）。別のディスクのフォルダを選んでください。",
   "workingCopiesFolderNotAbsolute": "{path} は完全なパスではありません。フォルダの完全なパスを指定してください。",
-  "workingCopiesFolderNotThere": "{path} にフォルダはありません。"
+  "workingCopiesFolderNotThere": "{path} にフォルダはありません。",
+  "workingCopiesFolderOwned": "{path} は、別の Infinitary データフォルダがすでに作業コピーのフォルダとして使っています。専用のフォルダを選んでください。"
 }

@@ -8813,14 +8813,17 @@
     <string name="welcomeTitle">Как мы работаем</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary не может записывать в %1$s. Выберите папку, в которую он может записывать.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary не может записывать в %1$s. На Mac разрешите Infinitary использовать внешние тома или эту папку в Системных настройках → Конфиденциальность и безопасность → Файлы и папки и повторите попытку.</string>
+    <string name="workingCopiesFolderChangeDiskMissing">Папка рабочих копий %1$s не найдена, поэтому Infinitary не знает, что в ней лежит. Подключите её диск и затем смените папку.</string>
     <string name="workingCopiesFolderDiskMissing">Папка рабочих копий %1$s недоступна, поэтому задача не началась. Подключите её диск или выберите другую папку в Настройки → Проекты.</string>
     <string name="workingCopiesFolderHoldsCopies">У этих задач на этом компьютере ещё есть рабочие копии: %1$s. Завершите или отмените их, затем смените папку.</string>
+    <string name="workingCopiesFolderHoldsCopiesOn">У этих задач ещё есть рабочие копии на %1$s: %2$s. Завершите или отбросьте их, затем смените папку.</string>
     <string name="workingCopiesFolderInsideData">%1$s находится внутри собственных данных Infinitary. Выберите папку вне их.</string>
     <string name="workingCopiesFolderInsideProject">%1$s находится внутри проекта. Выберите папку, которую не содержит ни один проект.</string>
     <string name="workingCopiesFolderNeedsUpdate">Прежде чем задать здесь папку рабочих копий, нужно обновить компьютер %1$s.</string>
     <string name="workingCopiesFolderNoLinks">Диск с %1$s не умеет создавать ссылки и хранить права доступа к файлам, как диски exFAT и FAT. Выберите папку на другом диске.</string>
     <string name="workingCopiesFolderNotAbsolute">%1$s — не полный путь. Укажите полный путь к папке.</string>
     <string name="workingCopiesFolderNotThere">По пути %1$s нет папки.</string>
+    <string name="workingCopiesFolderOwned">%1$s уже служит папкой рабочих копий другой папки данных Infinitary. Выберите свою папку.</string>
     <string name="wrappedBrand">Infinitary Wrapped</string>
     <string name="wrappedFigurePhrase">%1$s: %2$s</string>
     <string name="wrappedFile">Infinitary Wrapped</string>

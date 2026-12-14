@@ -97,7 +97,8 @@ export function restartForReset(input: {
  * Reset Infinitary as this app composes it (./running.ts). A run on the
  * person's own folder of a flavor also clears the password store and its
  * start entries now, and leaves the app's own files outside the folder to
- * the next start; an isolated or chosen folder reaches nothing outside it.
+ * the next start; an isolated or chosen data folder reaches nothing outside it
+ * but a chosen working copies folder.
  */
 export function resetInApp(
   input: ResetPlace & {
@@ -159,7 +160,8 @@ export type ResetAsk =
 
 /**
  * What a run on the person's own folder of a flavor clears outside it before
- * it quits, by kind; an isolated or chosen folder reaches nothing outside it.
+ * it quits, by kind; an isolated or chosen data folder reaches nothing outside it
+ * but a chosen working copies folder.
  */
 export function outsideNow(
   input: ResetPlace,

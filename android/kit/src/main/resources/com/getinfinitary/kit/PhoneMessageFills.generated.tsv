@@ -7534,14 +7534,17 @@ welcomeTasks
 welcomeTitle		
 workingCopiesFolderCannotWrite	path	
 workingCopiesFolderCannotWriteMac	path	
+workingCopiesFolderChangeDiskMissing	path	
 workingCopiesFolderDiskMissing	path	
 workingCopiesFolderHoldsCopies	tasks	
+workingCopiesFolderHoldsCopiesOn	name,tasks	
 workingCopiesFolderInsideData	path	
 workingCopiesFolderInsideProject	path	
 workingCopiesFolderNeedsUpdate	name	
 workingCopiesFolderNoLinks	path	
 workingCopiesFolderNotAbsolute	path	
 workingCopiesFolderNotThere	path	
+workingCopiesFolderOwned	path	
 wrappedBrand		
 wrappedFigurePhrase	label,value	
 wrappedFile		

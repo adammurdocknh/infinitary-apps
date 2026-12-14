@@ -75,10 +75,31 @@ test("working copies go in the folder chosen in Settings, from the keyboard, and
       const projectsLine = settingRow(page, "projects-folder");
       await regionShot(projectsLine, join(evidence, "projects-folder-line.png"));
       await regionShot(line, join(evidence, "working-copies-chosen.png"));
+      // The picture shows a neutral example path in place of this run's scratch folders.
+      const examples = ["/Users/you/Infinitary", "/Volumes/Work/copies"];
       await heroShot(app, page, {
         region: line,
-        anchors: [projectsLine],
+        anchors: [
+          line.locator("xpath=ancestor::*[@role='tabpanel'][1]").locator(":scope > *").first(),
+          projectsLine,
+        ],
         name: "working-copies-folder",
+        ready: async () => {
+          await page.evaluate((examples) => {
+            const paths = document.querySelectorAll(
+              "[data-projects-folder-path], [data-working-copies-folder-path]",
+            );
+            paths.forEach((node, at) => {
+              if (!node.hasAttribute("data-real-path"))
+                node.setAttribute("data-real-path", node.textContent ?? "");
+              node.textContent = examples[at] ?? node.textContent;
+            });
+          }, examples);
+        },
+      });
+      await page.evaluate(() => {
+        for (const node of document.querySelectorAll("[data-real-path]"))
+          node.textContent = node.getAttribute("data-real-path");
       });
     }
 

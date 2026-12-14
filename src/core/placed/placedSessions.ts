@@ -270,6 +270,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       paths: options.paths,
       homeRepo: options.homeRepo ?? (async () => undefined),
       refreshDefaultBranch: options.refreshDefaultBranch,
+      folderChanged: (deviceId, worktreesDir) => {
+        const roster = this.devices.get(deviceId)?.roster;
+        if (roster) roster.worktreesDir = worktreesDir;
+      },
       folderMissing: options.folderMissing,
       projectOrigin: options.projectOrigin,
       workingBranch: options.workingBranch,

@@ -7280,14 +7280,17 @@
 "welcomeTitle" = "طريقة عملنا";
 "workingCopiesFolderCannotWrite" = "لا يستطيع Infinitary الكتابة في %1$@. اختر مجلدًا يمكنه الكتابة فيه.";
 "workingCopiesFolderCannotWriteMac" = "لا يستطيع Infinitary الكتابة في %1$@. على جهاز Mac، اسمح لـ Infinitary باستخدام وحدات التخزين القابلة للإزالة أو هذا المجلد من إعدادات النظام ← الخصوصية والأمان ← الملفات والمجلدات، ثم حاول مرة أخرى.";
+"workingCopiesFolderChangeDiskMissing" = "مجلد نسخ العمل %1$@ غير موجود، لذا لا يستطيع Infinitary معرفة ما يحتويه. وصّل قرصه ثم غيّر المجلد.";
 "workingCopiesFolderDiskMissing" = "مجلد نسخ العمل %1$@ غير موجود، لذلك لم تبدأ المهمة. صِل قرصه أو اختر مجلدًا آخر من الإعدادات ← المشاريع.";
 "workingCopiesFolderHoldsCopies" = "ما زالت هذه المهام تحتفظ بنسخ عمل على هذا الكمبيوتر: %1$@. أنهِها أو تخلَّ عنها ثم غيّر المجلد.";
+"workingCopiesFolderHoldsCopiesOn" = "ما زالت هذه المهام تحتفظ بنسخ عمل على %1$@: %2$@. أنهِها أو أسقطها ثم غيّر المجلد.";
 "workingCopiesFolderInsideData" = "%1$@ داخل بيانات Infinitary نفسها. اختر مجلدًا خارجها.";
 "workingCopiesFolderInsideProject" = "%1$@ داخل مشروع. اختر مجلدًا لا يحتويه أي مشروع.";
 "workingCopiesFolderNeedsUpdate" = "يجب تحديث %1$@ قبل أن يمكن ضبط مجلد نسخ العمل هنا.";
 "workingCopiesFolderNoLinks" = "القرص الذي يحتوي على %1$@ لا يستطيع إنشاء روابط ولا الاحتفاظ بأذونات الملفات، كما هي الحال مع أقراص exFAT وFAT. اختر مجلدًا على قرص آخر.";
 "workingCopiesFolderNotAbsolute" = "%1$@ ليس مسارًا كاملًا. أدخل المسار الكامل لمجلد.";
 "workingCopiesFolderNotThere" = "لا يوجد مجلد في %1$@.";
+"workingCopiesFolderOwned" = "%1$@ هو بالفعل مجلد نسخ العمل لمجلد بيانات آخر لـ Infinitary. اختر مجلدًا خاصًا بك.";
 "wrappedBrand" = "Infinitary Wrapped";
 "wrappedFigurePhrase" = "%1$@: %2$@";
 "wrappedFile" = "Infinitary Wrapped";

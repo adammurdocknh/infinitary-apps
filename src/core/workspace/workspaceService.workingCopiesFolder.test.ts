@@ -89,8 +89,15 @@ describe.skipIf(!disk)("working copies on a chosen disk", () => {
     const kept = await workspace.createTaskWorktree("dddd4444");
     await workspace.removeTaskWorktree(kept);
     mkdirSync(join(folder, "worktree-pool", "slot"), { recursive: true });
+    mkdirSync(join(folder, "worktrees", "someone-elses"), { recursive: true });
     await paths.workingCopies.set(null, { holding: () => [], projectFolders: () => [] });
     expect(paths.workingCopies.leftBehind()).toEqual([folder]);
+    workspace.sweepTrash();
+    await workspace.deletionsSettled();
+    // It still holds a copy the sweep did not make, so it stays listed and is not removed.
+    expect(paths.workingCopies.leftBehind()).toEqual([folder]);
+    expect(existsSync(join(folder, "worktrees", "someone-elses"))).toBe(true);
+    rmSync(join(folder, "worktrees", "someone-elses"), { recursive: true });
     workspace.sweepTrash();
     await workspace.deletionsSettled();
     await vi.waitFor(() => expect(paths.workingCopies.leftBehind()).toEqual([]));

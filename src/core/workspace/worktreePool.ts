@@ -69,12 +69,15 @@ export class WorktreePool {
 
   /**
    * Retires every idle slot, as a change of the working copies folder
-   * does before the pool starts again under the new one.
+   * does before the pool starts again under the new one. A return still
+   * running is waited for first, since it would land in the old pool.
    */
   retireIdle(): Promise<void> {
-    return this.serial(async () => {
-      for (const slot of this.allIdleSlots()) await this.retire(slot.dir);
-    });
+    return this.settled().then(() =>
+      this.serial(async () => {
+        for (const slot of this.allIdleSlots()) await this.retire(slot.dir);
+      }),
+    );
   }
 
   /**

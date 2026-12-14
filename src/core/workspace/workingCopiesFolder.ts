@@ -17,6 +17,7 @@ import {
   link,
   lstat,
   mkdir,
+  readFile,
   readlink,
   rm,
   stat,
@@ -25,7 +26,7 @@ import {
 } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
-import { hostPlatform } from "../platform";
+import { folderLinkType, hostPlatform, hostPlatformProfile } from "../platform";
 
 /**
  * Where one computer keeps its tasks' working copies (docs/fleet.md,
@@ -42,7 +43,11 @@ import { hostPlatform } from "../platform";
  * work's `WorkingCopies` each hold one over their own data folder.
  */
 
-/** Written by a save and read by a start: a folder without it is a disk not there, or an empty mount point. */
+/**
+ * Written by a save and read by a start: a folder without it is a disk not
+ * there, or an empty mount point. It holds the data folder that owns the
+ * folder, so a second install choosing the same folder is refused.
+ */
 export const WORKING_COPIES_MARKER = ".infinitary-working-copies";
 
 /** The file in a computer's data folder that keeps its choice. */
@@ -99,6 +104,11 @@ export class WorkingCopiesFolder {
   }
 
   private saved: Saved | undefined;
+  /** Starts in flight; a change waits for them, and a start waits while one runs, so no copy lands in the folder just left. */
+  private active = 0;
+  private drained: (() => void)[] = [];
+  private changeRuns = false;
+  private changes: Promise<unknown> = Promise.resolve();
 
   private constructor(private readonly dataDir: string) {}
 
@@ -194,14 +204,53 @@ export class WorkingCopiesFolder {
       throw new WorkingCopiesFolderRefused(m.workingCopiesFolderDiskMissing({ path }));
   }
 
+  /** Runs a start under the folder as it is now; a change in progress finishes first and waits for this one. */
+  async duringStart<T>(work: () => Promise<T>): Promise<T> {
+    while (this.changeRuns) await this.changes;
+    this.active++;
+    try {
+      return await work();
+    } finally {
+      if (--this.active === 0) for (const resume of this.drained.splice(0)) resume();
+    }
+  }
+
   /**
    * Chooses the folder, or null for the default. Nothing is written until
    * every check passes; a refusal says why and leaves the choice as it was.
+   * Changes run one at a time, after the starts in flight.
    */
-  async set(raw: string | null, checks: FolderSaveChecks): Promise<WorkingCopiesFolderView> {
+  set(raw: string | null, checks: FolderSaveChecks): Promise<WorkingCopiesFolderView> {
+    const run = async () => {
+      this.changeRuns = true;
+      try {
+        while (this.active > 0) await new Promise<void>((resume) => this.drained.push(resume));
+        return await this.change(raw, checks);
+      } finally {
+        this.changeRuns = false;
+      }
+    };
+    const next = this.changes.then(run, run);
+    this.changes = next.catch(() => undefined);
+    return next;
+  }
+
+  private async change(
+    raw: string | null,
+    checks: FolderSaveChecks,
+  ): Promise<WorkingCopiesFolderView> {
     const now = this.read();
     const target = raw === null ? null : await this.checked(raw, checks);
-    if ((target?.path ?? null) === now.path) return this.view();
+    if ((target?.path ?? null) === now.path) {
+      // Saving the folder again puts back a marker that went missing.
+      if (target) await this.mark(target.path);
+      return this.view();
+    }
+    // A folder whose disk is away holds copies nobody can count, so it is never left.
+    if (now.path && !existsSync(join(now.path, WORKING_COPIES_MARKER)))
+      throw new WorkingCopiesFolderRefused(
+        m.workingCopiesFolderChangeDiskMissing({ path: now.path }),
+      );
     const holding = checks.holding();
     if (holding.length > 0)
       throw new WorkingCopiesFolderRefused(
@@ -211,11 +260,17 @@ export class WorkingCopiesFolder {
         holding,
       );
     await checks.retireSpares?.();
-    if (target) await writeFile(join(target.path, WORKING_COPIES_MARKER), "");
-    const leftBehind = [...now.leftBehind.filter((path) => path !== target?.path)];
-    if (now.path && !leftBehind.includes(now.path)) leftBehind.push(now.path);
+    if (target) await this.mark(target.path);
+    // A save or a boot sweep may have written while this waited: build on what is kept now.
+    const current = this.read();
+    const leftBehind = current.leftBehind.filter((path) => path !== target?.path);
+    if (current.path && !leftBehind.includes(current.path)) leftBehind.push(current.path);
     this.write({ path: target?.path ?? null, leftBehind });
     return this.view();
+  }
+
+  private async mark(path: string): Promise<void> {
+    await writeFile(join(path, WORKING_COPIES_MARKER), safeReal(this.dataDir));
   }
 
   private async checked(raw: string, checks: FolderSaveChecks): Promise<{ path: string } | null> {
@@ -240,6 +295,9 @@ export class WorkingCopiesFolder {
         throw new WorkingCopiesFolderRefused(m.workingCopiesFolderInsideProject({ path }));
     await proveWritable(path);
     await proveLinks(path);
+    const owner = await ownerOf(path);
+    if (owner && owner !== safeReal(this.dataDir))
+      throw new WorkingCopiesFolderRefused(m.workingCopiesFolderOwned({ path }));
     return { path };
   }
 
@@ -274,8 +332,11 @@ export class WorkingCopiesFolder {
         remaining.push(path);
       }
     }
-    if (remaining.length !== state.leftBehind.length)
-      this.write({ ...state, leftBehind: remaining });
+    // A save during the sweep may have changed the list: take off only the folders emptied here.
+    const emptied = new Set(state.leftBehind.filter((path) => !remaining.includes(path)));
+    const current = this.read();
+    const next = current.leftBehind.filter((path) => !emptied.has(path));
+    if (next.length !== current.leftBehind.length) this.write({ ...current, leftBehind: next });
   }
 }
 
@@ -284,6 +345,15 @@ function safeReal(path: string): string {
     return realpathSync(path);
   } catch {
     return resolve(path);
+  }
+}
+
+/** The data folder a marker names, or "" for no marker or one an earlier build wrote empty. */
+async function ownerOf(path: string): Promise<string> {
+  try {
+    return (await readFile(join(path, WORKING_COPIES_MARKER), "utf8")).trim();
+  } catch {
+    return "";
   }
 }
 
@@ -317,21 +387,27 @@ async function proveWritable(path: string): Promise<void> {
  */
 async function proveLinks(path: string): Promise<void> {
   const dir = join(path, `.infinitary-links-${randomUUID().slice(0, 8)}`);
+  // Windows keeps no mode bits and makes the link the app makes there, a junction (`folderLinkType`).
+  const windows = hostPlatformProfile().windows;
   try {
     await mkdir(dir);
     const file = join(dir, "file");
     await writeFile(file, "x", { mode: 0o755 });
-    await chmod(file, 0o750);
+    if (!windows) await chmod(file, 0o750);
     const hard = join(dir, "hard");
     await link(file, hard);
-    const soft = join(dir, "soft");
-    await symlink("file", soft);
     const made = await stat(file);
-    const kept =
-      (made.mode & 0o777) === 0o750 &&
-      (await stat(hard)).ino === made.ino &&
-      (await lstat(soft)).isSymbolicLink() &&
-      (await readlink(soft)) === "file";
+    let kept = (windows || (made.mode & 0o777) === 0o750) && (await stat(hard)).ino === made.ino;
+    const soft = join(dir, "soft");
+    if (windows) {
+      const target = join(dir, "target");
+      await mkdir(target);
+      await symlink(target, soft, folderLinkType());
+      kept = kept && (await lstat(soft)).isSymbolicLink();
+    } else {
+      await symlink("file", soft);
+      kept = kept && (await lstat(soft)).isSymbolicLink() && (await readlink(soft)) === "file";
+    }
     if (!kept) throw new Error("not kept");
   } catch {
     throw new WorkingCopiesFolderRefused(m.workingCopiesFolderNoLinks({ path }));

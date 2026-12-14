@@ -1,12 +1,15 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary 无法写入 {path}。请选择它可以写入的文件夹。",
   "workingCopiesFolderCannotWriteMac": "Infinitary 无法写入 {path}。在 Mac 上，请在“系统设置”→“隐私与安全性”→“文件和文件夹”中允许 Infinitary 使用可移除的宗卷或此文件夹，然后重试。",
+  "workingCopiesFolderChangeDiskMissing": "工作副本文件夹 {path} 不在，Infinitary 无法确定里面有什么。请接上它的磁盘，再更改文件夹。",
   "workingCopiesFolderDiskMissing": "工作副本文件夹 {path} 不存在，所以任务没有开始。请接上它所在的磁盘，或在“设置”→“项目”中选择其他文件夹。",
   "workingCopiesFolderHoldsCopies": "这些任务仍在这台电脑上保留工作副本：{tasks}。请先完成或放弃它们，再更改文件夹。",
+  "workingCopiesFolderHoldsCopiesOn": "这些任务在 {name} 上仍持有工作副本：{tasks}。请完成或放弃它们，再更改文件夹。",
   "workingCopiesFolderInsideData": "{path} 位于 Infinitary 自己的数据之内。请选择其外部的文件夹。",
   "workingCopiesFolderInsideProject": "{path} 位于某个项目之内。请选择不被任何项目包含的文件夹。",
   "workingCopiesFolderNeedsUpdate": "必须先更新 {name}，才能在这里设置它的工作副本文件夹。",
   "workingCopiesFolderNoLinks": "{path} 所在的磁盘无法创建链接，也无法保留文件权限，exFAT 和 FAT 磁盘就是如此。请选择另一块磁盘上的文件夹。",
   "workingCopiesFolderNotAbsolute": "{path} 不是完整路径。请提供文件夹的完整路径。",
-  "workingCopiesFolderNotThere": "{path} 处没有文件夹。"
+  "workingCopiesFolderNotThere": "{path} 处没有文件夹。",
+  "workingCopiesFolderOwned": "{path} 已是另一个 Infinitary 数据文件夹的工作副本文件夹。请选择你自己的文件夹。"
 }
