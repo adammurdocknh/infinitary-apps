@@ -17,7 +17,9 @@ import * as gitModule from "../workspace/git";
 import { git } from "../workspace/git";
 import { packWork } from "../workspace/workMove";
 import { keptRefFor, keptRefsFor, WorkspaceService } from "../workspace/workspaceService";
+import { PlacedTasks } from "./placedTasks";
 import { WorkingCopies } from "./workingCopies";
+import { workingCopyOrder } from "./workingCopyOrders";
 
 /**
  * The working copies a computer that runs work keeps for its home
@@ -961,15 +963,29 @@ describe("the folder a computer that runs work keeps its working copies in", () 
     expect(copies.folderView()).toEqual({ path: chosen, custom: true });
   });
 
-  it("counts the tasks still open here when the chosen folder's disk is away, and lets go of it once there are none", async () => {
+  it("counts the tasks still open here when the chosen folder's disk is away, through the order, and lets go of it once there are none", async () => {
     const { dataDir, copies } = computer();
     const chosen = realpathSync(scratchDir("infinitary-copies-chosen-"));
     await copies.setFolder(chosen);
     rmSync(join(chosen, ".infinitary-working-copies"));
-
+    // A closed task's folder stays beside the open one's, and only the open one holds the computer.
+    const tasks = new PlacedTasks(dataDir);
+    const state = { turn: 1, seq: 1, kept: 1 };
+    tasks.writeState("a1b2c3d4", { ...state, closed: false });
+    tasks.writeState("e5f6a7b8", { ...state, closed: true });
+    const host = { copies, tasks } as unknown as Parameters<typeof workingCopyOrder>[0];
     const other = realpathSync(scratchDir("infinitary-copies-other-"));
-    expect(await copies.setFolder(other, ["t-lost"])).toMatchObject({ tasks: ["t-lost"] });
-    expect(await copies.setFolder(other, [])).toEqual({ path: other, custom: true });
+
+    expect(
+      await workingCopyOrder(host, "inf:working-copy:folder-set", [{ path: other }]),
+    ).toMatchObject({
+      tasks: ["a1b2c3d4"],
+    });
+    tasks.writeState("a1b2c3d4", { ...state, closed: true });
+    expect(await workingCopyOrder(host, "inf:working-copy:folder-set", [{ path: other }])).toEqual({
+      path: other,
+      custom: true,
+    });
   });
 
   it("answers a refusal in words, not an error, for a folder inside its own data", async () => {

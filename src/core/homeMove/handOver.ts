@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -24,11 +23,7 @@ import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
 import { TaskWriter } from "../tasks/taskWriter";
 import { git } from "../workspace/git";
-import {
-  WORKING_COPIES_CHOICE_FILE,
-  WORKING_COPIES_MARKER,
-  WorkingCopiesFolder,
-} from "../workspace/workingCopiesFolder";
+import { WORKING_COPIES_CHOICE_FILE, WorkingCopiesFolder } from "../workspace/workingCopiesFolder";
 import { bringTaskFolders, type CopyHandOver, handOverCopy, worktreeAdmin } from "./handOverCopies";
 import type { HandOverJournal } from "./handOverJournal";
 import { handOverAccounts, handOverForges, handOverWebSignIns } from "./handOverSignIns";
@@ -239,18 +234,18 @@ export async function handOverWork(
 /**
  * The folder the service's person chose for working copies becomes the first
  * mate's own, where it has none, so the copies handed over and the ones made
- * next share a folder; the marker names the first mate's data folder as its
- * owner from then on.
+ * next share a folder. The first mate takes the service's owner id with it,
+ * which the folder's marker already names, so nothing is written in a folder
+ * whose disk may be away.
  */
 function carryFolderChoice(workDir: string, homeData: string, journal: HandOverJournal): void {
-  const chosen = WorkingCopiesFolder.at(workDir).chosen();
+  const service = WorkingCopiesFolder.at(workDir);
+  const chosen = service.chosen();
   if (!chosen || WorkingCopiesFolder.at(homeData).chosen()) return;
-  const owner = randomUUID();
   journal.write(
     join(homeData, WORKING_COPIES_CHOICE_FILE),
-    `${JSON.stringify({ path: chosen, leftBehind: [], owner })}\n`,
+    `${JSON.stringify({ path: chosen, leftBehind: [], owner: service.ownerId() })}\n`,
   );
-  journal.write(join(chosen, WORKING_COPIES_MARKER), owner);
   WorkingCopiesFolder.release(homeData);
 }
 

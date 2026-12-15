@@ -165,7 +165,7 @@ describe("a hand-over taken back", () => {
 
 describe("a hand-over of a service whose person chose a working copies folder", () => {
   it(
-    "finds the copy there and gives the first mate the choice under an owner of its own",
+    "finds the copy there and gives the first mate the choice under the service's owner, writing nothing in the folder",
     async () => {
       const at = await world({ chosen: true });
       placeRecord(at.homeData);
@@ -178,13 +178,33 @@ describe("a hand-over of a service whose person chose a working copies folder", 
       const kept = JSON.parse(
         readFileSync(join(at.homeData, "working-copies-folder.json"), "utf8"),
       );
-      expect(marker).toBe(kept.owner);
-      expect(marker).not.toBe(SERVICE_OWNER);
+      expect(kept.owner).toBe(SERVICE_OWNER);
+      expect(marker).toBe(SERVICE_OWNER);
       // The copy stays where it was, a worktree of the project now.
       expect(existsSync(join(at.chosen, "worktrees", "t1", "page.html"))).toBe(true);
       expect(await git(at.project, ["worktree", "list"])).toContain(
         join(at.chosen, "worktrees", "t1"),
       );
+      WorkingCopiesFolder.release(at.homeData);
+      WorkingCopiesFolder.release(at.workDir);
+    },
+    TIMEOUT_MS,
+  );
+});
+
+describe("a hand-over of a service whose chosen disk is away", () => {
+  it(
+    "finishes and carries the choice, writing nothing where the folder was",
+    async () => {
+      const at = await world({ chosen: true });
+      rmSync(at.chosen, { recursive: true });
+      placeRecord(at.homeData);
+      expect((await handOver(at)).result.tasks).toEqual([{ id: "t1", copy: "none" }]);
+      expect(existsSync(at.chosen)).toBe(false);
+      const kept = JSON.parse(
+        readFileSync(join(at.homeData, "working-copies-folder.json"), "utf8"),
+      );
+      expect(kept).toMatchObject({ path: at.chosen, owner: SERVICE_OWNER });
       WorkingCopiesFolder.release(at.homeData);
       WorkingCopiesFolder.release(at.workDir);
     },

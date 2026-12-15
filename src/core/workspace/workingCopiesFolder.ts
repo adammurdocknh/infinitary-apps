@@ -278,7 +278,7 @@ export class WorkingCopiesFolder {
   }
 
   /** This data folder's owner id, made and kept on first use. */
-  private ownerId(): string {
+  ownerId(): string {
     const saved = this.read();
     if (!saved.owner) this.write({ ...saved, owner: randomUUID() });
     return this.read().owner;
