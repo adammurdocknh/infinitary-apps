@@ -149,8 +149,6 @@ export async function handOverWork(
   // The service's copies sit in the folder its person chose, which stays where it is.
   const copiesDir = WorkingCopiesFolder.at(workDir).worktreesDir();
   carryFolderChoice(workDir, homeData, journal);
-  // A copy on another disk than the first mate's data folder is locked in git, as a start locks it.
-  const lock = statSync(copiesDir).dev !== statSync(homeData).dev;
   const db = openDatabase(homeData);
   try {
     const writer = new TaskWriter({ db });
@@ -185,7 +183,8 @@ export async function handOverWork(
               task: id,
               aside: join(aside, "worktrees", id),
               pack: join(aside, "packs", `${id}.pack`),
-              lock,
+              // A copy on another disk than the first mate's data folder is locked in git, as a start locks it.
+              lock: statSync(copy).dev !== statSync(homeData).dev,
             },
             journal,
             log,

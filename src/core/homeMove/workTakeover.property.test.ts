@@ -192,6 +192,19 @@ describe("a hand-over of a service whose person chose a working copies folder", 
   );
 });
 
+describe("a hand-over of a service that never made a working copy", () => {
+  it(
+    "finishes with the task handed over without one, though the service has no worktrees folder",
+    async () => {
+      const at = await world();
+      rmSync(join(at.workDir, "worktrees"), { recursive: true });
+      placeRecord(at.homeData);
+      expect((await handOver(at)).result.tasks).toEqual([{ id: "t1", copy: "none" }]);
+    },
+    TIMEOUT_MS,
+  );
+});
+
 describe("a copy handed over to another disk", () => {
   it(
     "is locked in git when asked, so a prune with its disk away keeps its record, and left unlocked otherwise",

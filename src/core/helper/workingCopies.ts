@@ -134,14 +134,12 @@ export class WorkingCopies {
   /** Tasks whose branch is left in a repository here with no folder, as last found (`findLeftovers`). */
   private readonly leftoverTasks = new Set<string>();
   private readonly defaultWorkspaceDir: string;
-  private readonly tasksDir: string;
 
   constructor(dataDir: string, options: WorkingCopiesOptions = {}) {
     this.signedInTo = options.signedInTo ?? (() => false);
     this.knownHosts = options.knownHosts ?? (() => []);
     this.folder = WorkingCopiesFolder.at(dataDir);
     this.reposDir = join(dataDir, "repos");
-    this.tasksDir = join(dataDir, "tasks");
     this.defaultWorkspaceDir = join(dataDir, "default-workspace");
     this.bundlesDir = join(dataDir, "bundles");
     this.artifactsDir = join(dataDir, "artifacts");
@@ -186,14 +184,17 @@ export class WorkingCopies {
    * folder. A refusal comes back typed, in this computer's words, with the
    * tasks a change waits on, since the home names them by their keys.
    */
-  async setFolder(raw: string | null): Promise<WorkOrderResponse<"inf:working-copy:folder-set">> {
+  async setFolder(
+    raw: string | null,
+    openTasks: readonly string[] = [],
+  ): Promise<WorkOrderResponse<"inf:working-copy:folder-set">> {
     try {
       return await this.folder.set(raw, {
         holding: () => this.list(),
         // Clones live in `repos/`, inside the data folder, which no folder may sit in.
         projectFolders: () => [],
-        // The task folders sit in the data folder, which a missing disk does not take.
-        recorded: () => this.taskFolders(),
+        // The tasks still open here, which the data folder keeps though the disk is away.
+        recorded: () => openTasks,
         retireSpares: () => this.workspace.retireSpareCopies(),
       });
     } catch (caught) {
@@ -202,18 +203,6 @@ export class WorkingCopies {
         refused: caught.message,
         ...(caught.tasks.length > 0 ? { tasks: [...caught.tasks] } : {}),
       };
-    }
-  }
-
-  /** The tasks this computer keeps a folder for, which its record of them survives a missing working copies disk. */
-  private taskFolders(): string[] {
-    try {
-      return readdirSync(this.tasksDir, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && placedTaskIdSchema.safeParse(entry.name).success)
-        .map((entry) => entry.name)
-        .sort();
-    } catch {
-      return [];
     }
   }
 

@@ -7,7 +7,7 @@ import { WorkingCopiesFolder } from "./workingCopiesFolder";
 
 /**
  * A Windows PC keeps no mode bits and, without Developer Mode, no symbolic
- * link (INA-8's review of the working copies folder), so a save there must
+ * link, so a save there must
  * not demand either: the check makes the junction the app makes there.
  */
 
@@ -24,6 +24,9 @@ vi.mock("node:fs/promises", async (importOriginal) => {
 });
 
 it("accepts a folder on a disk that keeps no file modes, since a Windows PC has none to keep", async () => {
+  // A worker may keep these spies across files, so count only this test's calls.
+  vi.mocked(chmod).mockClear();
+  vi.mocked(symlink).mockClear();
   const root = scratchDir("infinitary-copies-folder-windows-");
   const dataDir = join(root, "data");
   const chosen = join(root, "elsewhere");

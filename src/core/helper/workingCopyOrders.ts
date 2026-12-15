@@ -95,7 +95,7 @@ export async function workingCopyOrder<H extends CopyingConversation>(
       return copies.folderView();
     case "inf:working-copy:folder-set": {
       const [{ path }] = request as WorkOrderRequest<"inf:working-copy:folder-set">;
-      return copies.setFolder(path);
+      return copies.setFolder(path, host.tasks.open());
     }
     default:
       break;

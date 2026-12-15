@@ -9,8 +9,7 @@ import { WorkingCopiesFolders } from "./workingCopiesFolders";
 /**
  * Where this Mac keeps its working copies, as Settings sets it: with the
  * chosen disk away, nothing can be listed on it, so the task record says
- * which tasks keep a copy there, and the person is told them by key (the
- * captain's answer on INA-5's review: count copies from the task list).
+ * which tasks keep a copy there, and the person is told them by key.
  */
 
 it("refuses a change from a missing disk naming the live tasks whose copy sat on it, by key, and allows it once they are gone", async () => {
