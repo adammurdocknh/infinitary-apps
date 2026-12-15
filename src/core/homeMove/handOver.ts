@@ -23,7 +23,11 @@ import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
 import { TaskWriter } from "../tasks/taskWriter";
 import { git } from "../workspace/git";
-import { WORKING_COPIES_CHOICE_FILE, WorkingCopiesFolder } from "../workspace/workingCopiesFolder";
+import {
+  WORKING_COPIES_CHOICE_FILE,
+  WORKING_COPIES_MARKER,
+  WorkingCopiesFolder,
+} from "../workspace/workingCopiesFolder";
 import { bringTaskFolders, type CopyHandOver, handOverCopy, worktreeAdmin } from "./handOverCopies";
 import type { HandOverJournal } from "./handOverJournal";
 import { handOverAccounts, handOverForges, handOverWebSignIns } from "./handOverSignIns";
@@ -143,6 +147,10 @@ export async function handOverWork(
   const clones = new Set<string>();
   // The service's copies sit in the folder its person chose, which stays where it is.
   const copiesDir = WorkingCopiesFolder.at(workDir).worktreesDir();
+  // Copies on a disk that is away are not found, so each stays a worktree of its clone, which stays put.
+  const diskAway = (chosen: string | null) =>
+    chosen !== null && !existsSync(join(chosen, WORKING_COPIES_MARKER));
+  const keepClones = diskAway(WorkingCopiesFolder.at(workDir).chosen());
   carryFolderChoice(workDir, homeData, journal);
   const db = openDatabase(homeData);
   try {
@@ -227,7 +235,7 @@ export async function handOverWork(
     db.close();
   }
   forgetDevice(homeData, deviceId);
-  setWorkAside(workDir, homeData, move, clones, journal);
+  setWorkAside(workDir, homeData, move, clones, journal, keepClones);
   return { accounts, forges, web, tasks, clones: [...clones] };
 }
 
@@ -333,6 +341,7 @@ function setWorkAside(
   move: string,
   clones: ReadonlySet<string>,
   journal: HandOverJournal,
+  keepClones = false,
 ): void {
   const to = join(homeData, MOVED_AWAY_DIR, move, "work");
   const real = realpathSync(workDir);
@@ -347,7 +356,7 @@ function setWorkAside(
     else keepUnder.get(top)?.add("");
   }
   for (const name of readdirSync(workDir)) {
-    if (KEPT_IN_WORK.has(name)) continue;
+    if (KEPT_IN_WORK.has(name) || (keepClones && name === "repos")) continue;
     const kept = keepUnder.get(name);
     if (!kept) {
       journal.rename(join(workDir, name), join(to, name));

@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -194,13 +195,19 @@ describe("a hand-over of a service whose person chose a working copies folder", 
 
 describe("a hand-over of a service whose chosen disk is away", () => {
   it(
-    "finishes and carries the choice, writing nothing where the folder was",
+    "finishes and carries the choice, writing nothing where the folder was, and keeps the clone each copy there belongs to",
     async () => {
       const at = await world({ chosen: true });
-      rmSync(at.chosen, { recursive: true });
+      const unplugged = `${at.chosen}-unplugged`;
+      renameSync(at.chosen, unplugged);
       placeRecord(at.homeData);
       expect((await handOver(at)).result.tasks).toEqual([{ id: "t1", copy: "none" }]);
       expect(existsSync(at.chosen)).toBe(false);
+      // The disk comes back: its copy still reads its branch from the clone left in place.
+      renameSync(unplugged, at.chosen);
+      expect(
+        await git(join(at.chosen, "worktrees", "t1"), ["rev-parse", "--abbrev-ref", "HEAD"]),
+      ).toBe("inf/fix-title");
       const kept = JSON.parse(
         readFileSync(join(at.homeData, "working-copies-folder.json"), "utf8"),
       );
