@@ -38,7 +38,6 @@ it("accepts a folder on a disk that keeps no file modes, since a Windows PC has 
   expect(vi.mocked(chmod).mock.calls.map((call) => String(call[0]))).not.toContainEqual(
     expect.stringMatching(/\.infinitary-links-[^/]+\/file$/),
   );
-  const links = vi.mocked(symlink).mock.calls.filter((call) => String(call[1]).startsWith(chosen));
-  expect(links.map((call) => call[2])).toEqual(["junction"]);
+  expect(vi.mocked(symlink).mock.calls.map((call) => call[2])).toEqual(["junction"]);
   expect(readdirSync(chosen).filter((name) => name.startsWith(".infinitary-links"))).toEqual([]);
 });

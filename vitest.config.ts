@@ -64,6 +64,9 @@ const isolatedUnit = [
   "src/core/devices/firstMates.test.ts",
   // Writes half a step-log line and fails, as on a full disk, by mocking node:fs.
   "src/core/homeMove/handOverJournal.test.ts",
+  // Stands in for a Windows PC by mocking ../platform and node:fs/promises,
+  // which a shared worker may already hold through another file's import.
+  "src/core/workspace/workingCopiesFolder.windows.test.ts",
   // Builds every catalog line's request from any value by mocking ../pi/appTools,
   // which a shared worker may already hold, or would leak to panelChange.test.ts.
   "src/core/personal/panelChange.place.test.ts",

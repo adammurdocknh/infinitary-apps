@@ -148,9 +148,9 @@ export async function handOverWork(
   // The service's copies sit in the folder its person chose, which stays where it is.
   const copiesDir = WorkingCopiesFolder.at(workDir).worktreesDir();
   // Copies on a disk that is away are not found, so each stays a worktree of its clone, which stays put.
-  const diskAway = (chosen: string | null) =>
-    chosen !== null && !existsSync(join(chosen, WORKING_COPIES_MARKER));
-  const keepClones = diskAway(WorkingCopiesFolder.at(workDir).chosen());
+  const chosenAtService = WorkingCopiesFolder.at(workDir).chosen();
+  const keepClones =
+    chosenAtService !== null && !existsSync(join(chosenAtService, WORKING_COPIES_MARKER));
   carryFolderChoice(workDir, homeData, journal);
   const db = openDatabase(homeData);
   try {
