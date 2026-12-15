@@ -7540,7 +7540,6 @@ object PhoneMessages {
     fun `welcomeTitle`(): String = PhoneWords.format("welcomeTitle", listOf())
     fun `workingCopiesFolderCannotWrite`(`path`: String): String = PhoneWords.format("workingCopiesFolderCannotWrite", listOf(`path`))
     fun `workingCopiesFolderCannotWriteMac`(`path`: String): String = PhoneWords.format("workingCopiesFolderCannotWriteMac", listOf(`path`))
-    fun `workingCopiesFolderChangeDiskMissing`(`path`: String): String = PhoneWords.format("workingCopiesFolderChangeDiskMissing", listOf(`path`))
     fun `workingCopiesFolderDiskMissing`(`path`: String): String = PhoneWords.format("workingCopiesFolderDiskMissing", listOf(`path`))
     fun `workingCopiesFolderHoldsCopies`(`tasks`: String): String = PhoneWords.format("workingCopiesFolderHoldsCopies", listOf(`tasks`))
     fun `workingCopiesFolderHoldsCopiesOn`(`name`: String, `tasks`: String): String = PhoneWords.format("workingCopiesFolderHoldsCopiesOn", listOf(`name`, `tasks`))

@@ -20,11 +20,15 @@ import {
   handOver,
   listing,
   MOVE,
+  SERVICE_OWNER,
   world,
   writeJson,
 } from "../../../tests/helpers/workTakeoverWorld";
+import { git } from "../workspace/git";
+import { WorkingCopiesFolder } from "../workspace/workingCopiesFolder";
 import { IncomingHomeMove } from "./arriving";
 import { handOverWork, madeSinceOf } from "./handOver";
+import { handOverCopy } from "./handOverCopies";
 import {
   HandOverJournal,
   type HandOverStep,
@@ -104,6 +108,7 @@ const WAYS = [
   { copy: "linked", world: {} },
   { copy: "unpacked", world: { submodules: true } },
   { copy: "clone", world: { submodules: true, detached: true } },
+  { copy: "linked", world: { chosen: true } },
 ] as const;
 
 describe("a hand-over taken back", () => {
@@ -153,6 +158,64 @@ describe("a hand-over taken back", () => {
       // Taken back each time, the hand-over still runs whole.
       placeRecord(at.homeData);
       expect((await handOver(at)).result.tasks).toEqual([{ id: "t1", copy: way.copy }]);
+    },
+    TIMEOUT_MS,
+  );
+});
+
+describe("a hand-over of a service whose person chose a working copies folder", () => {
+  it(
+    "finds the copy there and gives the first mate the choice under an owner of its own",
+    async () => {
+      const at = await world({ chosen: true });
+      placeRecord(at.homeData);
+      const done = await handOver(at);
+      expect(done.result.tasks).toEqual([{ id: "t1", copy: "linked" }]);
+      WorkingCopiesFolder.release(at.homeData);
+      const home = WorkingCopiesFolder.at(at.homeData);
+      expect(home.chosen()).toBe(at.chosen);
+      const marker = readFileSync(join(at.chosen, ".infinitary-working-copies"), "utf8");
+      const kept = JSON.parse(
+        readFileSync(join(at.homeData, "working-copies-folder.json"), "utf8"),
+      );
+      expect(marker).toBe(kept.owner);
+      expect(marker).not.toBe(SERVICE_OWNER);
+      // The copy stays where it was, a worktree of the project now.
+      expect(existsSync(join(at.chosen, "worktrees", "t1", "page.html"))).toBe(true);
+      expect(await git(at.project, ["worktree", "list"])).toContain(
+        join(at.chosen, "worktrees", "t1"),
+      );
+      WorkingCopiesFolder.release(at.homeData);
+      WorkingCopiesFolder.release(at.workDir);
+    },
+    TIMEOUT_MS,
+  );
+});
+
+describe("a copy handed over to another disk", () => {
+  it(
+    "is locked in git when asked, so a prune with its disk away keeps its record, and left unlocked otherwise",
+    async () => {
+      for (const lock of [true, false]) {
+        const at = await world();
+        const aside = scratchDir("infinitary-work-takeover-aside-");
+        const journal = new HandOverJournal([], () => {}, madeSinceOf(at.homeData, MOVE));
+        const how = await handOverCopy(
+          {
+            copy: at.copy,
+            project: at.project,
+            task: "t1",
+            aside: join(aside, "t1"),
+            pack: join(aside, "t1.pack"),
+            lock,
+          },
+          journal,
+          () => {},
+        );
+        expect(how).toBe("linked");
+        const listed = await git(at.project, ["worktree", "list", "--porcelain"]);
+        expect(listed.includes("locked")).toBe(lock);
+      }
     },
     TIMEOUT_MS,
   );

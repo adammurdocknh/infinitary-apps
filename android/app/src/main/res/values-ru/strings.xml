@@ -8813,7 +8813,6 @@
     <string name="welcomeTitle">Как мы работаем</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary не может записывать в %1$s. Выберите папку, в которую он может записывать.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary не может записывать в %1$s. На Mac разрешите Infinitary использовать внешние тома или эту папку в Системных настройках → Конфиденциальность и безопасность → Файлы и папки и повторите попытку.</string>
-    <string name="workingCopiesFolderChangeDiskMissing">Папка рабочих копий %1$s не найдена, поэтому Infinitary не знает, что в ней лежит. Подключите её диск и затем смените папку.</string>
     <string name="workingCopiesFolderDiskMissing">Папка рабочих копий %1$s недоступна, поэтому задача не началась. Подключите её диск или выберите другую папку в Настройки → Проекты.</string>
     <string name="workingCopiesFolderHoldsCopies">У этих задач на этом компьютере ещё есть рабочие копии: %1$s. Завершите или отмените их, затем смените папку.</string>
     <string name="workingCopiesFolderHoldsCopiesOn">У этих задач ещё есть рабочие копии на %1$s: %2$s. Завершите или отбросьте их, затем смените папку.</string>

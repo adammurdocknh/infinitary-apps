@@ -112,9 +112,9 @@ A save refuses, with the reason, and keeps the choice as it was:
 - a folder inside Infinitary's data, a project or a clone;
 - a folder Infinitary cannot write to;
 - a disk that cannot make a hard link or a symbolic link, or keep a file's permissions, as exFAT and FAT cannot;
-- a folder another data folder already keeps its working copies in (the marker names its owner);
-- a change while the chosen folder's disk is not there, since its copies cannot be counted;
+- a folder another data folder already keeps its working copies in (the marker names its owner by an id kept in the choice file);
 - a change while that computer holds working copies, naming their tasks (`WorkingCopiesFolderRefused.tasks`); once it holds none, the idle spare copies of the folder being left are retired and the choice changes.
+  While the folder's disk is not there it cannot be listed, so the count comes from the record: this Mac's unfinished tasks whose copy sits in it, or the task folders a computer that runs work keeps (`FolderSaveChecks.recorded`); dropping those tasks frees the computer to leave a disk that is gone for good, and the folder stays listed until the disk is back.
 
 A start whose chosen folder lacks its marker, as an unplugged disk or an empty mount point does, is refused and never made in the data folder.
 A change and a start never overlap: a change waits for the starts in flight and a start waits for the change (`WorkingCopiesFolder.duringStart`), and the home's roster follows a change made over the connection.

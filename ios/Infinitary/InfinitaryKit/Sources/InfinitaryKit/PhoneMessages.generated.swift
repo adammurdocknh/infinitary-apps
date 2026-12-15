@@ -7540,7 +7540,6 @@ public enum PhoneMessages {
     public static func `welcomeTitle`() -> String { PhoneWords.format("welcomeTitle", []) }
     public static func `workingCopiesFolderCannotWrite`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderCannotWrite", [`path`]) }
     public static func `workingCopiesFolderCannotWriteMac`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderCannotWriteMac", [`path`]) }
-    public static func `workingCopiesFolderChangeDiskMissing`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderChangeDiskMissing", [`path`]) }
     public static func `workingCopiesFolderDiskMissing`(`path`: String) -> String { PhoneWords.format("workingCopiesFolderDiskMissing", [`path`]) }
     public static func `workingCopiesFolderHoldsCopies`(`tasks`: String) -> String { PhoneWords.format("workingCopiesFolderHoldsCopies", [`tasks`]) }
     public static func `workingCopiesFolderHoldsCopiesOn`(`name`: String, `tasks`: String) -> String { PhoneWords.format("workingCopiesFolderHoldsCopiesOn", [`name`, `tasks`]) }
@@ -15131,7 +15130,6 @@ extension PhoneWords {
         "welcomeTitle": [],
         "workingCopiesFolderCannotWrite": ["path"],
         "workingCopiesFolderCannotWriteMac": ["path"],
-        "workingCopiesFolderChangeDiskMissing": ["path"],
         "workingCopiesFolderDiskMissing": ["path"],
         "workingCopiesFolderHoldsCopies": ["tasks"],
         "workingCopiesFolderHoldsCopiesOn": ["name", "tasks"],

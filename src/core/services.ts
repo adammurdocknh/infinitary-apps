@@ -1582,6 +1582,7 @@ export async function createServices(
       folder: paths.workingCopies,
       workspace,
       projectFolders: () => repos.list().map((repo) => repo.path),
+      liveTasks: () => tasks.listLive(),
       keyOf: (task) => tasks.get(task)?.key ?? task,
       placed: placed.copies,
     }),

@@ -7280,7 +7280,6 @@
 "welcomeTitle" = "Como trabalhamos";
 "workingCopiesFolderCannotWrite" = "O Infinitary não consegue gravar em %1$@. Escolha uma pasta em que ele possa gravar.";
 "workingCopiesFolderCannotWriteMac" = "O Infinitary não consegue gravar em %1$@. No Mac, permita que o Infinitary use volumes removíveis ou esta pasta em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas e tente de novo.";
-"workingCopiesFolderChangeDiskMissing" = "A pasta de cópias de trabalho %1$@ não está lá, então o Infinitary não sabe o que ela guarda. Conecte o disco e depois mude a pasta.";
 "workingCopiesFolderDiskMissing" = "A pasta das cópias de trabalho %1$@ não está disponível, então a tarefa não começou. Conecte o disco dela ou escolha outra pasta em Configurações → Projetos.";
 "workingCopiesFolderHoldsCopies" = "Estas tarefas ainda mantêm cópias de trabalho neste computador: %1$@. Conclua ou descarte as tarefas e depois mude a pasta.";
 "workingCopiesFolderHoldsCopiesOn" = "Estas tarefas ainda guardam cópias de trabalho em %1$@: %2$@. Conclua ou descarte e depois mude a pasta.";

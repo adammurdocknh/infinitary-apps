@@ -1,7 +1,6 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary 无法写入 {path}。请选择它可以写入的文件夹。",
   "workingCopiesFolderCannotWriteMac": "Infinitary 无法写入 {path}。在 Mac 上，请在“系统设置”→“隐私与安全性”→“文件和文件夹”中允许 Infinitary 使用可移除的宗卷或此文件夹，然后重试。",
-  "workingCopiesFolderChangeDiskMissing": "工作副本文件夹 {path} 不在，Infinitary 无法确定里面有什么。请接上它的磁盘，再更改文件夹。",
   "workingCopiesFolderDiskMissing": "工作副本文件夹 {path} 不存在，所以任务没有开始。请接上它所在的磁盘，或在“设置”→“项目”中选择其他文件夹。",
   "workingCopiesFolderHoldsCopies": "这些任务仍在这台电脑上保留工作副本：{tasks}。请先完成或放弃它们，再更改文件夹。",
   "workingCopiesFolderHoldsCopiesOn": "这些任务在 {name} 上仍持有工作副本：{tasks}。请完成或放弃它们，再更改文件夹。",

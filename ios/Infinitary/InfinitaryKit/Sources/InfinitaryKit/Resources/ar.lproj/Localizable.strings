@@ -7280,7 +7280,6 @@
 "welcomeTitle" = "طريقة عملنا";
 "workingCopiesFolderCannotWrite" = "لا يستطيع Infinitary الكتابة في %1$@. اختر مجلدًا يمكنه الكتابة فيه.";
 "workingCopiesFolderCannotWriteMac" = "لا يستطيع Infinitary الكتابة في %1$@. على جهاز Mac، اسمح لـ Infinitary باستخدام وحدات التخزين القابلة للإزالة أو هذا المجلد من إعدادات النظام ← الخصوصية والأمان ← الملفات والمجلدات، ثم حاول مرة أخرى.";
-"workingCopiesFolderChangeDiskMissing" = "مجلد نسخ العمل %1$@ غير موجود، لذا لا يستطيع Infinitary معرفة ما يحتويه. وصّل قرصه ثم غيّر المجلد.";
 "workingCopiesFolderDiskMissing" = "مجلد نسخ العمل %1$@ غير موجود، لذلك لم تبدأ المهمة. صِل قرصه أو اختر مجلدًا آخر من الإعدادات ← المشاريع.";
 "workingCopiesFolderHoldsCopies" = "ما زالت هذه المهام تحتفظ بنسخ عمل على هذا الكمبيوتر: %1$@. أنهِها أو تخلَّ عنها ثم غيّر المجلد.";
 "workingCopiesFolderHoldsCopiesOn" = "ما زالت هذه المهام تحتفظ بنسخ عمل على %1$@: %2$@. أنهِها أو أسقطها ثم غيّر المجلد.";

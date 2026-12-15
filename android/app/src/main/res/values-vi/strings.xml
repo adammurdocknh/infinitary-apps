@@ -8048,7 +8048,6 @@
     <string name="welcomeTitle">Cách chúng ta làm việc</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary không thể ghi vào %1$s. Hãy chọn một thư mục mà nó được phép ghi.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary không thể ghi vào %1$s. Trên Mac, hãy cho phép Infinitary dùng ổ đĩa rời hoặc thư mục này trong Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Tệp &amp; Thư mục, rồi thử lại.</string>
-    <string name="workingCopiesFolderChangeDiskMissing">Thư mục bản sao làm việc %1$s không có ở đó nên Infinitary không biết trong đó có gì. Hãy cắm ổ đĩa của nó rồi đổi thư mục.</string>
     <string name="workingCopiesFolderDiskMissing">Không tìm thấy thư mục bản sao làm việc %1$s nên tác vụ chưa bắt đầu. Hãy cắm ổ đĩa của nó hoặc chọn thư mục khác trong Cài đặt → Dự án.</string>
     <string name="workingCopiesFolderHoldsCopies">Các tác vụ này vẫn giữ bản sao làm việc trên máy tính này: %1$s. Hãy hoàn tất hoặc bỏ chúng rồi mới đổi thư mục.</string>
     <string name="workingCopiesFolderHoldsCopiesOn">Các tác vụ này vẫn giữ bản sao làm việc trên %1$s: %2$s. Hoàn tất hoặc bỏ chúng rồi đổi thư mục.</string>

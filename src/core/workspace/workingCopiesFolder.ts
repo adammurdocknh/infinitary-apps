@@ -70,6 +70,11 @@ export type WorkingCopiesFolderView = { path: string; custom: boolean };
 export type FolderSaveChecks = {
   /** The task ids holding a working copy on this computer now. */
   holding: () => readonly string[];
+  /**
+   * The task ids the record says keep a copy in the folder, asked only while its disk is away,
+   * when the folder cannot be listed: dropping those tasks frees the computer to leave it.
+   */
+  recorded?: () => readonly string[];
   /** Names the tasks a refusal waits on, by key where the layer knows one. */
   nameTasks?: (tasks: readonly string[]) => string;
   /** Folders of projects and clones on this computer; a working copies folder never sits inside one. */
@@ -78,7 +83,8 @@ export type FolderSaveChecks = {
   retireSpares?: () => Promise<void>;
 };
 
-type Saved = { path: string | null; leftBehind: string[] };
+/** `owner` is made once per data folder and written in the marker of every folder it chooses, so no two data folders share one. */
+type Saved = { path: string | null; leftBehind: string[]; owner: string };
 
 export class WorkingCopiesFolder {
   private static readonly open = new Map<string, WorkingCopiesFolder>();
@@ -98,7 +104,7 @@ export class WorkingCopiesFolder {
     return folder;
   }
 
-  /** Drops this process's owner over a data folder, so the next `at` reads its file again (tests). */
+  /** Drops this process's owner over a data folder, so the next `at` reads its file again: tests, and a hand-over that writes the choice file itself. */
   static release(dataDir: string): void {
     WorkingCopiesFolder.open.delete(resolve(dataDir));
   }
@@ -118,16 +124,21 @@ export class WorkingCopiesFolder {
 
   private read(): Saved {
     if (this.saved) return this.saved;
-    let saved: Saved = { path: null, leftBehind: [] };
+    let saved: Saved = { path: null, leftBehind: [], owner: "" };
     try {
       const parsed: unknown = JSON.parse(readFileSync(this.file, "utf8"));
       if (parsed && typeof parsed === "object") {
-        const { path, leftBehind } = parsed as { path?: unknown; leftBehind?: unknown };
+        const { path, leftBehind, owner } = parsed as {
+          path?: unknown;
+          leftBehind?: unknown;
+          owner?: unknown;
+        };
         saved = {
           path: typeof path === "string" && isAbsolute(path) ? path : null,
           leftBehind: Array.isArray(leftBehind)
             ? leftBehind.filter((entry): entry is string => typeof entry === "string")
             : [],
+          owner: typeof owner === "string" ? owner : "",
         };
       }
     } catch {
@@ -246,12 +257,9 @@ export class WorkingCopiesFolder {
       if (target) await this.mark(target.path);
       return this.view();
     }
-    // A folder whose disk is away holds copies nobody can count, so it is never left.
-    if (now.path && !existsSync(join(now.path, WORKING_COPIES_MARKER)))
-      throw new WorkingCopiesFolderRefused(
-        m.workingCopiesFolderChangeDiskMissing({ path: now.path }),
-      );
-    const holding = checks.holding();
+    // A folder whose disk is away cannot be listed, so the record says which tasks keep a copy on it.
+    const away = now.path !== null && !existsSync(join(now.path, WORKING_COPIES_MARKER));
+    const holding = away ? [...(checks.recorded?.() ?? [])] : checks.holding();
     if (holding.length > 0)
       throw new WorkingCopiesFolderRefused(
         m.workingCopiesFolderHoldsCopies({
@@ -259,18 +267,25 @@ export class WorkingCopiesFolder {
         }),
         holding,
       );
-    await checks.retireSpares?.();
+    if (!away) await checks.retireSpares?.();
     if (target) await this.mark(target.path);
     // A save or a boot sweep may have written while this waited: build on what is kept now.
     const current = this.read();
     const leftBehind = current.leftBehind.filter((path) => path !== target?.path);
     if (current.path && !leftBehind.includes(current.path)) leftBehind.push(current.path);
-    this.write({ path: target?.path ?? null, leftBehind });
+    this.write({ path: target?.path ?? null, leftBehind, owner: this.ownerId() });
     return this.view();
   }
 
+  /** This data folder's owner id, made and kept on first use. */
+  private ownerId(): string {
+    const saved = this.read();
+    if (!saved.owner) this.write({ ...saved, owner: randomUUID() });
+    return this.read().owner;
+  }
+
   private async mark(path: string): Promise<void> {
-    await writeFile(join(path, WORKING_COPIES_MARKER), safeReal(this.dataDir));
+    await writeFile(join(path, WORKING_COPIES_MARKER), this.ownerId());
   }
 
   private async checked(raw: string, checks: FolderSaveChecks): Promise<{ path: string } | null> {
@@ -296,7 +311,7 @@ export class WorkingCopiesFolder {
     await proveWritable(path);
     await proveLinks(path);
     const owner = await ownerOf(path);
-    if (owner && owner !== safeReal(this.dataDir))
+    if (owner && owner !== this.read().owner)
       throw new WorkingCopiesFolderRefused(m.workingCopiesFolderOwned({ path }));
     return { path };
   }
@@ -348,7 +363,7 @@ function safeReal(path: string): string {
   }
 }
 
-/** The data folder a marker names, or "" for no marker or one an earlier build wrote empty. */
+/** The owner id a marker names, or "" for no marker or one an earlier build wrote empty. */
 async function ownerOf(path: string): Promise<string> {
   try {
     return (await readFile(join(path, WORKING_COPIES_MARKER), "utf8")).trim();

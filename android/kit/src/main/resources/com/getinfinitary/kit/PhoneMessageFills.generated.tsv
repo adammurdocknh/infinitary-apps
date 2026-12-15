@@ -7534,7 +7534,6 @@ welcomeTasks
 welcomeTitle		
 workingCopiesFolderCannotWrite	path	
 workingCopiesFolderCannotWriteMac	path	
-workingCopiesFolderChangeDiskMissing	path	
 workingCopiesFolderDiskMissing	path	
 workingCopiesFolderHoldsCopies	tasks	
 workingCopiesFolderHoldsCopiesOn	name,tasks	

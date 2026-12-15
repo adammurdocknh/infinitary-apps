@@ -1565,9 +1565,8 @@ export class WorkspaceService {
     );
   }
 
-  /** Unlocks a copy before it moves or goes: git refuses to move or remove a locked one. */
+  /** Unlocks a copy before it moves or goes, whichever folder it is in now: git refuses to move or remove a locked one. */
   private async unlockCopy(repoDir: string, cwd: string): Promise<void> {
-    if (!this.paths.workingCopies?.elsewhere()) return;
     // Not locked, or not a worktree of this repository: nothing to unlock.
     await git(repoDir, ["worktree", "unlock", cwd]).catch(() => undefined);
   }

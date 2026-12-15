@@ -4,7 +4,6 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
-  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -202,7 +201,7 @@ describe("a start whose folder's disk is gone", () => {
 });
 
 describe("a change and a start", () => {
-  it("refuses a change while the chosen folder's disk is missing, and keeps the choice", async () => {
+  it("counts copies from the record while the chosen folder's disk is missing: refuses naming the tasks, and lets the computer leave once they are dropped", async () => {
     const { root, folder, checks } = world();
     const chosen = join(root, "elsewhere");
     const other = join(root, "other");
@@ -210,9 +209,18 @@ describe("a change and a start", () => {
     mkdirSync(other);
     await folder.set(chosen, checks());
     rmSync(join(chosen, WORKING_COPIES_MARKER));
-    await refusal(folder.set(other, checks()));
-    await refusal(folder.set(null, checks()));
+    // The unplugged disk lists nothing, so only the record knows what it holds.
+    const retireSpares = vi.fn(async () => {});
+    const away = (recorded: string[]) => checks({ recorded: () => recorded, retireSpares });
+    const refused = await refusal(folder.set(other, away(["task-a"])));
+    expect(refused.tasks).toEqual(["task-a"]);
+    await refusal(folder.set(null, away(["task-a"])));
     expect(folder.chosen()).toBe(chosen);
+
+    expect(await folder.set(other, away([]))).toEqual({ path: other, custom: true });
+    // The spare copies sit on the missing disk, so none is retired; the folder stays listed until its disk is back.
+    expect(retireSpares).not.toHaveBeenCalled();
+    expect(folder.leftBehind()).toEqual([chosen]);
   });
 
   it("writes the marker again when the same folder is saved after it went missing", async () => {
@@ -238,13 +246,13 @@ describe("a change and a start", () => {
     expect(WorkingCopiesFolder.at(second).chosen()).toBeNull();
   });
 
-  it("holds a change until a start in flight has finished, and a start waits for the change", async () => {
+  it("holds a change until a start in flight has finished, and a start that comes meanwhile waits for the change", async () => {
     const { root, folder, checks } = world();
     const chosen = join(root, "elsewhere");
     mkdirSync(chosen);
     const order: string[] = [];
     let finishStart = () => {};
-    const start = folder.duringStart(async () => {
+    const first = folder.duringStart(async () => {
       order.push("start begins");
       await new Promise<void>((resume) => {
         finishStart = resume;
@@ -253,13 +261,44 @@ describe("a change and a start", () => {
     });
     const change = folder.set(chosen, checks()).then(() => order.push("change ends"));
     await new Promise((resume) => setTimeout(resume, 20));
+    // This one asks while the change waits for the first, and must start in the folder the change picked.
+    const second = folder.duringStart(async () => order.push(`second start in ${folder.chosen()}`));
+    await new Promise((resume) => setTimeout(resume, 20));
+    expect(order).toEqual(["start begins"]);
     expect(folder.chosen()).toBeNull();
     finishStart();
-    await Promise.all([start, change]);
-    const after = folder.duringStart(async () => order.push("later start"));
-    await after;
-    expect(order).toEqual(["start begins", "start ends", "change ends", "later start"]);
-    expect(folder.chosen()).toBe(chosen);
+    await Promise.all([first, change, second]);
+    expect(order).toEqual([
+      "start begins",
+      "start ends",
+      "change ends",
+      `second start in ${chosen}`,
+    ]);
+  });
+
+  it("names the folder's owner by an id kept in the choice file, the same one through Use default and a new choice", async () => {
+    const { root, dataDir, folder, checks } = world();
+    const chosen = join(root, "elsewhere");
+    mkdirSync(chosen);
+    await folder.set(chosen, checks());
+    const owner = readFileSync(join(chosen, WORKING_COPIES_MARKER), "utf8");
+    expect(owner).toMatch(/^[0-9a-f-]{36}$/);
+    expect(
+      JSON.parse(readFileSync(join(dataDir, "working-copies-folder.json"), "utf8")).owner,
+    ).toBe(owner);
+    await folder.set(null, checks());
+    await folder.set(chosen, checks());
+    expect(readFileSync(join(chosen, WORKING_COPIES_MARKER), "utf8")).toBe(owner);
+  });
+
+  it("refuses a folder whose marker names the owner of a data folder at the same path on another computer", async () => {
+    const { root, folder, checks } = world();
+    const moved = join(root, "moved-disk");
+    mkdirSync(moved);
+    // What a disk moved here carries: another computer's id, though its data folder had this very path.
+    writeFileSync(join(moved, WORKING_COPIES_MARKER), "0d0f1c2e-aaaa-bbbb-cccc-1234567890ab");
+    await refusal(folder.set(moved, checks()));
+    expect(folder.chosen()).toBeNull();
   });
 });
 
@@ -317,15 +356,13 @@ describe("a second disk", () => {
   afterAll(() => disk?.close());
 
   it.skipIf(!disk)("is accepted, and reads as another disk than the data folder's", async () => {
-    const { dataDir, folder, checks } = world();
+    const { folder, checks } = world();
     const target = join(disk?.dir ?? "", "copies");
     mkdirSync(target);
     await folder.set(target, checks());
     expect(folder.elsewhere()).toBe(true);
-    // The marker names the data folder that owns the folder.
-    expect(readFileSync(join(target, WORKING_COPIES_MARKER), "utf8").trim()).toBe(
-      realpathSync(dataDir),
-    );
+    // The marker names the owner id the data folder keeps, not a path.
+    expect(readFileSync(join(target, WORKING_COPIES_MARKER), "utf8")).toMatch(/^[0-9a-f-]{36}$/);
   });
 });
 

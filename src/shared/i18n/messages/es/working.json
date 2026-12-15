@@ -1,7 +1,6 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary no puede escribir en {path}. Elige una carpeta en la que pueda escribir.",
   "workingCopiesFolderCannotWriteMac": "Infinitary no puede escribir en {path}. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.",
-  "workingCopiesFolderChangeDiskMissing": "La carpeta de copias de trabajo {path} no está, así que Infinitary no puede saber qué contiene. Conecta su disco y cambia la carpeta.",
   "workingCopiesFolderDiskMissing": "La carpeta de copias de trabajo {path} no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.",
   "workingCopiesFolderHoldsCopies": "Estas tareas aún tienen copias de trabajo en este equipo: {tasks}. Termínalas o descártalas y luego cambia la carpeta.",
   "workingCopiesFolderHoldsCopiesOn": "Estas tareas aún tienen copias de trabajo en {name}: {tasks}. Termínalas o descártalas y luego cambia la carpeta.",

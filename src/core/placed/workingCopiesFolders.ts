@@ -1,3 +1,4 @@
+import { sep } from "node:path";
 import type { WorkingCopiesFolderView } from "@shared/repos";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { WorkingCopiesFolder } from "../workspace/workingCopiesFolder";
@@ -19,6 +20,8 @@ export class WorkingCopiesFolders {
       workspace: Pick<WorkspaceService, "listWorktreeDirs" | "retireSpareCopies">;
       /** Where projects live on this Mac, which a working copies folder never sits inside. */
       projectFolders: () => readonly string[];
+      /** The tasks the record holds that have not closed, with the folder of each one's copy. */
+      liveTasks: () => readonly { id: string; worktreeDir: string }[];
       /** A task's key, as the person reads it; the id when it has none. */
       keyOf: (task: string) => string;
       placed: Pick<PlacedCopies, "folder" | "setFolder">;
@@ -31,12 +34,19 @@ export class WorkingCopiesFolders {
   }
 
   async set(computer: string, path: string | null): Promise<WorkingCopiesFolderView> {
-    const { folder, workspace, projectFolders, keyOf, placed } = this.options;
+    const { folder, workspace, projectFolders, liveTasks, keyOf, placed } = this.options;
     if (computer !== RUNS_ON_THIS_MAC) return placed.setFolder(computer, path, keyOf);
     return folder.set(path, {
       holding: () => workspace.listWorktreeDirs(),
       nameTasks: (tasks) => tasks.map(keyOf).join(", "),
       projectFolders,
+      // For a disk that is away, which cannot be listed: the record says what sits on it.
+      recorded: () => {
+        const copies = `${folder.worktreesDir()}${sep}`;
+        return liveTasks()
+          .filter((task) => task.worktreeDir.startsWith(copies))
+          .map((task) => task.id);
+      },
       retireSpares: () => workspace.retireSpareCopies(),
     });
   }

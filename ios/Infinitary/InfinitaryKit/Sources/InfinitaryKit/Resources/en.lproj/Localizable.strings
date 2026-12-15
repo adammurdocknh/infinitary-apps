@@ -7280,7 +7280,6 @@
 "welcomeTitle" = "How we work";
 "workingCopiesFolderCannotWrite" = "Infinitary cannot write to %1$@. Choose a folder it may write to.";
 "workingCopiesFolderCannotWriteMac" = "Infinitary cannot write to %1$@. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again.";
-"workingCopiesFolderChangeDiskMissing" = "The working copies folder %1$@ is not there, so Infinitary cannot tell what it holds. Plug in its disk, then change the folder.";
 "workingCopiesFolderDiskMissing" = "The working copies folder %1$@ is not there, so the task did not start. Plug in its disk, or choose another folder in Settings → Projects.";
 "workingCopiesFolderHoldsCopies" = "These tasks still hold working copies on this computer: %1$@. Finish or drop them, then change the folder.";
 "workingCopiesFolderHoldsCopiesOn" = "These tasks still hold working copies on %1$@: %2$@. Finish or drop them, then change the folder.";

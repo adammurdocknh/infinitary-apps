@@ -261,13 +261,30 @@ async function unpackAnew(
   if (!same(before, after)) throw new Error("it did not read the same after it was unpacked");
 }
 
+/** Never throws: a copy left unlocked is only as safe as before. */
+async function lockCopy(input: { copy: string; lock?: boolean }, project: string): Promise<void> {
+  if (!input.lock) return;
+  // i18n-exempt: the reason git prints for the lock, never shown by the app
+  await git(project, ["worktree", "lock", "--reason", "Infinitary working copy", input.copy]).catch(
+    () => undefined,
+  );
+}
+
 /**
  * Hands one copy over: re-linked when it can be, else packed and unpacked
  * anew; when neither holds, it stays a worktree of the service's clone,
  * which stays with it, so nothing it holds is lost. Answers how.
  */
 export async function handOverCopy(
-  input: { copy: string; project: string; task: string; aside: string; pack: string },
+  input: {
+    copy: string;
+    project: string;
+    task: string;
+    aside: string;
+    pack: string;
+    /** Lock the re-added worktree, so a prune with its disk unplugged keeps its record. */
+    lock?: boolean;
+  },
   journal: HandOverJournal,
   log: (line: string) => void,
 ): Promise<CopyHandOver> {
@@ -283,6 +300,7 @@ export async function handOverCopy(
   const mark = journal.mark();
   try {
     await relink(copy, project, task, before, journal);
+    await lockCopy(input, project);
     return "linked";
   } catch (caught) {
     journal.undoSince(mark, log);
@@ -290,6 +308,7 @@ export async function handOverCopy(
   }
   try {
     await unpackAnew(copy, project, task, before, input.aside, input.pack, journal);
+    await lockCopy(input, project);
     return "unpacked";
   } catch (caught) {
     // The pack goes first, so the folders made for it are empty when the undo removes them.

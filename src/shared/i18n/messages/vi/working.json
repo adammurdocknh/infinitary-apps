@@ -1,7 +1,6 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary không thể ghi vào {path}. Hãy chọn một thư mục mà nó được phép ghi.",
   "workingCopiesFolderCannotWriteMac": "Infinitary không thể ghi vào {path}. Trên Mac, hãy cho phép Infinitary dùng ổ đĩa rời hoặc thư mục này trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Tệp & Thư mục, rồi thử lại.",
-  "workingCopiesFolderChangeDiskMissing": "Thư mục bản sao làm việc {path} không có ở đó nên Infinitary không biết trong đó có gì. Hãy cắm ổ đĩa của nó rồi đổi thư mục.",
   "workingCopiesFolderDiskMissing": "Không tìm thấy thư mục bản sao làm việc {path} nên tác vụ chưa bắt đầu. Hãy cắm ổ đĩa của nó hoặc chọn thư mục khác trong Cài đặt → Dự án.",
   "workingCopiesFolderHoldsCopies": "Các tác vụ này vẫn giữ bản sao làm việc trên máy tính này: {tasks}. Hãy hoàn tất hoặc bỏ chúng rồi mới đổi thư mục.",
   "workingCopiesFolderHoldsCopiesOn": "Các tác vụ này vẫn giữ bản sao làm việc trên {name}: {tasks}. Hoàn tất hoặc bỏ chúng rồi đổi thư mục.",

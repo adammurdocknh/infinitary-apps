@@ -7280,7 +7280,6 @@
 "welcomeTitle" = "So arbeiten wir";
 "workingCopiesFolderCannotWrite" = "Infinitary kann nicht in %1$@ schreiben. Wähle einen Ordner, in den es schreiben darf.";
 "workingCopiesFolderCannotWriteMac" = "Infinitary kann nicht in %1$@ schreiben. Erlaube auf dem Mac unter Systemeinstellungen → Datenschutz & Sicherheit → Dateien & Ordner den Zugriff auf externe Volumes oder diesen Ordner und versuche es dann erneut.";
-"workingCopiesFolderChangeDiskMissing" = "Der Ordner für Arbeitskopien %1$@ ist nicht da, daher weiß Infinitary nicht, was darin liegt. Schließe den Datenträger an und ändere den Ordner dann.";
 "workingCopiesFolderDiskMissing" = "Der Ordner für Arbeitskopien %1$@ ist nicht vorhanden, deshalb wurde die Aufgabe nicht gestartet. Schließe den Datenträger an oder wähle in den Einstellungen → Projekte einen anderen Ordner.";
 "workingCopiesFolderHoldsCopies" = "Diese Aufgaben halten auf diesem Computer noch Arbeitskopien: %1$@. Schließe sie ab oder verwirf sie und ändere dann den Ordner.";
 "workingCopiesFolderHoldsCopiesOn" = "Diese Aufgaben halten auf %1$@ noch Arbeitskopien: %2$@. Schließe sie ab oder verwirf sie und ändere dann den Ordner.";

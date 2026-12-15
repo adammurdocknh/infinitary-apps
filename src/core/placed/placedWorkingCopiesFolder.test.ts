@@ -43,6 +43,8 @@ describe("the folder a computer that runs work keeps its working copies in, as t
       custom: true,
     });
     expect(await copies.folder(at.deviceId)).toEqual({ path: chosen, custom: true });
+    // The home aims at the new folder at once, without waiting for the next reach.
+    expect(home.placed.copyFolder(at.deviceId, "t-next")).toBe(join(chosen, "worktrees", "t-next"));
 
     const { repo } = await adoptHere(home.repos, project.home);
     model([{ text: "Started." }]);

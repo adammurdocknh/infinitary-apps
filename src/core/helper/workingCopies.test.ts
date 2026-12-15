@@ -5,6 +5,7 @@ import {
   readdirSync,
   readFileSync,
   realpathSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -958,6 +959,19 @@ describe("the folder a computer that runs work keeps its working copies in", () 
     expect(refused).toMatchObject({ tasks: ["t-chosen"] });
     expect(refused).toHaveProperty("refused");
     expect(copies.folderView()).toEqual({ path: chosen, custom: true });
+  });
+
+  it("counts the tasks it keeps a folder for when the chosen folder's disk is away, and lets go of it once there are none", async () => {
+    const { dataDir, copies } = computer();
+    const chosen = realpathSync(scratchDir("infinitary-copies-chosen-"));
+    await copies.setFolder(chosen);
+    rmSync(join(chosen, ".infinitary-working-copies"));
+    mkdirSync(join(dataDir, "tasks", "t-lost"), { recursive: true });
+
+    const other = realpathSync(scratchDir("infinitary-copies-other-"));
+    expect(await copies.setFolder(other)).toMatchObject({ tasks: ["t-lost"] });
+    rmSync(join(dataDir, "tasks", "t-lost"), { recursive: true });
+    expect(await copies.setFolder(other)).toEqual({ path: other, custom: true });
   });
 
   it("answers a refusal in words, not an error, for a folder inside its own data", async () => {

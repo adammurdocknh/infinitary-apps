@@ -8048,7 +8048,6 @@
     <string name="welcomeTitle">私たちの進め方</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary は %1$s に書き込めません。書き込める別のフォルダを選んでください。</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary は %1$s に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。</string>
-    <string name="workingCopiesFolderChangeDiskMissing">作業コピーのフォルダ %1$s が見つからないため、中身を確認できません。ディスクを接続してから、フォルダを変更してください。</string>
     <string name="workingCopiesFolderDiskMissing">作業コピーのフォルダ %1$s が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。</string>
     <string name="workingCopiesFolderHoldsCopies">このコンピュータでは、次のタスクがまだ作業コピーを持っています: %1$s。それらを完了または破棄してから、フォルダを変更してください。</string>
     <string name="workingCopiesFolderHoldsCopiesOn">次のタスクが %1$s にまだ作業コピーを持っています: %2$s。完了または破棄してから、フォルダを変更してください。</string>

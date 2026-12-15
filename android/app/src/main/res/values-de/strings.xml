@@ -8303,7 +8303,6 @@
     <string name="welcomeTitle">So arbeiten wir</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary kann nicht in %1$s schreiben. Wähle einen Ordner, in den es schreiben darf.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary kann nicht in %1$s schreiben. Erlaube auf dem Mac unter Systemeinstellungen → Datenschutz &amp; Sicherheit → Dateien &amp; Ordner den Zugriff auf externe Volumes oder diesen Ordner und versuche es dann erneut.</string>
-    <string name="workingCopiesFolderChangeDiskMissing">Der Ordner für Arbeitskopien %1$s ist nicht da, daher weiß Infinitary nicht, was darin liegt. Schließe den Datenträger an und ändere den Ordner dann.</string>
     <string name="workingCopiesFolderDiskMissing">Der Ordner für Arbeitskopien %1$s ist nicht vorhanden, deshalb wurde die Aufgabe nicht gestartet. Schließe den Datenträger an oder wähle in den Einstellungen → Projekte einen anderen Ordner.</string>
     <string name="workingCopiesFolderHoldsCopies">Diese Aufgaben halten auf diesem Computer noch Arbeitskopien: %1$s. Schließe sie ab oder verwirf sie und ändere dann den Ordner.</string>
     <string name="workingCopiesFolderHoldsCopiesOn">Diese Aufgaben halten auf %1$s noch Arbeitskopien: %2$s. Schließe sie ab oder verwirf sie und ändere dann den Ordner.</string>

@@ -8558,7 +8558,6 @@
     <string name="welcomeTitle">Notre façon de travailler</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary ne peut pas écrire dans %1$s. Choisis un dossier dans lequel il peut écrire.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary ne peut pas écrire dans %1$s. Sur un Mac, autorise Infinitary à utiliser les volumes amovibles ou ce dossier dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers, puis réessaie.</string>
-    <string name="workingCopiesFolderChangeDiskMissing">Le dossier des copies de travail %1$s est introuvable, donc Infinitary ne peut pas savoir ce qu\'il contient. Branchez son disque, puis changez le dossier.</string>
     <string name="workingCopiesFolderDiskMissing">Le dossier des copies de travail %1$s est introuvable, la tâche n’a donc pas démarré. Branche son disque ou choisis un autre dossier dans Réglages → Projets.</string>
     <string name="workingCopiesFolderHoldsCopies">Ces tâches détiennent encore des copies de travail sur cet ordinateur : %1$s. Termine-les ou abandonne-les, puis change le dossier.</string>
     <string name="workingCopiesFolderHoldsCopiesOn">Ces tâches détiennent encore des copies de travail sur %1$s : %2$s. Terminez-les ou abandonnez-les, puis changez le dossier.</string>

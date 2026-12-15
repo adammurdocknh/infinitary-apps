@@ -8048,7 +8048,6 @@
     <string name="welcomeTitle">我們的合作方式</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary 無法寫入 %1$s。請選擇它可以寫入的資料夾。</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary 無法寫入 %1$s。在 Mac 上，請在「系統設定」→「隱私權與安全性」→「檔案與資料夾」中允許 Infinitary 使用可移除的磁碟區或此資料夾，然後再試一次。</string>
-    <string name="workingCopiesFolderChangeDiskMissing">工作副本資料夾 %1$s 不在，Infinitary 無法確定裡面有什麼。請接上它的磁碟，再更改資料夾。</string>
     <string name="workingCopiesFolderDiskMissing">工作副本資料夾 %1$s 不存在，所以任務沒有開始。請接上它所在的磁碟，或在「設定」→「專案」中選擇其他資料夾。</string>
     <string name="workingCopiesFolderHoldsCopies">這些任務仍在這台電腦上保留工作副本：%1$s。請先完成或放棄它們，再變更資料夾。</string>
     <string name="workingCopiesFolderHoldsCopiesOn">這些任務在 %1$s 上仍持有工作副本：%2$s。請完成或放棄它們，再更改資料夾。</string>

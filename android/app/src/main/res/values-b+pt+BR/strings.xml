@@ -8558,7 +8558,6 @@
     <string name="welcomeTitle">Como trabalhamos</string>
     <string name="workingCopiesFolderCannotWrite">O Infinitary não consegue gravar em %1$s. Escolha uma pasta em que ele possa gravar.</string>
     <string name="workingCopiesFolderCannotWriteMac">O Infinitary não consegue gravar em %1$s. No Mac, permita que o Infinitary use volumes removíveis ou esta pasta em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas e tente de novo.</string>
-    <string name="workingCopiesFolderChangeDiskMissing">A pasta de cópias de trabalho %1$s não está lá, então o Infinitary não sabe o que ela guarda. Conecte o disco e depois mude a pasta.</string>
     <string name="workingCopiesFolderDiskMissing">A pasta das cópias de trabalho %1$s não está disponível, então a tarefa não começou. Conecte o disco dela ou escolha outra pasta em Configurações → Projetos.</string>
     <string name="workingCopiesFolderHoldsCopies">Estas tarefas ainda mantêm cópias de trabalho neste computador: %1$s. Conclua ou descarte as tarefas e depois mude a pasta.</string>
     <string name="workingCopiesFolderHoldsCopiesOn">Estas tarefas ainda guardam cópias de trabalho em %1$s: %2$s. Conclua ou descarte e depois mude a pasta.</string>

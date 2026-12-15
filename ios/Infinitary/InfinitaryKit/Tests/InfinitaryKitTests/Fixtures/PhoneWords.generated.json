@@ -6758,7 +6758,6 @@
   {"said":{"m":"welcomeTitle"},"words":"How we work"},
   {"said":{"m":"workingCopiesFolderCannotWrite","a":{"path":"‹path›"}},"words":"Infinitary cannot write to ‹path›. Choose a folder it may write to."},
   {"said":{"m":"workingCopiesFolderCannotWriteMac","a":{"path":"‹path›"}},"words":"Infinitary cannot write to ‹path›. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again."},
-  {"said":{"m":"workingCopiesFolderChangeDiskMissing","a":{"path":"‹path›"}},"words":"The working copies folder ‹path› is not there, so Infinitary cannot tell what it holds. Plug in its disk, then change the folder."},
   {"said":{"m":"workingCopiesFolderDiskMissing","a":{"path":"‹path›"}},"words":"The working copies folder ‹path› is not there, so the task did not start. Plug in its disk, or choose another folder in Settings → Projects."},
   {"said":{"m":"workingCopiesFolderHoldsCopies","a":{"tasks":"‹tasks›"}},"words":"These tasks still hold working copies on this computer: ‹tasks›. Finish or drop them, then change the folder."},
   {"said":{"m":"workingCopiesFolderHoldsCopiesOn","a":{"name":"‹name›","tasks":"‹tasks›"}},"words":"These tasks still hold working copies on ‹name›: ‹tasks›. Finish or drop them, then change the folder."},

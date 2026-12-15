@@ -65,7 +65,12 @@ export async function reading(copy: string) {
  * it, and one task's worktree of that clone holding a commit, a staged edit,
  * an unstaged edit, an untracked file and a deleted file.
  */
-export async function world(options: { submodules?: boolean; detached?: boolean } = {}) {
+/** The folder the service's person chose for working copies, when the world has one (`chosen`). */
+export const SERVICE_OWNER = "service-owner-id";
+
+export async function world(
+  options: { submodules?: boolean; detached?: boolean; chosen?: boolean } = {},
+) {
   const root = realpathSync(scratchDir("infinitary-work-takeover-"));
   const homeData = join(root, "userData");
   const workDir = join(homeData, "work");
@@ -79,7 +84,17 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   const clone = join(workDir, "repos", "project");
   mkdirSync(join(workDir, "repos"), { recursive: true });
   await git(root, ["clone", "--quiet", project, clone]);
-  const copy = join(workDir, "worktrees", "t1");
+  const chosen = join(root, "chosen");
+  if (options.chosen) {
+    mkdirSync(chosen);
+    writeFileSync(join(chosen, ".infinitary-working-copies"), SERVICE_OWNER);
+    writeJson(join(workDir, "working-copies-folder.json"), {
+      path: chosen,
+      leftBehind: [],
+      owner: SERVICE_OWNER,
+    });
+  }
+  const copy = options.chosen ? join(chosen, "worktrees", "t1") : join(workDir, "worktrees", "t1");
   await git(clone, ["worktree", "add", "--quiet", "-b", "inf/fix-title", copy]);
   writeFileSync(join(copy, "page.html"), "<h1>Hello there</h1>\n");
   await git(copy, ["add", "-A"]);
@@ -156,7 +171,7 @@ export async function world(options: { submodules?: boolean; detached?: boolean 
   } finally {
     db.close();
   }
-  return { root, homeData, workDir, project, clone, copy, sessionFile };
+  return { root, homeData, workDir, project, clone, copy, sessionFile, chosen };
 }
 
 export async function handOver(

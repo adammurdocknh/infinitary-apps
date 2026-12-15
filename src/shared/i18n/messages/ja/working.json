@@ -1,7 +1,6 @@
 {
   "workingCopiesFolderCannotWrite": "Infinitary は {path} に書き込めません。書き込める別のフォルダを選んでください。",
   "workingCopiesFolderCannotWriteMac": "Infinitary は {path} に書き込めません。Mac では、システム設定 → プライバシーとセキュリティ → ファイルとフォルダで、取り外し可能なボリュームまたはこのフォルダへの Infinitary のアクセスを許可してから、もう一度お試しください。",
-  "workingCopiesFolderChangeDiskMissing": "作業コピーのフォルダ {path} が見つからないため、中身を確認できません。ディスクを接続してから、フォルダを変更してください。",
   "workingCopiesFolderDiskMissing": "作業コピーのフォルダ {path} が見つからないため、タスクを開始しませんでした。ディスクを接続するか、設定 → プロジェクトで別のフォルダを選んでください。",
   "workingCopiesFolderHoldsCopies": "このコンピュータでは、次のタスクがまだ作業コピーを持っています: {tasks}。それらを完了または破棄してから、フォルダを変更してください。",
   "workingCopiesFolderHoldsCopiesOn": "次のタスクが {name} にまだ作業コピーを持っています: {tasks}。完了または破棄してから、フォルダを変更してください。",

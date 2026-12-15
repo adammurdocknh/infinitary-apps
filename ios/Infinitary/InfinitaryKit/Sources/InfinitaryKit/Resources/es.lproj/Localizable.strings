@@ -7280,7 +7280,6 @@
 "welcomeTitle" = "Cómo trabajamos";
 "workingCopiesFolderCannotWrite" = "Infinitary no puede escribir en %1$@. Elige una carpeta en la que pueda escribir.";
 "workingCopiesFolderCannotWriteMac" = "Infinitary no puede escribir en %1$@. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.";
-"workingCopiesFolderChangeDiskMissing" = "La carpeta de copias de trabajo %1$@ no está, así que Infinitary no puede saber qué contiene. Conecta su disco y cambia la carpeta.";
 "workingCopiesFolderDiskMissing" = "La carpeta de copias de trabajo %1$@ no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.";
 "workingCopiesFolderHoldsCopies" = "Estas tareas aún tienen copias de trabajo en este equipo: %1$@. Termínalas o descártalas y luego cambia la carpeta.";
 "workingCopiesFolderHoldsCopiesOn" = "Estas tareas aún tienen copias de trabajo en %1$@: %2$@. Termínalas o descártalas y luego cambia la carpeta.";

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -5,6 +6,7 @@ import {
   readFileSync,
   realpathSync,
   renameSync,
+  statSync,
 } from "node:fs";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { said } from "@shared/i18n/said";
@@ -147,6 +149,8 @@ export async function handOverWork(
   // The service's copies sit in the folder its person chose, which stays where it is.
   const copiesDir = WorkingCopiesFolder.at(workDir).worktreesDir();
   carryFolderChoice(workDir, homeData, journal);
+  // A copy on another disk than the first mate's data folder is locked in git, as a start locks it.
+  const lock = statSync(copiesDir).dev !== statSync(homeData).dev;
   const db = openDatabase(homeData);
   try {
     const writer = new TaskWriter({ db });
@@ -181,6 +185,7 @@ export async function handOverWork(
               task: id,
               aside: join(aside, "worktrees", id),
               pack: join(aside, "packs", `${id}.pack`),
+              lock,
             },
             journal,
             log,
@@ -241,11 +246,12 @@ export async function handOverWork(
 function carryFolderChoice(workDir: string, homeData: string, journal: HandOverJournal): void {
   const chosen = WorkingCopiesFolder.at(workDir).chosen();
   if (!chosen || WorkingCopiesFolder.at(homeData).chosen()) return;
+  const owner = randomUUID();
   journal.write(
     join(homeData, WORKING_COPIES_CHOICE_FILE),
-    `${JSON.stringify({ path: chosen, leftBehind: [] })}\n`,
+    `${JSON.stringify({ path: chosen, leftBehind: [], owner })}\n`,
   );
-  journal.write(join(chosen, WORKING_COPIES_MARKER), realpathSync(homeData));
+  journal.write(join(chosen, WORKING_COPIES_MARKER), owner);
   WorkingCopiesFolder.release(homeData);
 }
 

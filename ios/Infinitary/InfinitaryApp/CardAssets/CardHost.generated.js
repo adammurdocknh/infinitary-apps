@@ -216089,38 +216089,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary cannot write to ${path}. On a Mac, allow Infinitary to use removable volumes or this folder in System Settings → Privacy & Security → Files & Folders, then try again.`;
   }
-  function workingCopiesFolderChangeDiskMissing(input2) {
-    const path = input2.path;
-    switch (currentLanguage()) {
-      case "ar":
-        return `مجلد نسخ العمل ${path} غير موجود، لذا لا يستطيع Infinitary معرفة ما يحتويه. وصّل قرصه ثم غيّر المجلد.`;
-      case "de":
-        return `Der Ordner für Arbeitskopien ${path} ist nicht da, daher weiß Infinitary nicht, was darin liegt. Schließe den Datenträger an und ändere den Ordner dann.`;
-      case "es":
-        return `La carpeta de copias de trabajo ${path} no está, así que Infinitary no puede saber qué contiene. Conecta su disco y cambia la carpeta.`;
-      case "fr":
-        return `Le dossier des copies de travail ${path} est introuvable, donc Infinitary ne peut pas savoir ce qu'il contient. Branchez son disque, puis changez le dossier.`;
-      case "ja":
-        return `作業コピーのフォルダ ${path} が見つからないため、中身を確認できません。ディスクを接続してから、フォルダを変更してください。`;
-      case "ko":
-        return `작업 사본 폴더 ${path}을(를) 찾을 수 없어 무엇이 들어 있는지 알 수 없습니다. 디스크를 연결한 뒤 폴더를 바꾸세요.`;
-      case "pt-BR":
-        return `A pasta de cópias de trabalho ${path} não está lá, então o Infinitary não sabe o que ela guarda. Conecte o disco e depois mude a pasta.`;
-      case "ru":
-        return `Папка рабочих копий ${path} не найдена, поэтому Infinitary не знает, что в ней лежит. Подключите её диск и затем смените папку.`;
-      case "vi":
-        return `Thư mục bản sao làm việc ${path} không có ở đó nên Infinitary không biết trong đó có gì. Hãy cắm ổ đĩa của nó rồi đổi thư mục.`;
-      case "zh-Hans":
-        return `工作副本文件夹 ${path} 不在，Infinitary 无法确定里面有什么。请接上它的磁盘，再更改文件夹。`;
-      case "zh-Hant":
-        return `工作副本資料夾 ${path} 不在，Infinitary 無法確定裡面有什麼。請接上它的磁碟，再更改資料夾。`;
-      case "en-XA":
-        return `[Ţĥé ŵöŕķîñĝ çöþîéš ƒöļðéŕ ${path} îš ñöţ ţĥéŕé, šö Îñƒîñîţáŕý çáññöţ ţéļļ ŵĥáţ îţ ĥöļðš. Þļûĝ îñ îţš ðîšķ, ţĥéñ çĥáñĝé ţĥé ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The working copies folder ‬${path}‮ is not there, so Infinitary cannot tell what it holds. Plug in its disk, then change the folder.‬`;
-    }
-    return `The working copies folder ${path} is not there, so Infinitary cannot tell what it holds. Plug in its disk, then change the folder.`;
-  }
   function workingCopiesFolderDiskMissing(input2) {
     const path = input2.path;
     switch (currentLanguage()) {
@@ -223963,7 +223931,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     welcomeTitle,
     workingCopiesFolderCannotWrite,
     workingCopiesFolderCannotWriteMac,
-    workingCopiesFolderChangeDiskMissing,
     workingCopiesFolderDiskMissing,
     workingCopiesFolderHoldsCopies,
     workingCopiesFolderHoldsCopiesOn,
@@ -230234,7 +230201,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "welcomeTitle": [],
     "workingCopiesFolderCannotWrite": ["path"],
     "workingCopiesFolderCannotWriteMac": ["path"],
-    "workingCopiesFolderChangeDiskMissing": ["path"],
     "workingCopiesFolderDiskMissing": ["path"],
     "workingCopiesFolderHoldsCopies": ["tasks"],
     "workingCopiesFolderHoldsCopiesOn": ["name", "tasks"],

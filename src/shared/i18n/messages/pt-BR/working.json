@@ -1,7 +1,6 @@
 {
   "workingCopiesFolderCannotWrite": "O Infinitary não consegue gravar em {path}. Escolha uma pasta em que ele possa gravar.",
   "workingCopiesFolderCannotWriteMac": "O Infinitary não consegue gravar em {path}. No Mac, permita que o Infinitary use volumes removíveis ou esta pasta em Ajustes do Sistema → Privacidade e Segurança → Arquivos e Pastas e tente de novo.",
-  "workingCopiesFolderChangeDiskMissing": "A pasta de cópias de trabalho {path} não está lá, então o Infinitary não sabe o que ela guarda. Conecte o disco e depois mude a pasta.",
   "workingCopiesFolderDiskMissing": "A pasta das cópias de trabalho {path} não está disponível, então a tarefa não começou. Conecte o disco dela ou escolha outra pasta em Configurações → Projetos.",
   "workingCopiesFolderHoldsCopies": "Estas tarefas ainda mantêm cópias de trabalho neste computador: {tasks}. Conclua ou descarte as tarefas e depois mude a pasta.",
   "workingCopiesFolderHoldsCopiesOn": "Estas tarefas ainda guardam cópias de trabalho em {name}: {tasks}. Conclua ou descarte e depois mude a pasta.",

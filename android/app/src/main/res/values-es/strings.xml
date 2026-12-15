@@ -8558,7 +8558,6 @@
     <string name="welcomeTitle">Cómo trabajamos</string>
     <string name="workingCopiesFolderCannotWrite">Infinitary no puede escribir en %1$s. Elige una carpeta en la que pueda escribir.</string>
     <string name="workingCopiesFolderCannotWriteMac">Infinitary no puede escribir en %1$s. En un Mac, permite que Infinitary use volúmenes extraíbles o esta carpeta en Configuración del Sistema → Privacidad y seguridad → Archivos y carpetas, y vuelve a intentarlo.</string>
-    <string name="workingCopiesFolderChangeDiskMissing">La carpeta de copias de trabajo %1$s no está, así que Infinitary no puede saber qué contiene. Conecta su disco y cambia la carpeta.</string>
     <string name="workingCopiesFolderDiskMissing">La carpeta de copias de trabajo %1$s no está disponible, así que la tarea no empezó. Conecta su disco o elige otra carpeta en Ajustes → Proyectos.</string>
     <string name="workingCopiesFolderHoldsCopies">Estas tareas aún tienen copias de trabajo en este equipo: %1$s. Termínalas o descártalas y luego cambia la carpeta.</string>
     <string name="workingCopiesFolderHoldsCopiesOn">Estas tareas aún tienen copias de trabajo en %1$s: %2$s. Termínalas o descártalas y luego cambia la carpeta.</string>
